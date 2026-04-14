@@ -1,0 +1,65 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv
+venv/
+ENV/
+*env/
+
+# Type checking / linting caches
+.mypy_cache/
+.ruff_cache/
+.cache
+
+# Unit test / coverage
+.pytest_cache/
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# dotenv
+.env
+
+# Editor / OS
+.vscode/
+.idea/
+__MACOSX/
+.DS_Store
+
+# Hydra scratch in repo root (committed run evidence is kept under runs/)
+/outputs/
+/multirun/
+
+# Pipeline artifacts (large numpy arrays)
+artifacts/
+
+# Model checkpoints
+saved/
+
+# Raw dataset (root only — keeps the src/data package)
+/data/
+
+# W&B scratch in repo root (committed run evidence is kept under runs/wandb/)
+/wandb/
+.cometml-runs/
+
+# Sphinx
+docs/_build/
