@@ -1,0 +1,5 @@
+
+d_model: 64
+D: 4
+K: 256
+init_range: 0.02

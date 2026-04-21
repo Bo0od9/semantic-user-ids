@@ -1,0 +1,7 @@
+D: 4
+K: 256
+
+ema_decay: 0.99
+dead_code_threshold: 1.0
+laplace_eps: 1.0e-5
+init_range: 0.02

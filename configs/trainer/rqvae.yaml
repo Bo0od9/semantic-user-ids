@@ -1,0 +1,19 @@
+device: auto
+seed: 42
+cudnn_deterministic: true
+
+epochs: 100
+batch_size: 2048
+eval_batch_size: 4096
+num_workers: 0
+log_every: 50
+
+early_stopping_patience: 10
+min_utilization: 0.5
+
+kmeans_init: true
+kmeans_n_iters: 20
+
+dead_code_reset_every: 1
+
+commitment_cost: 0.25

@@ -1,0 +1,11 @@
+name: catboost
+iterations: 120
+depth: 6
+learning_rate: 0.08
+l2_leaf_reg: 3.0
+loss_function: Logloss
+eval_metric: Logloss
+od_type: Iter
+od_wait: 20
+verbose: 30
+thread_count: -1

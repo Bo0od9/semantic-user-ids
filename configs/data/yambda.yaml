@@ -1,0 +1,9 @@
+
+split_set: full
+k_values: [10, 100]
+metrics:
+  - recall
+  - ndcg
+  - hitrate
+  - coverage
+primary_k: 10

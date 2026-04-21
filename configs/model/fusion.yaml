@@ -1,0 +1,9 @@
+
+d_code: 64
+
+fusion_mode: residual_add
+
+code_source:
+  kind: learnable
+  D: 4
+  K: 256

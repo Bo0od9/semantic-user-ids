@@ -1,0 +1,6 @@
+arch: bprmf
+d_model: 64
+code_kind: none
+code_D: 3
+code_K: 1024
+code_K_per_level: null

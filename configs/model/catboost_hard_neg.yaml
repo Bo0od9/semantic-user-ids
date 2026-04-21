@@ -1,0 +1,16 @@
+name: catboost_hard_neg
+
+iterations: 120
+depth: 6
+learning_rate: 0.08
+l2_leaf_reg: 3.0
+loss_function: YetiRank
+eval_metric: "NDCG:top=10;type=Base"
+od_type: Iter
+od_wait: 30
+verbose: 30
+thread_count: -1
+
+group_size: 20
+top_m_hard_neg: 1000
+n_negatives_per_group: 19

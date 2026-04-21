@@ -1,0 +1,15 @@
+
+d_in: 64
+d_latent: 64
+D: 4
+K: 256
+
+encoder_hidden_dims: []
+decoder_hidden_dims: []
+activation: gelu
+dropout: 0.0
+
+ema_decay: 0.99
+dead_code_threshold: 1.0
+init_range: 0.02
+laplace_eps: 1.0e-5

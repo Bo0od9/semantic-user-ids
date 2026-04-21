@@ -1,0 +1,17 @@
+seed: 42
+split_set: full
+n_positives_train: 200000
+n_positives_val: 20000
+n_negatives: 4
+eval_batch_size: 100
+K_for_ranking: 100
+test_user_subsample: 1500
+metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100

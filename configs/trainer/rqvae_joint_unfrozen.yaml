@@ -1,0 +1,31 @@
+
+device: auto
+seed: 42
+cudnn_deterministic: true
+
+freeze_sasrec: false
+lr_backbone: 1.0e-4
+weight_decay_backbone: 1.0e-4
+
+epochs: 20
+batch_size: 64
+eval_batch_size: 32
+lr: 1.0e-3
+weight_decay: 1.0e-2
+grad_clip_norm: 1.0
+eval_every: 2000
+early_stopping_patience: 3
+tuning_metric: ndcg@10
+log_every: 50
+num_workers: 2
+n_uniform_negatives: 1024
+init_temperature: 0.05
+max_n_pos_per_step: 1024
+
+commitment_cost: 0.25
+kmeans_init: true
+kmeans_n_iters: 20
+dead_code_reset_every: 1
+min_utilization: 0.5
+
+lambda_rec: 1.0
