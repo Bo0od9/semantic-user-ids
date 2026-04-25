@@ -1,0 +1,12 @@
+defaults:
+  - data: yambda
+  - trainer: rqvae_joint
+  - wandb: default
+  - model: rqvae_joint
+  - _self_
+
+source_run: sasrec_content_seed42_mean
+
+sasrec_run_name: sasrec_id_seed${trainer.seed}
+
+run_name: rqvae_joint_seed${trainer.seed}

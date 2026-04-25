@@ -1,0 +1,10 @@
+defaults:
+  - data: yambda
+  - trainer: rqvae
+  - wandb: default
+  - model: rqvae
+  - _self_
+
+source_run: sasrec_content_residual_seed42
+
+run_name: rqvae_residual_seed${trainer.seed}

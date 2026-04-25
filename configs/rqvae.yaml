@@ -1,0 +1,10 @@
+defaults:
+  - data: yambda
+  - trainer: rqvae
+  - wandb: default
+  - model: rqvae
+  - _self_
+
+source_run: sasrec_content_seed42_mean
+
+run_name: rqvae_D${model.D}_K${model.K}_seed${trainer.seed}
