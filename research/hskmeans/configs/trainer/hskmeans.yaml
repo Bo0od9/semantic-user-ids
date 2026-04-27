@@ -1,0 +1,10 @@
+seed: 42
+device: auto
+cudnn_deterministic: true
+
+n_init: 5
+max_iter: 100
+
+min_cluster_size: 5
+
+eval_batch_size: 4096

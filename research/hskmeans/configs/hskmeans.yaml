@@ -1,0 +1,11 @@
+defaults:
+  - model: hskmeans
+  - trainer: hskmeans
+  - _self_
+
+source_run: sasrec_content_seed42_mean
+
+run_name: null
+
+eval:
+  neighbor_ks: [10, 50]

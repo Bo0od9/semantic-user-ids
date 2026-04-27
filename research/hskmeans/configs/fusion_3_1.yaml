@@ -1,0 +1,29 @@
+
+defaults:
+  - data: yambda
+  - trainer: fusion
+  - wandb: default
+  - model: fusion
+  - _self_
+
+model_name: fusion_3_1_hskmeans
+
+sasrec_run_name: sasrec_id_seed${trainer.seed}
+rqvae_run_name: hskmeans_B16-8-8_m5_seed${trainer.seed}
+
+user_codes_dir: research/hskmeans/artifacts/user_codes
+
+codes_variant: real
+permute_seed: ${trainer.seed}
+
+model:
+  d_code: 64
+  code_source:
+    kind: learnable
+    D: 3
+    K: 1024
+
+run_name: fusion_3_1_hskmeans_${codes_variant}_seed${trainer.seed}
+
+wandb:
+  enabled: false
