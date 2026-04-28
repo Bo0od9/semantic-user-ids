@@ -1,0 +1,8 @@
+defaults:
+  - rqvae_whitened
+  - _self_
+
+whitening:
+  mode: pca
+
+run_name: rqvae_whitepca_D${model.D}_K${model.K}_seed${trainer.seed}

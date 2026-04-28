@@ -1,0 +1,18 @@
+
+defaults:
+  - data: yambda
+  - trainer: rqvae
+  - wandb: default
+  - model: rqvae
+  - _self_
+
+source_run: sasrec_content_seed42_mean
+
+run_name: rqvae_white_D${model.D}_K${model.K}_seed${trainer.seed}
+
+whitening:
+  mode: zca
+  eps: 1.0e-5
+
+wandb:
+  enabled: false
