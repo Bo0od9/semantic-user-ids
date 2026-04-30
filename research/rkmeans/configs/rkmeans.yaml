@@ -1,0 +1,14 @@
+
+defaults:
+  - data: yambda
+  - trainer: rkmeans
+  - wandb: default
+  - model: rkmeans
+  - _self_
+
+source_run: sasrec_content_seed42_mean
+
+run_name: rkmeans_D${model.D}_K${model.K}_seed${trainer.seed}
+
+wandb:
+  enabled: false

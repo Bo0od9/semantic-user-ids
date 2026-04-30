@@ -1,0 +1,12 @@
+
+device: auto
+seed: 42
+cudnn_deterministic: true
+
+n_init: 3
+max_iter: 100
+
+whitening_eps: 1.0e-5
+whitening_mode: zca
+
+eval_batch_size: 4096
