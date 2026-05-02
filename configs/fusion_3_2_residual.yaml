@@ -1,0 +1,20 @@
+defaults:
+  - data: yambda
+  - trainer: fusion
+  - wandb: default
+  - model: fusion
+  - _self_
+
+
+model_name: fusion_3_2_residual
+
+sasrec_run_name: sasrec_id_seed${trainer.seed}
+
+model:
+  code_source:
+    kind: precomputed
+    source:
+      type: rqvae_frozen
+      rqvae_run_name: rqvae_residual_seed${trainer.seed}
+
+run_name: fusion_3_2_residual_seed${trainer.seed}

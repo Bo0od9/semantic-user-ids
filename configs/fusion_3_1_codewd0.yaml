@@ -1,0 +1,26 @@
+defaults:
+  - data: yambda
+  - trainer: fusion
+  - wandb: default
+  - model: fusion
+  - _self_
+
+
+model_name: fusion_3_1
+sasrec_run_name: sasrec_id_seed${trainer.seed}
+rqvae_run_name: rqvae_D${model.code_source.D}_K${model.code_source.K}_seed${trainer.seed}
+
+codes_variant: real
+permute_seed: ${trainer.seed}
+
+model:
+  d_code: 64
+  code_source:
+    kind: learnable
+    D: 4
+    K: 256
+
+trainer:
+  code_weight_decay: 0.0
+
+run_name: fusion_3_1_codewd0_${codes_variant}_seed${trainer.seed}

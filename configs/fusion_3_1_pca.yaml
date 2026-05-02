@@ -1,0 +1,21 @@
+defaults:
+  - data: yambda
+  - trainer: fusion
+  - wandb: default
+  - model: fusion
+  - _self_
+
+
+model_name: fusion_3_1_pca
+
+sasrec_run_name: sasrec_id_seed${trainer.seed}
+
+model:
+  code_source:
+    kind: precomputed
+    source:
+      type: pca
+      pca_run_name: pca_on_sasrec_content_seed${trainer.seed}_mean
+      k_components: 12
+
+run_name: fusion_3_1_pca_k${model.code_source.source.k_components}_seed${trainer.seed}
