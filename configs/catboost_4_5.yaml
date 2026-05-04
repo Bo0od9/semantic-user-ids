@@ -1,0 +1,16 @@
+defaults:
+  - model: catboost
+  - trainer: catboost
+  - _self_
+
+include_audio: false
+
+code_kind: none
+code_variant: real
+
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+
+run_name: catboost_4_5_${code_kind}_${code_variant}_${trainer.seed}
+out_dir: saved/${run_name}

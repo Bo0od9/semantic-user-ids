@@ -1,0 +1,28 @@
+defaults:
+  - model: catboost
+  - trainer: catboost
+  - _self_
+
+include_audio: false
+
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+
+feature_preset: stats_only
+
+features_variant: real
+
+loss_mode: logloss
+
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+
+run_name: catboost_p5_${feature_preset}_${features_variant}_${loss_mode}_${trainer.seed}
+out_dir: saved/${run_name}
