@@ -1,0 +1,11 @@
+defaults:
+  - data: yambda
+  - trainer: codemf
+  - wandb: default
+  - model: codemf
+  - _self_
+
+
+model_name: codemf_3_7
+rqvae_run_name: rqvae_D${model.D}_K${model.K}_seed${trainer.seed}
+run_name: codemf_3_7_seed${trainer.seed}

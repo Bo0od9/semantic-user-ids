@@ -1,0 +1,23 @@
+defaults:
+  - data: yambda
+  - trainer: codemf
+  - wandb: default
+  - model: codemf
+  - _self_
+
+
+model_name: codemf_hsk_prefix
+codes_dir: research/hskmeans/artifacts/user_codes
+codes_run_name: hskmeans_B16-8-8_m5_seed${trainer.seed}
+rqvae_run_name: rqvae_D${model.D}_K${model.K}_seed${trainer.seed}
+prefix_vocab_run: seed${trainer.seed}
+code_variant: real
+permute_seed: ${trainer.seed}
+code_kind: prefix_tokens
+
+model:
+  D: 3
+  K: 1024
+  code_kind: ${code_kind}
+
+run_name: codemf_hsk_${code_kind}_${code_variant}_seed${trainer.seed}

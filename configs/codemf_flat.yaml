@@ -1,0 +1,21 @@
+defaults:
+  - data: yambda
+  - trainer: codemf
+  - wandb: default
+  - model: codemf
+  - _self_
+
+
+model_name: codemf_flat
+codes_dir: artifacts/user_codes
+codes_run_name: flat_kmeans_K4096_seed${trainer.seed}
+rqvae_run_name: ${codes_run_name}
+code_variant: real
+code_kind: learnable
+
+model:
+  D: 1
+  K: 4096
+  code_kind: ${code_kind}
+
+run_name: codemf_flat_kmeans_K4096_seed${trainer.seed}
