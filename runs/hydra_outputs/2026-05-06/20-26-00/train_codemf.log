@@ -1,0 +1,7 @@
+[2026-05-06 20:26:00,269][__main__][INFO] - model=codemf_hsk_prefix run=codemf_hsk_prefix_tokens_real_seed42 split_set=subsample_1pct seed=42 device=mps
+[2026-05-06 20:26:00,571][__main__][INFO] - prefix-token encoding: K_per_level=(17, 126, 576)
+[2026-05-06 20:26:00,571][__main__][INFO] - codes from hskmeans_B16-8-8_m5_seed42: train=8815 val=7687 test=8428 variant=real kind=prefix_tokens
+[2026-05-06 20:26:00,873][__main__][INFO] - codemf trainable params: 16745408
+[2026-05-06 20:26:00,933][__main__][INFO] - train users: 100 (dropped 0 without codes or too-short history)
+[2026-05-06 20:26:11,097][src.codemf.trainer][INFO] - [step 2] new best ndcg@10=0.00265
+[2026-05-06 20:26:11,806][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/codemf_hsk_prefix_tokens_real_seed42 best val ndcg@10=0.00265

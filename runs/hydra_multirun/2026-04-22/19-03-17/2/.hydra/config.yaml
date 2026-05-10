@@ -1,0 +1,41 @@
+data:
+  split_set: full
+  k_values:
+  - 10
+  - 100
+  metrics:
+  - recall
+  - ndcg
+  - hitrate
+  - coverage
+  primary_k: 10
+trainer:
+  device: auto
+  seed: 42
+  cudnn_deterministic: true
+  epochs: 100
+  batch_size: 2048
+  eval_batch_size: 4096
+  num_workers: 0
+  log_every: 50
+  early_stopping_patience: 10
+  min_utilization: 0.5
+  kmeans_init: true
+  kmeans_n_iters: 20
+  dead_code_reset_every: 1
+  commitment_cost: 0.25
+wandb:
+  enabled: false
+  project: semantic-user-ids
+  entity: bod9-hse-university
+  mode: online
+  tags: []
+model:
+  D: 8
+  K: 256
+  ema_decay: 0.99
+  dead_code_threshold: 1.0
+  laplace_eps: 1.0e-05
+  init_range: 0.02
+source_run: sasrec_content_seed42_mean
+run_name: rqvae_D${model.D}_K${model.K}_seed${trainer.seed}

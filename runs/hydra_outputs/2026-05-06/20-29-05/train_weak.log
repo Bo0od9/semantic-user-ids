@@ -1,0 +1,7 @@
+[2026-05-06 20:29:05,866][__main__][INFO] - model=weak run=weak_sasrec_gated_prefix_real_seed42 arch=sasrec_gated_prefix code_kind=prefix_tokens variant=real seed=42 device=mps
+[2026-05-06 20:29:06,163][__main__][INFO] - prefix-token encoding: K_per_level=(17, 126, 576) for D=3
+[2026-05-06 20:29:06,165][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-06 20:29:06,365][__main__][INFO] - trainable params: 16867119
+[2026-05-06 20:29:06,367][__main__][INFO] - train users: 100
+[2026-05-06 20:29:07,950][src.weakmodels.trainer][INFO] - [step 2] new best ndcg@10=0.05539
+[2026-05-06 20:29:08,666][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_sasrec_gated_prefix_real_seed42 best val ndcg@10=0.05539

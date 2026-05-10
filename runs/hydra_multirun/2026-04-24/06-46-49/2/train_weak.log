@@ -1,0 +1,11 @@
+[2026-04-24 07:24:29,353][__main__][INFO] - model=weak run=weak_neumf_none_none_seed44 arch=neumf code_kind=none variant=none seed=44 device=mps
+[2026-04-24 07:24:33,336][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-04-24 07:24:33,698][__main__][INFO] - trainable params: 34621953
+[2026-04-24 07:24:33,698][__main__][INFO] - train users: 8793
+[2026-04-24 07:27:42,388][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00044
+[2026-04-24 07:27:44,857][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-04-24 07:30:50,489][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00063
+[2026-04-24 07:30:55,440][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-04-24 07:33:57,848][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00044 (best=0.00063 @ step 70, no_improve=1/99)
+[2026-04-24 07:36:58,909][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00044 (best=0.00063 @ step 70, no_improve=2/99)
+[2026-04-24 07:43:24,039][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_none_none_seed44 best val ndcg@10=0.00063

@@ -1,0 +1,22 @@
+data:
+  split_set: full
+  k_values:
+  - 10
+  - 100
+  metrics:
+  - recall
+  - ndcg
+  - hitrate
+  - coverage
+  primary_k: 10
+trainer:
+  device: auto
+  seed: 43
+wandb:
+  enabled: false
+  project: semantic-user-ids
+  entity: null
+  mode: offline
+  tags: []
+model_name: random
+run_name: random_seed${trainer.seed}

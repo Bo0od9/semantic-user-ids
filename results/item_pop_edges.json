@@ -1,0 +1,23 @@
+{
+  "hsk_content_B16-8-8_m5_seed42": {
+    "q25_popularity": 7.0,
+    "q75_popularity": 51.0,
+    "n_tail_items": 68382,
+    "n_head_items": 65593,
+    "n_items": 260927
+  },
+  "hsk_content_B16-8-8_m5_seed43": {
+    "q25_popularity": 7.0,
+    "q75_popularity": 51.0,
+    "n_tail_items": 68382,
+    "n_head_items": 65593,
+    "n_items": 260927
+  },
+  "hsk_content_B16-8-8_m5_seed44": {
+    "q25_popularity": 7.0,
+    "q75_popularity": 51.0,
+    "n_tail_items": 68382,
+    "n_head_items": 65593,
+    "n_items": 260927
+  }
+}

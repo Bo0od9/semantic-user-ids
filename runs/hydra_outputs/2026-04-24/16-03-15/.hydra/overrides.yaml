@@ -1,0 +1,8 @@
+- trainer.n_positives_train=5000
+- trainer.n_positives_val=500
+- model.iterations=10
+- model.verbose=5
+- code_kind=none
+- run_name=smoke_none
+- out_dir=saved/smoke_none
+- trainer.eval_batch_size=10

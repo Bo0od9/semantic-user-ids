@@ -1,0 +1,11 @@
+[2026-05-02 20:53:11,258][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_real_seed44 arch=neumf code_kind=learnable variant=real seed=44 device=mps
+[2026-05-02 20:53:15,310][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 20:53:15,688][__main__][INFO] - trainable params: 34687489
+[2026-05-02 20:53:15,689][__main__][INFO] - train users: 8793
+[2026-05-02 20:56:37,211][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00050
+[2026-05-02 20:56:49,522][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:59:52,800][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00081
+[2026-05-02 21:00:17,453][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:03:08,611][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00053 (best=0.00081 @ step 70, no_improve=1/99)
+[2026-05-02 21:06:00,633][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00053 (best=0.00081 @ step 70, no_improve=2/99)
+[2026-05-02 21:12:08,338][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_real_seed44 best val ndcg@10=0.00081

@@ -1,0 +1,16 @@
+experiment_group,protocol,n_eval_users,selection,eval_user_seed,can_compare_absolute_metrics_to,notes
+SASRec_direct_integration,P1,8428,full_test_users,n/a,SASRec_ID_baseline; SASRec_Content_baseline; CodeOnlyMF_full_test; HSK_retrieval_prefix,Full A2 cohort. Sprints 1/4 + Stage 3.1/3.5/3.8.
+SASRec_ID_baseline,P1,8428,full_test_users,n/a,SASRec_direct_integration; CodeOnlyMF_full_test,Reference baseline NDCG@10 ~0.155 multi-seed.
+SASRec_Content_baseline,P1,8428,full_test_users,n/a,SASRec_direct_integration; CodeOnlyMF_full_test,Reference content baseline.
+CatBoost_compat_reranker,P2,1500,fixed_subsample,42,A2_compat_reranker; SASRec_score_reranker,Sprints 2/5/6/7. NOT comparable to P1 absolute NDCG.
+A2_compat_reranker,P2_A2,1500,fixed_subsample,42,CatBoost_compat_reranker; SASRec_score_reranker,A2-state user codes built from train + val. Часть 3.
+SASRec_score_reranker,P3,1500,fixed_subsample,42,CatBoost_compat_reranker; A2_compat_reranker,Block D / fix_instruction Часть 1B.
+candidate_generation,P4,8428,full_test_users,n/a,SASRec_direct_integration (rerank-recall@M only); HSK_retrieval_prefix,Sprint 3. Multiple seen-policy variants — see suffix _keep_seen / _exclude_seen.
+HSK_retrieval_prefix,P4,8428,full_test_users,n/a,candidate_generation,Sprint 7 H_S7_7a/b. Same cohort as candidate_generation.
+CodeOnlyMF_full_test,P1,8428,full_test_users,n/a,SASRec_direct_integration; SASRec_ID_baseline,Sprint 7 H_S7_4. Stage 3.7-style scoring.
+flat_HSK_capacity_sweep,P5_within_P2,1500,fixed_subsample,42,CatBoost_compat_reranker (within-family only),Block D D4 / Часть 7. Budget type = leaf-cardinality.
+PQ_capacity_sweep,P5_within_P2,1500,fixed_subsample,42,CatBoost_compat_reranker (within-family only),Block D D4 / Часть 7. Matched observed cardinality real vs random_hash.
+GraphSID_matched_budget,P5_within_P2,1500,fixed_subsample,42,flat_HSK_capacity_sweep (within-budget only),Часть 6. Matched observed cardinality (Louvain ~1200 vs content_HSK ~1200).
+weak_models,P2_style_within_family,1500,fixed_subsample,42,CatBoost_compat_reranker (within restricted weak-model regime only),Restricted regime; do not claim competitiveness with tuned sequential.
+Sprint_4_segment_diversity,P1,8428,full_test_users_stratified,n/a,SASRec_direct_integration (per-segment),Secondary robustness. Recomputed in segment_tail_diversity_findings_final.md.
+qualitative_hierarchy_audit,descriptive,n/a,n/a,n/a,n/a,Reports/qualitative_hierarchy_audit.md. Не приводит NDCG; descriptive only.

@@ -1,0 +1,6 @@
+- model.arch=fpmc
+- model.code_kind=learnable
+- model.code_D=2
+- code_variant=permuted_uidstable
+- trainer.seed=43
+- run_name=weak_$\{model.arch\}_hsk_lvl2_$\{code_variant\}_seed$\{trainer.seed\}

@@ -1,0 +1,51 @@
+data:
+  split_set: full
+  k_values:
+  - 10
+  - 100
+  metrics:
+  - recall
+  - ndcg
+  - hitrate
+  - coverage
+  primary_k: 10
+trainer:
+  device: auto
+  seed: 42
+  epochs: 50
+  batch_size: 256
+  eval_batch_size: 256
+  lr: 0.001
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  eval_every: 500
+  early_stopping_patience: 5
+  tuning_metric: ndcg@10
+  log_every: 50
+  num_workers: 2
+  cudnn_deterministic: true
+  n_uniform_negatives: 4096
+  init_temperature: 0.1
+  max_n_pos_per_step: 8192
+  max_seq_len: 200
+wandb:
+  enabled: true
+  project: semantic-user-ids
+  entity: bod9-hse-university
+  mode: online
+  tags: []
+model:
+  d_model: 64
+  D: 3
+  K: 1024
+  init_range: 0.02
+  code_kind: ${code_kind}
+model_name: codemf_hsk_prefix
+codes_dir: research/hskmeans/artifacts/user_codes
+codes_run_name: hskmeans_B16-8-8_m5_seed${trainer.seed}
+rqvae_run_name: rqvae_D${model.D}_K${model.K}_seed${trainer.seed}
+prefix_vocab_run: seed${trainer.seed}
+code_variant: permuted_uidstable
+permute_seed: ${trainer.seed}
+code_kind: prefix_tokens
+run_name: codemf_hsk_${code_kind}_${code_variant}_seed${trainer.seed}

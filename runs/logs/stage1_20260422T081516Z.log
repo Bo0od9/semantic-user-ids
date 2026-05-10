@@ -1,0 +1,27 @@
+[2026-04-22 08:15:16Z] stage-1 runner started
+[2026-04-22 08:15:16Z] repo=/root/exp
+[2026-04-22 08:15:16Z] seeds=[42 43 44] split=full skip_id=0 skip_content=0 skip_agg=0
+[2026-04-22 08:15:16Z] extra hydra overrides: ''
+cuda=True device=NVIDIA H100 80GB HBM3 bf16=True
+[2026-04-22 08:15:18Z] === SASRec-ID ===
+[2026-04-22 08:15:18Z] → sasrec_id seed=42 split=full
+[2026-04-22 08:33:09Z] ✓ sasrec_id seed=42 done
+[2026-04-22 08:33:09Z] → sasrec_id seed=43 split=full
+[2026-04-22 08:59:08Z] ✓ sasrec_id seed=43 done
+[2026-04-22 08:59:08Z] → sasrec_id seed=44 split=full
+[2026-04-22 09:16:13Z] ✓ sasrec_id seed=44 done
+[2026-04-22 09:16:13Z] === SASRec-Content ===
+[2026-04-22 09:16:13Z] → sasrec_content seed=42 split=full
+[2026-04-22 09:45:58Z] ✓ sasrec_content seed=42 done
+[2026-04-22 09:45:58Z] → sasrec_content seed=43 split=full
+[2026-04-22 10:11:59Z] ✓ sasrec_content seed=43 done
+[2026-04-22 10:11:59Z] → sasrec_content seed=44 split=full
+[2026-04-22 10:48:16Z] ✓ sasrec_content seed=44 done
+[2026-04-22 10:48:16Z] === Aggregating ===
+wrote /root/exp/results/sasrec_summary.csv
+         model  n_runs  test/recall/10_mean  test/recall/10_std  test/recall/100_mean  test/ndcg/10_mean  test/ndcg/10_std  test/hitrate/10_mean  test/coverage/100_mean
+     SASRec-ID       3             0.168917            0.003833              0.147316           0.188792          0.003145              0.587921                0.333926
+SASRec-Content       3             0.093163            0.002541              0.080799           0.101721          0.002984              0.455980                0.436504
+[2026-04-22 10:48:19Z] ✓ aggregation done — results/sasrec_summary.csv
+[2026-04-22 10:48:19Z] stage-1 runner finished OK
+[2026-04-22 10:48:19Z] master log: /root/exp/logs/stage1_20260422T081516Z.log

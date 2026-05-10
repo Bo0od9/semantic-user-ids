@@ -1,0 +1,197 @@
+[2026-04-23 15:29:34,511][HYDRA] Launching 3 jobs locally
+[2026-04-23 15:29:34,511][HYDRA] 	#0 : trainer.seed=42 codes_variant=permuted
+[2026-04-23 15:29:34,589][__main__][INFO] - model=fusion_3_1_init_large run=fusion_3_1_init05_permuted_seed42 split_set=full seed=42 device=mps
+[2026-04-23 15:29:34,861][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-04-23 15:29:34,869][__main__][INFO] - codes kind=learnable d_code=64 variant=permuted
+[2026-04-23 15:29:34,873][__main__][INFO] - fusion trainable params: 69696
+[2026-04-23 15:29:38,857][__main__][INFO] - train users: 8793 (dropped 22 without codes or too-short history)
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /Users/ivanpleskov/.netrc.
+wandb: Currently logged in as: bod9 (bod9-hse-university) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run ayl8nyxc
+wandb: Tracking run with wandb version 0.25.1
+wandb: Run data is saved locally in /Users/ivanpleskov/Desktop/TermPaper/exp/wandb/run-20260423_152941-ayl8nyxc
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run fusion_3_1_init05_permuted_seed42
+wandb: ⭐️ View project at https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: 🚀 View run at https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/ayl8nyxc
+[2026-04-23 15:29:55,226][src.fusion.trainer][INFO] - [epoch 2/20 step 50] loss=13.8855 tau=0.0499 grad_norm=1.993
+[2026-04-23 15:30:01,520][src.fusion.trainer][INFO] - [epoch 3/20 step 100] loss=13.9657 tau=0.0500 grad_norm=0.574
+[2026-04-23 15:30:07,738][src.fusion.trainer][INFO] - [epoch 5/20 step 150] loss=13.9983 tau=0.0498 grad_norm=0.532
+[2026-04-23 15:30:14,039][src.fusion.trainer][INFO] - [epoch 6/20 step 200] loss=13.9829 tau=0.0498 grad_norm=0.460
+[2026-04-23 15:30:20,368][src.fusion.trainer][INFO] - [epoch 8/20 step 250] loss=14.0349 tau=0.0496 grad_norm=0.519
+[2026-04-23 15:30:26,673][src.fusion.trainer][INFO] - [epoch 9/20 step 300] loss=13.6433 tau=0.0497 grad_norm=0.441
+[2026-04-23 15:30:32,910][src.fusion.trainer][INFO] - [epoch 10/20 step 350] loss=14.3207 tau=0.0498 grad_norm=3.360
+[2026-04-23 15:30:39,214][src.fusion.trainer][INFO] - [epoch 12/20 step 400] loss=13.7128 tau=0.0499 grad_norm=1.856
+[2026-04-23 15:30:45,548][src.fusion.trainer][INFO] - [epoch 13/20 step 450] loss=13.6930 tau=0.0506 grad_norm=0.436
+[2026-04-23 15:30:51,890][src.fusion.trainer][INFO] - [epoch 15/20 step 500] loss=14.0625 tau=0.0502 grad_norm=0.358
+[2026-04-23 15:31:12,560][src.fusion.trainer][INFO] - [step 500] new best ndcg@10=0.26370
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+[2026-04-23 15:31:18,935][src.fusion.trainer][INFO] - [epoch 16/20 step 550] loss=13.7697 tau=0.0497 grad_norm=0.367
+[2026-04-23 15:31:25,297][src.fusion.trainer][INFO] - [epoch 18/20 step 600] loss=14.0934 tau=0.0496 grad_norm=0.321
+[2026-04-23 15:31:31,740][src.fusion.trainer][INFO] - [epoch 19/20 step 650] loss=13.8523 tau=0.0498 grad_norm=0.284
+[2026-04-23 15:31:38,203][src.fusion.trainer][INFO] - [epoch 20/20 step 700] loss=14.3255 tau=0.0500 grad_norm=0.294
+[2026-04-23 15:31:58,905][src.fusion.trainer][INFO] - [step 700] new best ndcg@10=0.26409
+[2026-04-23 15:32:46,848][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/fusion_3_1_init05_permuted_seed42 best val ndcg@10=0.26409
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading history steps 13-13, summary, console lines 17-17
+wandb: 
+wandb: Run history:
+wandb:         final/best_step ▁
+wandb:   final/best_val_metric ▁
+wandb:     final/steps_per_sec ▁
+wandb:  final/test/coverage@10 ▁
+wandb: final/test/coverage@100 ▁
+wandb:   final/test/hitrate@10 ▁
+wandb:  final/test/hitrate@100 ▁
+wandb:      final/test/ndcg@10 ▁
+wandb:     final/test/ndcg@100 ▁
+wandb:    final/test/recall@10 ▁
+wandb:                     +18 ...
+wandb: 
+wandb: Run summary:
+wandb:               best/step 700
+wandb:         best/val_metric 0.26409
+wandb:         final/best_step 700
+wandb:   final/best_val_metric 0.26409
+wandb:     final/steps_per_sec 0
+wandb:  final/test/coverage@10 0.12784
+wandb: final/test/coverage@100 0.34665
+wandb:   final/test/hitrate@10 0.59255
+wandb:  final/test/hitrate@100 0.8314
+wandb:      final/test/ndcg@10 0.18868
+wandb:                     +20 ...
+wandb: 
+wandb: 🚀 View run fusion_3_1_init05_permuted_seed42 at: https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/ayl8nyxc
+wandb: ⭐️ View project at: https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 1 other file(s)
+wandb: Find logs at: ./wandb/run-20260423_152941-ayl8nyxc/logs
+[2026-04-23 15:32:49,132][HYDRA] 	#1 : trainer.seed=43 codes_variant=permuted
+[2026-04-23 15:32:49,174][__main__][INFO] - model=fusion_3_1_init_large run=fusion_3_1_init05_permuted_seed43 split_set=full seed=43 device=mps
+[2026-04-23 15:32:49,426][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed43/model_best.pth
+[2026-04-23 15:32:49,433][__main__][INFO] - codes kind=learnable d_code=64 variant=permuted
+[2026-04-23 15:32:49,436][__main__][INFO] - fusion trainable params: 69696
+[2026-04-23 15:32:53,382][__main__][INFO] - train users: 8793 (dropped 22 without codes or too-short history)
+wandb: setting up run 750busuh
+wandb: Tracking run with wandb version 0.25.1
+wandb: Run data is saved locally in /Users/ivanpleskov/Desktop/TermPaper/exp/wandb/run-20260423_153255-750busuh
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run fusion_3_1_init05_permuted_seed43
+wandb: ⭐️ View project at https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: 🚀 View run at https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/750busuh
+[2026-04-23 15:33:08,344][src.fusion.trainer][INFO] - [epoch 2/20 step 50] loss=13.6075 tau=0.0488 grad_norm=0.869
+[2026-04-23 15:33:14,379][src.fusion.trainer][INFO] - [epoch 3/20 step 100] loss=13.6717 tau=0.0472 grad_norm=0.856
+[2026-04-23 15:33:20,392][src.fusion.trainer][INFO] - [epoch 5/20 step 150] loss=13.3449 tau=0.0462 grad_norm=0.710
+[2026-04-23 15:33:26,374][src.fusion.trainer][INFO] - [epoch 6/20 step 200] loss=13.7031 tau=0.0456 grad_norm=0.674
+[2026-04-23 15:33:32,325][src.fusion.trainer][INFO] - [epoch 8/20 step 250] loss=13.1911 tau=0.0455 grad_norm=0.647
+[2026-04-23 15:33:38,242][src.fusion.trainer][INFO] - [epoch 9/20 step 300] loss=13.6091 tau=0.0453 grad_norm=0.569
+[2026-04-23 15:33:44,200][src.fusion.trainer][INFO] - [epoch 10/20 step 350] loss=13.3945 tau=0.0452 grad_norm=1.831
+[2026-04-23 15:33:50,283][src.fusion.trainer][INFO] - [epoch 12/20 step 400] loss=13.4691 tau=0.0455 grad_norm=0.646
+[2026-04-23 15:33:56,246][src.fusion.trainer][INFO] - [epoch 13/20 step 450] loss=13.1624 tau=0.0457 grad_norm=0.530
+[2026-04-23 15:34:02,245][src.fusion.trainer][INFO] - [epoch 15/20 step 500] loss=13.6368 tau=0.0452 grad_norm=3.046
+[2026-04-23 15:34:22,617][src.fusion.trainer][INFO] - [step 500] new best ndcg@10=0.27186
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+[2026-04-23 15:34:28,816][src.fusion.trainer][INFO] - [epoch 16/20 step 550] loss=13.1621 tau=0.0453 grad_norm=0.411
+[2026-04-23 15:34:34,952][src.fusion.trainer][INFO] - [epoch 18/20 step 600] loss=13.7139 tau=0.0454 grad_norm=0.354
+[2026-04-23 15:34:41,174][src.fusion.trainer][INFO] - [epoch 19/20 step 650] loss=13.3884 tau=0.0452 grad_norm=0.392
+[2026-04-23 15:34:47,509][src.fusion.trainer][INFO] - [epoch 20/20 step 700] loss=13.5802 tau=0.0451 grad_norm=0.506
+[2026-04-23 15:35:07,969][src.fusion.trainer][INFO] - [step 700] new best ndcg@10=0.27195
+[2026-04-23 15:35:56,082][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/fusion_3_1_init05_permuted_seed43 best val ndcg@10=0.27195
+wandb: updating run metadata
+wandb: uploading history steps 13-13, summary, console lines 17-17
+wandb: 
+wandb: Run history:
+wandb:         final/best_step ▁
+wandb:   final/best_val_metric ▁
+wandb:     final/steps_per_sec ▁
+wandb:  final/test/coverage@10 ▁
+wandb: final/test/coverage@100 ▁
+wandb:   final/test/hitrate@10 ▁
+wandb:  final/test/hitrate@100 ▁
+wandb:      final/test/ndcg@10 ▁
+wandb:     final/test/ndcg@100 ▁
+wandb:    final/test/recall@10 ▁
+wandb:                     +18 ...
+wandb: 
+wandb: Run summary:
+wandb:               best/step 700
+wandb:         best/val_metric 0.27195
+wandb:         final/best_step 700
+wandb:   final/best_val_metric 0.27195
+wandb:     final/steps_per_sec 0
+wandb:  final/test/coverage@10 0.1249
+wandb: final/test/coverage@100 0.32648
+wandb:   final/test/hitrate@10 0.58792
+wandb:  final/test/hitrate@100 0.83187
+wandb:      final/test/ndcg@10 0.19104
+wandb:                     +20 ...
+wandb: 
+wandb: 🚀 View run fusion_3_1_init05_permuted_seed43 at: https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/750busuh
+wandb: ⭐️ View project at: https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 1 other file(s)
+wandb: Find logs at: ./wandb/run-20260423_153255-750busuh/logs
+[2026-04-23 15:35:58,117][HYDRA] 	#2 : trainer.seed=44 codes_variant=permuted
+[2026-04-23 15:35:58,166][__main__][INFO] - model=fusion_3_1_init_large run=fusion_3_1_init05_permuted_seed44 split_set=full seed=44 device=mps
+[2026-04-23 15:35:58,413][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed44/model_best.pth
+[2026-04-23 15:35:58,420][__main__][INFO] - codes kind=learnable d_code=64 variant=permuted
+[2026-04-23 15:35:58,423][__main__][INFO] - fusion trainable params: 69696
+[2026-04-23 15:36:02,382][__main__][INFO] - train users: 8793 (dropped 22 without codes or too-short history)
+wandb: setting up run 0cnnu7j3
+wandb: Tracking run with wandb version 0.25.1
+wandb: Run data is saved locally in /Users/ivanpleskov/Desktop/TermPaper/exp/wandb/run-20260423_153604-0cnnu7j3
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run fusion_3_1_init05_permuted_seed44
+wandb: ⭐️ View project at https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: 🚀 View run at https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/0cnnu7j3
+[2026-04-23 15:36:17,890][src.fusion.trainer][INFO] - [epoch 2/20 step 50] loss=13.6897 tau=0.0507 grad_norm=0.615
+[2026-04-23 15:36:24,481][src.fusion.trainer][INFO] - [epoch 3/20 step 100] loss=13.8531 tau=0.0511 grad_norm=0.754
+[2026-04-23 15:36:30,945][src.fusion.trainer][INFO] - [epoch 5/20 step 150] loss=13.7081 tau=0.0514 grad_norm=0.594
+[2026-04-23 15:36:37,578][src.fusion.trainer][INFO] - [epoch 6/20 step 200] loss=14.3026 tau=0.0510 grad_norm=0.473
+[2026-04-23 15:36:44,106][src.fusion.trainer][INFO] - [epoch 8/20 step 250] loss=14.1837 tau=0.0508 grad_norm=0.439
+[2026-04-23 15:36:50,601][src.fusion.trainer][INFO] - [epoch 9/20 step 300] loss=13.9028 tau=0.0512 grad_norm=0.553
+[2026-04-23 15:36:57,214][src.fusion.trainer][INFO] - [epoch 10/20 step 350] loss=14.4596 tau=0.0510 grad_norm=0.538
+[2026-04-23 15:37:03,812][src.fusion.trainer][INFO] - [epoch 12/20 step 400] loss=14.0293 tau=0.0512 grad_norm=0.392
+[2026-04-23 15:37:10,264][src.fusion.trainer][INFO] - [epoch 13/20 step 450] loss=13.8576 tau=0.0511 grad_norm=0.362
+[2026-04-23 15:37:16,832][src.fusion.trainer][INFO] - [epoch 15/20 step 500] loss=13.6842 tau=0.0507 grad_norm=0.289
+[2026-04-23 15:37:37,736][src.fusion.trainer][INFO] - [step 500] new best ndcg@10=0.25999
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+[2026-04-23 15:37:44,521][src.fusion.trainer][INFO] - [epoch 16/20 step 550] loss=13.8361 tau=0.0507 grad_norm=0.330
+[2026-04-23 15:37:51,001][src.fusion.trainer][INFO] - [epoch 18/20 step 600] loss=13.6453 tau=0.0509 grad_norm=0.382
+[2026-04-23 15:37:57,592][src.fusion.trainer][INFO] - [epoch 19/20 step 650] loss=13.6546 tau=0.0514 grad_norm=0.333
+[2026-04-23 15:38:04,153][src.fusion.trainer][INFO] - [epoch 20/20 step 700] loss=13.4489 tau=0.0512 grad_norm=0.286
+[2026-04-23 15:38:25,415][src.fusion.trainer][INFO] - [step 700] new best ndcg@10=0.26027
+[2026-04-23 15:39:14,639][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/fusion_3_1_init05_permuted_seed44 best val ndcg@10=0.26027
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading history steps 13-13, summary, console lines 17-17
+wandb: 
+wandb: Run history:
+wandb:         final/best_step ▁
+wandb:   final/best_val_metric ▁
+wandb:     final/steps_per_sec ▁
+wandb:  final/test/coverage@10 ▁
+wandb: final/test/coverage@100 ▁
+wandb:   final/test/hitrate@10 ▁
+wandb:  final/test/hitrate@100 ▁
+wandb:      final/test/ndcg@10 ▁
+wandb:     final/test/ndcg@100 ▁
+wandb:    final/test/recall@10 ▁
+wandb:                     +18 ...
+wandb: 
+wandb: Run summary:
+wandb:               best/step 700
+wandb:         best/val_metric 0.26027
+wandb:         final/best_step 700
+wandb:   final/best_val_metric 0.26027
+wandb:     final/steps_per_sec 0
+wandb:  final/test/coverage@10 0.12649
+wandb: final/test/coverage@100 0.34226
+wandb:   final/test/hitrate@10 0.57523
+wandb:  final/test/hitrate@100 0.81704
+wandb:      final/test/ndcg@10 0.18249
+wandb:                     +20 ...
+wandb: 
+wandb: 🚀 View run fusion_3_1_init05_permuted_seed44 at: https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/0cnnu7j3
+wandb: ⭐️ View project at: https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 1 other file(s)
+wandb: Find logs at: ./wandb/run-20260423_153604-0cnnu7j3/logs

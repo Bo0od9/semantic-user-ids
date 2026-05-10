@@ -1,0 +1,728 @@
+=== catboost_p5_stats_only_real_logloss_42 ===
+[2026-04-25 23:09:05,820][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: stats_only
+features_variant: real
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_stats_only_real_logloss_42
+out_dir: saved/catboost_p5_stats_only_real_logloss_42
+
+[2026-04-25 23:09:05,840][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:09:06,508][__main__][INFO] - No interaction features (preset=stats_only)
+[2026-04-25 23:09:10,161][__main__][INFO] - X_tr shape=(1000000, 18) X_va shape=(100000, 18)
+0:	learn: 0.6440028	test: 0.6448509	best: 0.6448509 (0)	total: 88.2ms	remaining: 10.5s
+30:	learn: 0.3013342	test: 0.3183667	best: 0.3183667 (30)	total: 526ms	remaining: 1.51s
+60:	learn: 0.2802011	test: 0.3047104	best: 0.3047104 (60)	total: 958ms	remaining: 927ms
+90:	learn: 0.2749211	test: 0.3026295	best: 0.3026295 (90)	total: 1.38s	remaining: 440ms
+119:	learn: 0.2726029	test: 0.3022180	best: 0.3022180 (119)	total: 1.82s	remaining: 0us
+
+bestTest = 0.3022179859
+bestIteration = 119
+
+[2026-04-25 23:09:12,062][__main__][INFO] - Training done. best_iteration=119
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:02<00:41,  2.95s/it]Ranking users:  13%|█▎        | 2/15 [00:05<00:36,  2.79s/it]Ranking users:  20%|██        | 3/15 [00:08<00:32,  2.72s/it]Ranking users:  27%|██▋       | 4/15 [00:10<00:29,  2.69s/it]Ranking users:  33%|███▎      | 5/15 [00:13<00:26,  2.68s/it]Ranking users:  40%|████      | 6/15 [00:16<00:23,  2.66s/it]Ranking users:  47%|████▋     | 7/15 [00:18<00:21,  2.66s/it]Ranking users:  53%|█████▎    | 8/15 [00:21<00:18,  2.66s/it]Ranking users:  60%|██████    | 9/15 [00:24<00:15,  2.65s/it]Ranking users:  67%|██████▋   | 10/15 [00:26<00:13,  2.65s/it]Ranking users:  73%|███████▎  | 11/15 [00:29<00:10,  2.65s/it]Ranking users:  80%|████████  | 12/15 [00:32<00:07,  2.65s/it]Ranking users:  87%|████████▋ | 13/15 [00:34<00:05,  2.65s/it]Ranking users:  93%|█████████▎| 14/15 [00:37<00:02,  2.65s/it]Ranking users: 100%|██████████| 15/15 [00:40<00:00,  2.64s/it]Ranking users: 100%|██████████| 15/15 [00:40<00:00,  2.67s/it]
+[2026-04-25 23:09:52,574][__main__][INFO] - metrics: {'recall': {10: 0.05856825411319733, 100: 0.068620465695858}, 'ndcg': {10: 0.05845881626009941, 100: 0.05817406252026558}, 'hitrate': {10: 0.30266666412353516, 100: 0.6833333373069763}, 'coverage': {10: 0.0006438582438766398, 100: 0.002226676426740046}}
+[2026-04-25 23:09:52,615][__main__][INFO] - Done → saved/catboost_p5_stats_only_real_logloss_42
+=== catboost_p5_content_int_real_logloss_42 ===
+[2026-04-25 23:09:54,880][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: content_int
+features_variant: real
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_content_int_real_logloss_42
+out_dir: saved/catboost_p5_content_int_real_logloss_42
+
+[2026-04-25 23:09:54,900][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:09:55,681][__main__][INFO] - Interaction features: preset=content_int variant=real features=['content_dot', 'content_cos']
+[2026-04-25 23:09:59,778][__main__][INFO] - X_tr shape=(1000000, 20) X_va shape=(100000, 20)
+0:	learn: 0.6016196	test: 0.6013964	best: 0.6013964 (0)	total: 94.1ms	remaining: 11.2s
+30:	learn: 0.2384785	test: 0.2318816	best: 0.2318816 (30)	total: 828ms	remaining: 2.38s
+60:	learn: 0.2253448	test: 0.2193470	best: 0.2193470 (60)	total: 1.57s	remaining: 1.51s
+90:	learn: 0.2199556	test: 0.2143078	best: 0.2143078 (90)	total: 2.31s	remaining: 736ms
+119:	learn: 0.2165562	test: 0.2116230	best: 0.2116230 (119)	total: 3.01s	remaining: 0us
+
+bestTest = 0.211622983
+bestIteration = 119
+
+[2026-04-25 23:10:02,871][__main__][INFO] - Training done. best_iteration=119
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:03<00:48,  3.47s/it]Ranking users:  13%|█▎        | 2/15 [00:06<00:43,  3.38s/it]Ranking users:  20%|██        | 3/15 [00:09<00:37,  3.10s/it]Ranking users:  27%|██▋       | 4/15 [00:12<00:32,  2.96s/it]Ranking users:  33%|███▎      | 5/15 [00:15<00:28,  2.88s/it]Ranking users:  40%|████      | 6/15 [00:17<00:25,  2.84s/it]Ranking users:  47%|████▋     | 7/15 [00:20<00:22,  2.81s/it]Ranking users:  53%|█████▎    | 8/15 [00:23<00:19,  2.80s/it]Ranking users:  60%|██████    | 9/15 [00:26<00:16,  2.80s/it]Ranking users:  67%|██████▋   | 10/15 [00:28<00:14,  2.80s/it]Ranking users:  73%|███████▎  | 11/15 [00:31<00:11,  2.79s/it]Ranking users:  80%|████████  | 12/15 [00:34<00:08,  2.79s/it]Ranking users:  87%|████████▋ | 13/15 [00:37<00:05,  2.79s/it]Ranking users:  93%|█████████▎| 14/15 [00:40<00:02,  2.79s/it]Ranking users: 100%|██████████| 15/15 [00:42<00:00,  2.78s/it]Ranking users: 100%|██████████| 15/15 [00:42<00:00,  2.86s/it]
+[2026-04-25 23:10:46,223][__main__][INFO] - metrics: {'recall': {10: 0.12411826848983765, 100: 0.12278499454259872}, 'ndcg': {10: 0.12806765735149384, 100: 0.11189696937799454}, 'hitrate': {10: 0.5266666412353516, 100: 0.8353333473205566}, 'coverage': {10: 0.006522897208797863, 100: 0.03545052830868404}}
+[2026-04-25 23:10:46,263][__main__][INFO] - Done → saved/catboost_p5_content_int_real_logloss_42
+=== catboost_p5_content_int_permuted_logloss_42 ===
+[2026-04-25 23:10:48,505][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: content_int
+features_variant: permuted
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_content_int_permuted_logloss_42
+out_dir: saved/catboost_p5_content_int_permuted_logloss_42
+
+[2026-04-25 23:10:48,524][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:10:49,270][__main__][INFO] - Interaction features: preset=content_int variant=permuted features=['content_dot', 'content_cos']
+[2026-04-25 23:10:53,414][__main__][INFO] - X_tr shape=(1000000, 20) X_va shape=(100000, 20)
+0:	learn: 0.6114996	test: 0.6127960	best: 0.6127960 (0)	total: 101ms	remaining: 12.1s
+30:	learn: 0.2871992	test: 0.3082563	best: 0.3082563 (30)	total: 816ms	remaining: 2.34s
+60:	learn: 0.2768019	test: 0.3037352	best: 0.3037352 (60)	total: 1.51s	remaining: 1.47s
+90:	learn: 0.2733803	test: 0.3027071	best: 0.3026266 (88)	total: 2.21s	remaining: 705ms
+119:	learn: 0.2715036	test: 0.3019457	best: 0.3019457 (119)	total: 2.93s	remaining: 0us
+
+bestTest = 0.3019457337
+bestIteration = 119
+
+[2026-04-25 23:10:56,420][__main__][INFO] - Training done. best_iteration=119
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:03<00:44,  3.17s/it]Ranking users:  13%|█▎        | 2/15 [00:05<00:38,  2.96s/it]Ranking users:  20%|██        | 3/15 [00:08<00:34,  2.88s/it]Ranking users:  27%|██▋       | 4/15 [00:11<00:31,  2.83s/it]Ranking users:  33%|███▎      | 5/15 [00:14<00:27,  2.79s/it]Ranking users:  40%|████      | 6/15 [00:16<00:24,  2.77s/it]Ranking users:  47%|████▋     | 7/15 [00:19<00:22,  2.76s/it]Ranking users:  53%|█████▎    | 8/15 [00:22<00:19,  2.76s/it]Ranking users:  60%|██████    | 9/15 [00:25<00:16,  2.76s/it]Ranking users:  67%|██████▋   | 10/15 [00:27<00:13,  2.75s/it]Ranking users:  73%|███████▎  | 11/15 [00:30<00:11,  2.75s/it]Ranking users:  80%|████████  | 12/15 [00:33<00:08,  2.76s/it]Ranking users:  87%|████████▋ | 13/15 [00:36<00:05,  2.76s/it]Ranking users:  93%|█████████▎| 14/15 [00:38<00:02,  2.75s/it]Ranking users: 100%|██████████| 15/15 [00:41<00:00,  2.75s/it]Ranking users: 100%|██████████| 15/15 [00:41<00:00,  2.78s/it]
+[2026-04-25 23:11:38,650][__main__][INFO] - metrics: {'recall': {10: 0.06165185570716858, 100: 0.0690004974603653}, 'ndcg': {10: 0.05987050384283066, 100: 0.058612335473299026}, 'hitrate': {10: 0.3179999887943268, 100: 0.6819999814033508}, 'coverage': {10: 0.000609365837954677, 100: 0.0026214228500691765}}
+[2026-04-25 23:11:38,691][__main__][INFO] - Done → saved/catboost_p5_content_int_permuted_logloss_42
+=== catboost_p5_zq_int_real_logloss_42 ===
+[2026-04-25 23:11:40,945][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: zq_int
+features_variant: real
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_zq_int_real_logloss_42
+out_dir: saved/catboost_p5_zq_int_real_logloss_42
+
+[2026-04-25 23:11:40,964][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:11:41,716][__main__][INFO] - Interaction features: preset=zq_int variant=real features=['zq_dot', 'zq_cos']
+[2026-04-25 23:11:45,960][__main__][INFO] - X_tr shape=(1000000, 20) X_va shape=(100000, 20)
+0:	learn: 0.6031232	test: 0.6031777	best: 0.6031777 (0)	total: 92.7ms	remaining: 11s
+30:	learn: 0.2466608	test: 0.2451420	best: 0.2451420 (30)	total: 869ms	remaining: 2.5s
+60:	learn: 0.2337583	test: 0.2344549	best: 0.2344549 (60)	total: 1.58s	remaining: 1.53s
+90:	learn: 0.2285564	test: 0.2298031	best: 0.2298031 (90)	total: 2.33s	remaining: 741ms
+119:	learn: 0.2254143	test: 0.2273328	best: 0.2273328 (119)	total: 3.03s	remaining: 0us
+
+bestTest = 0.2273328309
+bestIteration = 119
+
+[2026-04-25 23:11:49,066][__main__][INFO] - Training done. best_iteration=119
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:03<00:43,  3.12s/it]Ranking users:  13%|█▎        | 2/15 [00:05<00:37,  2.92s/it]Ranking users:  20%|██        | 3/15 [00:08<00:34,  2.85s/it]Ranking users:  27%|██▋       | 4/15 [00:11<00:30,  2.81s/it]Ranking users:  33%|███▎      | 5/15 [00:14<00:27,  2.80s/it]Ranking users:  40%|████      | 6/15 [00:16<00:25,  2.78s/it]Ranking users:  47%|████▋     | 7/15 [00:19<00:22,  2.78s/it]Ranking users:  53%|█████▎    | 8/15 [00:22<00:19,  2.77s/it]Ranking users:  60%|██████    | 9/15 [00:25<00:16,  2.77s/it]Ranking users:  67%|██████▋   | 10/15 [00:28<00:13,  2.77s/it]Ranking users:  73%|███████▎  | 11/15 [00:30<00:11,  2.76s/it]Ranking users:  80%|████████  | 12/15 [00:33<00:08,  2.78s/it]Ranking users:  87%|████████▋ | 13/15 [00:36<00:05,  2.77s/it]Ranking users:  93%|█████████▎| 14/15 [00:39<00:02,  2.77s/it]Ranking users: 100%|██████████| 15/15 [00:41<00:00,  2.77s/it]Ranking users: 100%|██████████| 15/15 [00:41<00:00,  2.79s/it]
+[2026-04-25 23:12:31,438][__main__][INFO] - metrics: {'recall': {10: 0.1116645485162735, 100: 0.11393564194440842}, 'ndcg': {10: 0.11538557708263397, 100: 0.10312089323997498}, 'hitrate': {10: 0.5046666860580444, 100: 0.8206666707992554}, 'coverage': {10: 0.005541779884795364, 100: 0.028743671601635705}}
+[2026-04-25 23:12:31,479][__main__][INFO] - Done → saved/catboost_p5_zq_int_real_logloss_42
+=== catboost_p5_zq_int_permuted_logloss_42 ===
+[2026-04-25 23:12:33,723][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: zq_int
+features_variant: permuted
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_zq_int_permuted_logloss_42
+out_dir: saved/catboost_p5_zq_int_permuted_logloss_42
+
+[2026-04-25 23:12:33,742][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:12:34,503][__main__][INFO] - Interaction features: preset=zq_int variant=permuted features=['zq_dot', 'zq_cos']
+[2026-04-25 23:12:38,775][__main__][INFO] - X_tr shape=(1000000, 20) X_va shape=(100000, 20)
+0:	learn: 0.6114996	test: 0.6127960	best: 0.6127960 (0)	total: 91.5ms	remaining: 10.9s
+30:	learn: 0.2881060	test: 0.3091146	best: 0.3091146 (30)	total: 803ms	remaining: 2.31s
+60:	learn: 0.2771610	test: 0.3042551	best: 0.3042551 (60)	total: 1.5s	remaining: 1.45s
+90:	learn: 0.2736062	test: 0.3028864	best: 0.3028770 (85)	total: 2.2s	remaining: 700ms
+119:	learn: 0.2716874	test: 0.3021413	best: 0.3021413 (119)	total: 2.91s	remaining: 0us
+
+bestTest = 0.3021413113
+bestIteration = 119
+
+[2026-04-25 23:12:41,763][__main__][INFO] - Training done. best_iteration=119
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:03<00:43,  3.09s/it]Ranking users:  13%|█▎        | 2/15 [00:05<00:37,  2.90s/it]Ranking users:  20%|██        | 3/15 [00:08<00:33,  2.82s/it]Ranking users:  27%|██▋       | 4/15 [00:11<00:30,  2.80s/it]Ranking users:  33%|███▎      | 5/15 [00:14<00:27,  2.78s/it]Ranking users:  40%|████      | 6/15 [00:16<00:24,  2.77s/it]Ranking users:  47%|████▋     | 7/15 [00:19<00:22,  2.77s/it]Ranking users:  53%|█████▎    | 8/15 [00:22<00:19,  2.76s/it]Ranking users:  60%|██████    | 9/15 [00:25<00:16,  2.76s/it]Ranking users:  67%|██████▋   | 10/15 [00:27<00:13,  2.76s/it]Ranking users:  73%|███████▎  | 11/15 [00:30<00:11,  2.76s/it]Ranking users:  80%|████████  | 12/15 [00:33<00:08,  2.76s/it]Ranking users:  87%|████████▋ | 13/15 [00:36<00:05,  2.76s/it]Ranking users:  93%|█████████▎| 14/15 [00:38<00:02,  2.76s/it]Ranking users: 100%|██████████| 15/15 [00:41<00:00,  2.76s/it]Ranking users: 100%|██████████| 15/15 [00:41<00:00,  2.78s/it]
+[2026-04-25 23:13:23,948][__main__][INFO] - metrics: {'recall': {10: 0.06087592616677284, 100: 0.0692204162478447}, 'ndcg': {10: 0.05952363461256027, 100: 0.05874289572238922}, 'hitrate': {10: 0.31066668033599854, 100: 0.6866666674613953}, 'coverage': {10: 0.0005978683693140227, 100: 0.0025562705277721357}}
+[2026-04-25 23:13:23,991][__main__][INFO] - Done → saved/catboost_p5_zq_int_permuted_logloss_42
+=== catboost_p5_hsk_int_real_logloss_42 ===
+[2026-04-25 23:13:26,271][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: hsk_int
+features_variant: real
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_hsk_int_real_logloss_42
+out_dir: saved/catboost_p5_hsk_int_real_logloss_42
+
+[2026-04-25 23:13:26,291][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:13:26,993][src.catboost_ranker.interactions][INFO] - HSK prefix2 groups: 125 unique
+[2026-04-25 23:13:47,969][src.catboost_ranker.interactions][INFO] - HSK prefix3 groups: 575 unique
+[2026-04-25 23:14:10,736][__main__][INFO] - Interaction features: preset=hsk_int variant=real features=['hsk_prefix2_count', 'hsk_prefix2_distinct', 'hsk_prefix2_rank_inv', 'hsk_prefix3_count', 'hsk_prefix3_distinct', 'hsk_prefix3_rank_inv']
+[2026-04-25 23:14:15,803][__main__][INFO] - X_tr shape=(1000000, 24) X_va shape=(100000, 24)
+0:	learn: 0.4164763	test: 0.4352497	best: 0.4352497 (0)	total: 98.3ms	remaining: 11.7s
+Stopped by overfitting detector  (20 iterations wait)
+
+bestTest = 0.2255130431
+bestIteration = 7
+
+Shrink model to first 8 iterations.
+[2026-04-25 23:14:16,711][__main__][INFO] - Training done. best_iteration=7
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:01<00:26,  1.89s/it]Ranking users:  13%|█▎        | 2/15 [00:03<00:23,  1.81s/it]Ranking users:  20%|██        | 3/15 [00:04<00:19,  1.59s/it]Ranking users:  27%|██▋       | 4/15 [00:06<00:16,  1.50s/it]Ranking users:  33%|███▎      | 5/15 [00:07<00:14,  1.45s/it]Ranking users:  40%|████      | 6/15 [00:09<00:12,  1.42s/it]Ranking users:  47%|████▋     | 7/15 [00:10<00:11,  1.40s/it]Ranking users:  53%|█████▎    | 8/15 [00:11<00:09,  1.39s/it]Ranking users:  60%|██████    | 9/15 [00:13<00:08,  1.38s/it]Ranking users:  67%|██████▋   | 10/15 [00:14<00:06,  1.37s/it]Ranking users:  73%|███████▎  | 11/15 [00:15<00:05,  1.37s/it]Ranking users:  80%|████████  | 12/15 [00:17<00:04,  1.36s/it]Ranking users:  87%|████████▋ | 13/15 [00:18<00:02,  1.36s/it]Ranking users:  93%|█████████▎| 14/15 [00:19<00:01,  1.36s/it]Ranking users: 100%|██████████| 15/15 [00:21<00:00,  1.36s/it]Ranking users: 100%|██████████| 15/15 [00:21<00:00,  1.42s/it]
+[2026-04-25 23:14:38,460][__main__][INFO] - metrics: {'recall': {10: 0.06502963602542877, 100: 0.09087095409631729}, 'ndcg': {10: 0.06403367966413498, 100: 0.07516395300626755}, 'hitrate': {10: 0.3606666624546051, 100: 0.7960000038146973}, 'coverage': {10: 0.009826503198212527, 100: 0.0592004660307289}}
+[2026-04-25 23:14:38,500][__main__][INFO] - Done → saved/catboost_p5_hsk_int_real_logloss_42
+=== catboost_p5_hsk_int_permuted_logloss_42 ===
+[2026-04-25 23:14:40,817][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: hsk_int
+features_variant: permuted
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_hsk_int_permuted_logloss_42
+out_dir: saved/catboost_p5_hsk_int_permuted_logloss_42
+
+[2026-04-25 23:14:40,836][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:14:41,559][src.catboost_ranker.interactions][INFO] - HSK prefix2 groups: 125 unique
+[2026-04-25 23:15:03,682][src.catboost_ranker.interactions][INFO] - HSK prefix3 groups: 575 unique
+[2026-04-25 23:15:28,362][__main__][INFO] - Interaction features: preset=hsk_int variant=permuted features=['hsk_prefix2_count', 'hsk_prefix2_distinct', 'hsk_prefix2_rank_inv', 'hsk_prefix3_count', 'hsk_prefix3_distinct', 'hsk_prefix3_rank_inv']
+[2026-04-25 23:15:33,465][__main__][INFO] - X_tr shape=(1000000, 24) X_va shape=(100000, 24)
+0:	learn: 0.4258138	test: 0.4561300	best: 0.4561300 (0)	total: 94.5ms	remaining: 11.2s
+Stopped by overfitting detector  (20 iterations wait)
+
+bestTest = 0.2844766002
+bestIteration = 5
+
+Shrink model to first 6 iterations.
+[2026-04-25 23:15:34,312][__main__][INFO] - Training done. best_iteration=5
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:01<00:26,  1.86s/it]Ranking users:  13%|█▎        | 2/15 [00:03<00:23,  1.82s/it]Ranking users:  20%|██        | 3/15 [00:05<00:20,  1.67s/it]Ranking users:  27%|██▋       | 4/15 [00:06<00:17,  1.56s/it]Ranking users:  33%|███▎      | 5/15 [00:07<00:14,  1.50s/it]Ranking users:  40%|████      | 6/15 [00:09<00:13,  1.45s/it]Ranking users:  47%|████▋     | 7/15 [00:10<00:11,  1.43s/it]Ranking users:  53%|█████▎    | 8/15 [00:12<00:09,  1.41s/it]Ranking users:  60%|██████    | 9/15 [00:13<00:08,  1.40s/it]Ranking users:  67%|██████▋   | 10/15 [00:14<00:06,  1.39s/it]Ranking users:  73%|███████▎  | 11/15 [00:16<00:05,  1.39s/it]Ranking users:  80%|████████  | 12/15 [00:17<00:04,  1.38s/it]Ranking users:  87%|████████▋ | 13/15 [00:18<00:02,  1.38s/it]Ranking users:  93%|█████████▎| 14/15 [00:20<00:01,  1.38s/it]Ranking users: 100%|██████████| 15/15 [00:21<00:00,  1.38s/it]Ranking users: 100%|██████████| 15/15 [00:21<00:00,  1.44s/it]
+[2026-04-25 23:15:56,408][__main__][INFO] - metrics: {'recall': {10: 0.026639683172106743, 100: 0.04729888588190079}, 'ndcg': {10: 0.025060119107365608, 100: 0.03814801946282387}, 'hitrate': {10: 0.15333333611488342, 100: 0.6113333106040955}, 'coverage': {10: 0.01716955317004373, 100: 0.09153134784824875}}
+[2026-04-25 23:15:56,448][__main__][INFO] - Done → saved/catboost_p5_hsk_int_permuted_logloss_42
+=== catboost_p5_codemf_int_real_logloss_42 ===
+[2026-04-25 23:15:58,773][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: codemf_int
+features_variant: real
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_codemf_int_real_logloss_42
+out_dir: saved/catboost_p5_codemf_int_real_logloss_42
+
+[2026-04-25 23:15:58,792][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:15:59,540][__main__][INFO] - Interaction features: preset=codemf_int variant=real features=['codemf_score']
+[2026-04-25 23:16:03,471][__main__][INFO] - X_tr shape=(1000000, 19) X_va shape=(100000, 19)
+0:	learn: 0.6439931	test: 0.6444677	best: 0.6444677 (0)	total: 83.8ms	remaining: 9.97s
+30:	learn: 0.2996693	test: 0.3126108	best: 0.3126108 (30)	total: 520ms	remaining: 1.49s
+60:	learn: 0.2788856	test: 0.2990567	best: 0.2990567 (60)	total: 947ms	remaining: 916ms
+90:	learn: 0.2730773	test: 0.2968683	best: 0.2968417 (89)	total: 1.36s	remaining: 434ms
+119:	learn: 0.2707654	test: 0.2962539	best: 0.2962539 (119)	total: 1.76s	remaining: 0us
+
+bestTest = 0.2962539442
+bestIteration = 119
+
+[2026-04-25 23:16:05,316][__main__][INFO] - Training done. best_iteration=119
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:02<00:41,  2.96s/it]Ranking users:  13%|█▎        | 2/15 [00:05<00:36,  2.79s/it]Ranking users:  20%|██        | 3/15 [00:08<00:32,  2.73s/it]Ranking users:  27%|██▋       | 4/15 [00:10<00:29,  2.70s/it]Ranking users:  33%|███▎      | 5/15 [00:13<00:26,  2.69s/it]Ranking users:  40%|████      | 6/15 [00:16<00:24,  2.68s/it]Ranking users:  47%|████▋     | 7/15 [00:18<00:21,  2.67s/it]Ranking users:  53%|█████▎    | 8/15 [00:21<00:18,  2.67s/it]Ranking users:  60%|██████    | 9/15 [00:24<00:15,  2.66s/it]Ranking users:  67%|██████▋   | 10/15 [00:26<00:13,  2.66s/it]Ranking users:  73%|███████▎  | 11/15 [00:29<00:10,  2.66s/it]Ranking users:  80%|████████  | 12/15 [00:32<00:07,  2.66s/it]Ranking users:  87%|████████▋ | 13/15 [00:34<00:05,  2.66s/it]Ranking users:  93%|█████████▎| 14/15 [00:37<00:02,  2.66s/it]Ranking users: 100%|██████████| 15/15 [00:40<00:00,  2.66s/it]Ranking users: 100%|██████████| 15/15 [00:40<00:00,  2.68s/it]
+[2026-04-25 23:16:45,989][__main__][INFO] - metrics: {'recall': {10: 0.07523598521947861, 100: 0.08162926882505417}, 'ndcg': {10: 0.07705765962600708, 100: 0.07196995615959167}, 'hitrate': {10: 0.3840000033378601, 100: 0.7379999756813049}, 'coverage': {10: 0.001375863747331629, 100: 0.005020561306419037}}
+[2026-04-25 23:16:46,031][__main__][INFO] - Done → saved/catboost_p5_codemf_int_real_logloss_42
+=== catboost_p5_codemf_int_permuted_logloss_42 ===
+[2026-04-25 23:16:47,949][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: codemf_int
+features_variant: permuted
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_codemf_int_permuted_logloss_42
+out_dir: saved/catboost_p5_codemf_int_permuted_logloss_42
+
+[2026-04-25 23:16:47,966][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:16:48,695][__main__][INFO] - Interaction features: preset=codemf_int variant=permuted features=['codemf_score']
+[2026-04-25 23:16:52,749][__main__][INFO] - X_tr shape=(1000000, 19) X_va shape=(100000, 19)
+0:	learn: 0.6440310	test: 0.6450164	best: 0.6450164 (0)	total: 101ms	remaining: 12s
+30:	learn: 0.3007658	test: 0.3177540	best: 0.3177540 (30)	total: 546ms	remaining: 1.57s
+60:	learn: 0.2806017	test: 0.3049479	best: 0.3049479 (60)	total: 1.01s	remaining: 979ms
+90:	learn: 0.2750352	test: 0.3028047	best: 0.3027365 (87)	total: 1.44s	remaining: 459ms
+119:	learn: 0.2726192	test: 0.3021080	best: 0.3020336 (115)	total: 1.86s	remaining: 0us
+
+bestTest = 0.3020336424
+bestIteration = 115
+
+Shrink model to first 116 iterations.
+[2026-04-25 23:16:54,684][__main__][INFO] - Training done. best_iteration=115
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:02<00:41,  2.99s/it]Ranking users:  13%|█▎        | 2/15 [00:05<00:36,  2.83s/it]Ranking users:  20%|██        | 3/15 [00:08<00:33,  2.77s/it]Ranking users:  27%|██▋       | 4/15 [00:11<00:30,  2.74s/it]Ranking users:  33%|███▎      | 5/15 [00:13<00:27,  2.72s/it]Ranking users:  40%|████      | 6/15 [00:16<00:24,  2.71s/it]Ranking users:  47%|████▋     | 7/15 [00:19<00:21,  2.70s/it]Ranking users:  53%|█████▎    | 8/15 [00:21<00:18,  2.70s/it]Ranking users:  60%|██████    | 9/15 [00:24<00:16,  2.69s/it]Ranking users:  67%|██████▋   | 10/15 [00:27<00:13,  2.69s/it]Ranking users:  73%|███████▎  | 11/15 [00:29<00:10,  2.69s/it]Ranking users:  80%|████████  | 12/15 [00:32<00:08,  2.69s/it]Ranking users:  87%|████████▋ | 13/15 [00:35<00:05,  2.69s/it]Ranking users:  93%|█████████▎| 14/15 [00:37<00:02,  2.69s/it]Ranking users: 100%|██████████| 15/15 [00:40<00:00,  2.69s/it]Ranking users: 100%|██████████| 15/15 [00:40<00:00,  2.71s/it]
+[2026-04-25 23:17:35,841][__main__][INFO] - metrics: {'recall': {10: 0.06163042038679123, 100: 0.06897923350334167}, 'ndcg': {10: 0.06016312167048454, 100: 0.058482930064201355}, 'hitrate': {10: 0.31200000643730164, 100: 0.6853333115577698}, 'coverage': {10: 0.0006630206916110636, 100: 0.002422133393631169}}
+[2026-04-25 23:17:35,881][__main__][INFO] - Done → saved/catboost_p5_codemf_int_permuted_logloss_42
+=== catboost_p5_all_semantic_real_logloss_42 ===
+[2026-04-25 23:17:37,811][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: all_semantic
+features_variant: real
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_all_semantic_real_logloss_42
+out_dir: saved/catboost_p5_all_semantic_real_logloss_42
+
+[2026-04-25 23:17:37,828][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:17:38,619][src.catboost_ranker.interactions][INFO] - HSK prefix2 groups: 125 unique
+[2026-04-25 23:18:00,527][src.catboost_ranker.interactions][INFO] - HSK prefix3 groups: 575 unique
+[2026-04-25 23:18:23,536][__main__][INFO] - Interaction features: preset=all_semantic variant=real features=['content_dot', 'content_cos', 'zq_dot', 'zq_cos', 'codemf_score', 'hsk_prefix2_count', 'hsk_prefix2_distinct', 'hsk_prefix2_rank_inv', 'hsk_prefix3_count', 'hsk_prefix3_distinct', 'hsk_prefix3_rank_inv']
+[2026-04-25 23:18:29,159][__main__][INFO] - X_tr shape=(1000000, 29) X_va shape=(100000, 29)
+0:	learn: 0.4189837	test: 0.4373581	best: 0.4373581 (0)	total: 98.8ms	remaining: 11.8s
+Stopped by overfitting detector  (20 iterations wait)
+
+bestTest = 0.221060468
+bestIteration = 5
+
+Shrink model to first 6 iterations.
+[2026-04-25 23:18:30,041][__main__][INFO] - Training done. best_iteration=5
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:03<00:42,  3.06s/it]Ranking users:  13%|█▎        | 2/15 [00:05<00:37,  2.91s/it]Ranking users:  20%|██        | 3/15 [00:07<00:29,  2.49s/it]Ranking users:  27%|██▋       | 4/15 [00:09<00:25,  2.31s/it]Ranking users:  33%|███▎      | 5/15 [00:12<00:24,  2.41s/it]Ranking users:  40%|████      | 6/15 [00:14<00:20,  2.24s/it]Ranking users:  47%|████▋     | 7/15 [00:16<00:17,  2.17s/it]Ranking users:  53%|█████▎    | 8/15 [00:18<00:15,  2.15s/it]Ranking users:  60%|██████    | 9/15 [00:20<00:13,  2.19s/it]Ranking users:  67%|██████▋   | 10/15 [00:23<00:11,  2.29s/it]Ranking users:  73%|███████▎  | 11/15 [00:26<00:09,  2.44s/it]Ranking users:  80%|████████  | 12/15 [00:28<00:07,  2.36s/it]Ranking users:  87%|████████▋ | 13/15 [00:30<00:04,  2.36s/it]Ranking users:  93%|█████████▎| 14/15 [00:32<00:02,  2.28s/it]Ranking users: 100%|██████████| 15/15 [00:35<00:00,  2.44s/it]Ranking users: 100%|██████████| 15/15 [00:35<00:00,  2.37s/it]
+[2026-04-25 23:19:06,045][__main__][INFO] - metrics: {'recall': {10: 0.10731640458106995, 100: 0.1289997100830078}, 'ndcg': {10: 0.10456956177949905, 100: 0.11194076389074326}, 'hitrate': {10: 0.5013333559036255, 100: 0.8500000238418579}, 'coverage': {10: 0.010466528952542282, 100: 0.06481123072736819}}
+[2026-04-25 23:19:06,086][__main__][INFO] - Done → saved/catboost_p5_all_semantic_real_logloss_42
+=== catboost_p5_all_semantic_permuted_logloss_42 ===
+[2026-04-25 23:19:08,525][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: all_semantic
+features_variant: permuted
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_all_semantic_permuted_logloss_42
+out_dir: saved/catboost_p5_all_semantic_permuted_logloss_42
+
+[2026-04-25 23:19:08,544][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:19:09,336][src.catboost_ranker.interactions][INFO] - HSK prefix2 groups: 125 unique
+[2026-04-25 23:19:31,298][src.catboost_ranker.interactions][INFO] - HSK prefix3 groups: 575 unique
+[2026-04-25 23:19:55,497][__main__][INFO] - Interaction features: preset=all_semantic variant=permuted features=['content_dot', 'content_cos', 'zq_dot', 'zq_cos', 'codemf_score', 'hsk_prefix2_count', 'hsk_prefix2_distinct', 'hsk_prefix2_rank_inv', 'hsk_prefix3_count', 'hsk_prefix3_distinct', 'hsk_prefix3_rank_inv']
+[2026-04-25 23:20:01,084][__main__][INFO] - X_tr shape=(1000000, 29) X_va shape=(100000, 29)
+0:	learn: 0.4243944	test: 0.4543280	best: 0.4543280 (0)	total: 92.9ms	remaining: 11.1s
+Stopped by overfitting detector  (20 iterations wait)
+
+bestTest = 0.2884837513
+bestIteration = 5
+
+Shrink model to first 6 iterations.
+[2026-04-25 23:20:01,981][__main__][INFO] - Training done. best_iteration=5
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:   7%|▋         | 1/15 [00:02<00:39,  2.80s/it]Ranking users:  13%|█▎        | 2/15 [00:05<00:34,  2.69s/it]Ranking users:  20%|██        | 3/15 [00:07<00:31,  2.61s/it]Ranking users:  27%|██▋       | 4/15 [00:09<00:26,  2.39s/it]Ranking users:  33%|███▎      | 5/15 [00:12<00:25,  2.54s/it]Ranking users:  40%|████      | 6/15 [00:14<00:21,  2.38s/it]Ranking users:  47%|████▋     | 7/15 [00:17<00:18,  2.35s/it]Ranking users:  53%|█████▎    | 8/15 [00:19<00:16,  2.29s/it]Ranking users:  60%|██████    | 9/15 [00:21<00:13,  2.28s/it]Ranking users:  67%|██████▋   | 10/15 [00:23<00:11,  2.32s/it]Ranking users:  73%|███████▎  | 11/15 [00:26<00:09,  2.32s/it]Ranking users:  80%|████████  | 12/15 [00:28<00:07,  2.41s/it]Ranking users:  87%|████████▋ | 13/15 [00:31<00:04,  2.41s/it]Ranking users:  93%|█████████▎| 14/15 [00:33<00:02,  2.42s/it]Ranking users: 100%|██████████| 15/15 [00:36<00:00,  2.40s/it]Ranking users: 100%|██████████| 15/15 [00:36<00:00,  2.41s/it]
+[2026-04-25 23:20:38,599][__main__][INFO] - metrics: {'recall': {10: 0.03462222218513489, 100: 0.04527616500854492}, 'ndcg': {10: 0.03455928713083267, 100: 0.038965221494436264}, 'hitrate': {10: 0.1886666715145111, 100: 0.5666666626930237}, 'coverage': {10: 0.024865192180188327, 100: 0.11351067539963285}}
+[2026-04-25 23:20:38,640][__main__][INFO] - Done → saved/catboost_p5_all_semantic_permuted_logloss_42
+All P5 runs done (seed=42, loss=logloss).

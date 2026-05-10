@@ -1,0 +1,80 @@
+[18:03:41] INFO: sasrec-id run: sasrec_id_seed43
+[18:03:41] INFO: catalog: n_items=260927
+[18:03:47] INFO: global distinct top: top-1 count = 3698
+[18:03:47] INFO: prefix-1: 16 групп, mean size=550.9
+[18:03:47] INFO: prefix-2: 126 групп, mean size=70.0
+[18:03:47] INFO: prefix-3: 575 групп, mean size=15.3
+[18:03:47] INFO: val: n_query=7687
+[18:03:48] INFO: test: n_query=8428
+[18:03:48] INFO: loaded full-catalog SASRec-ID metrics: {'val': {'ndcg@10': 0.27420493960380554, 'recall@10': 0.2551930546760559, 'hitrate@10': 0.7132821679115295}, 'test': {'ndcg@10': 0.19146941602230072, 'recall@10': 0.1724572628736496, 'hitrate@10': 0.5895823240280151}}
+[18:04:01] INFO:   val global_pop             M=50    cand_recall@M=0.0316 rerank_ndcg@10=0.1279 rerank_recall@10=0.1164
+[18:04:02] INFO:   val hsk_prefix2_distinct   M=50    cand_recall@M=0.0529 rerank_ndcg@10=0.1871 rerank_recall@10=0.1741
+[18:04:02] INFO:   val hsk_prefix3_distinct   M=50    cand_recall@M=0.0604 rerank_ndcg@10=0.2046 rerank_recall@10=0.1913
+[18:04:02] INFO:   val continuous_knn         M=50    cand_recall@M=0.0609 rerank_ndcg@10=0.2022 rerank_recall@10=0.1898
+[18:04:02] INFO:   val union_semantic         M=50    cand_recall@M=0.0604 rerank_ndcg@10=0.2046 rerank_recall@10=0.1913
+[18:04:16] INFO:   val global_pop             M=100   cand_recall@M=0.0491 rerank_ndcg@10=0.1395 rerank_recall@10=0.1278
+[18:04:16] INFO:   val hsk_prefix2_distinct   M=100   cand_recall@M=0.0866 rerank_ndcg@10=0.1966 rerank_recall@10=0.1836
+[18:04:17] INFO:   val hsk_prefix3_distinct   M=100   cand_recall@M=0.0968 rerank_ndcg@10=0.2136 rerank_recall@10=0.1999
+[18:04:17] INFO:   val continuous_knn         M=100   cand_recall@M=0.0995 rerank_ndcg@10=0.2097 rerank_recall@10=0.1961
+[18:04:17] INFO:   val union_semantic         M=100   cand_recall@M=0.0968 rerank_ndcg@10=0.2136 rerank_recall@10=0.1999
+[18:04:31] INFO:   val global_pop             M=200   cand_recall@M=0.0763 rerank_ndcg@10=0.1527 rerank_recall@10=0.1404
+[18:04:32] INFO:   val hsk_prefix2_distinct   M=200   cand_recall@M=0.1363 rerank_ndcg@10=0.2067 rerank_recall@10=0.1921
+[18:04:32] INFO:   val hsk_prefix3_distinct   M=200   cand_recall@M=0.1523 rerank_ndcg@10=0.2235 rerank_recall@10=0.2082
+[18:04:33] INFO:   val continuous_knn         M=200   cand_recall@M=0.1560 rerank_ndcg@10=0.2155 rerank_recall@10=0.2017
+[18:04:33] INFO:   val union_semantic         M=200   cand_recall@M=0.1523 rerank_ndcg@10=0.2235 rerank_recall@10=0.2082
+[18:04:47] INFO:   val global_pop             M=500   cand_recall@M=0.1316 rerank_ndcg@10=0.1654 rerank_recall@10=0.1523
+[18:04:48] INFO:   val hsk_prefix2_distinct   M=500   cand_recall@M=0.2328 rerank_ndcg@10=0.2169 rerank_recall@10=0.2013
+[18:04:49] INFO:   val hsk_prefix3_distinct   M=500   cand_recall@M=0.2577 rerank_ndcg@10=0.2346 rerank_recall@10=0.2180
+[18:04:50] INFO:   val continuous_knn         M=500   cand_recall@M=0.2658 rerank_ndcg@10=0.2244 rerank_recall@10=0.2079
+[18:04:51] INFO:   val union_semantic         M=500   cand_recall@M=0.2577 rerank_ndcg@10=0.2346 rerank_recall@10=0.2180
+[18:05:06] INFO:   val global_pop             M=1000  cand_recall@M=0.1945 rerank_ndcg@10=0.1786 rerank_recall@10=0.1647
+[18:05:08] INFO:   val hsk_prefix2_distinct   M=1000  cand_recall@M=0.3317 rerank_ndcg@10=0.2239 rerank_recall@10=0.2074
+[18:05:10] INFO:   val hsk_prefix3_distinct   M=1000  cand_recall@M=0.3632 rerank_ndcg@10=0.2449 rerank_recall@10=0.2273
+[18:05:11] INFO:   val continuous_knn         M=1000  cand_recall@M=0.3719 rerank_ndcg@10=0.2312 rerank_recall@10=0.2136
+[18:05:13] INFO:   val union_semantic         M=1000  cand_recall@M=0.3636 rerank_ndcg@10=0.2449 rerank_recall@10=0.2273
+[18:05:30] INFO:   val global_pop             M=2000  cand_recall@M=0.2779 rerank_ndcg@10=0.1896 rerank_recall@10=0.1745
+[18:05:33] INFO:   val hsk_prefix2_distinct   M=2000  cand_recall@M=0.4464 rerank_ndcg@10=0.2325 rerank_recall@10=0.2149
+[18:05:37] INFO:   val hsk_prefix3_distinct   M=2000  cand_recall@M=0.4846 rerank_ndcg@10=0.2555 rerank_recall@10=0.2377
+[18:05:40] INFO:   val continuous_knn         M=2000  cand_recall@M=0.4885 rerank_ndcg@10=0.2374 rerank_recall@10=0.2188
+[18:05:43] INFO:   val union_semantic         M=2000  cand_recall@M=0.4847 rerank_ndcg@10=0.2554 rerank_recall@10=0.2375
+[18:06:10] INFO:   val global_pop             M=5000  cand_recall@M=0.4174 rerank_ndcg@10=0.2066 rerank_recall@10=0.1897
+[18:06:18] INFO:   val hsk_prefix2_distinct   M=5000  cand_recall@M=0.6117 rerank_ndcg@10=0.2461 rerank_recall@10=0.2271
+[18:06:27] INFO:   val hsk_prefix3_distinct   M=5000  cand_recall@M=0.6547 rerank_ndcg@10=0.2748 rerank_recall@10=0.2567
+[18:06:36] INFO:   val continuous_knn         M=5000  cand_recall@M=0.6368 rerank_ndcg@10=0.2436 rerank_recall@10=0.2242
+[18:06:44] INFO:   val union_semantic         M=5000  cand_recall@M=0.6563 rerank_ndcg@10=0.2745 rerank_recall@10=0.2564
+[18:07:00] INFO:   test global_pop             M=50    cand_recall@M=0.0317 rerank_ndcg@10=0.1102 rerank_recall@10=0.1015
+[18:07:00] INFO:   test hsk_prefix2_distinct   M=50    cand_recall@M=0.0519 rerank_ndcg@10=0.1520 rerank_recall@10=0.1445
+[18:07:00] INFO:   test hsk_prefix3_distinct   M=50    cand_recall@M=0.0538 rerank_ndcg@10=0.1609 rerank_recall@10=0.1523
+[18:07:00] INFO:   test continuous_knn         M=50    cand_recall@M=0.0603 rerank_ndcg@10=0.1697 rerank_recall@10=0.1623
+[18:07:01] INFO:   test union_semantic         M=50    cand_recall@M=0.0538 rerank_ndcg@10=0.1609 rerank_recall@10=0.1523
+[18:07:16] INFO:   test global_pop             M=100   cand_recall@M=0.0492 rerank_ndcg@10=0.1166 rerank_recall@10=0.1084
+[18:07:16] INFO:   test hsk_prefix2_distinct   M=100   cand_recall@M=0.0832 rerank_ndcg@10=0.1578 rerank_recall@10=0.1498
+[18:07:16] INFO:   test hsk_prefix3_distinct   M=100   cand_recall@M=0.0872 rerank_ndcg@10=0.1661 rerank_recall@10=0.1578
+[18:07:17] INFO:   test continuous_knn         M=100   cand_recall@M=0.0976 rerank_ndcg@10=0.1735 rerank_recall@10=0.1653
+[18:07:17] INFO:   test union_semantic         M=100   cand_recall@M=0.0872 rerank_ndcg@10=0.1661 rerank_recall@10=0.1578
+[18:07:32] INFO:   test global_pop             M=200   cand_recall@M=0.0779 rerank_ndcg@10=0.1260 rerank_recall@10=0.1179
+[18:07:33] INFO:   test hsk_prefix2_distinct   M=200   cand_recall@M=0.1308 rerank_ndcg@10=0.1636 rerank_recall@10=0.1546
+[18:07:33] INFO:   test hsk_prefix3_distinct   M=200   cand_recall@M=0.1373 rerank_ndcg@10=0.1694 rerank_recall@10=0.1608
+[18:07:34] INFO:   test continuous_knn         M=200   cand_recall@M=0.1542 rerank_ndcg@10=0.1743 rerank_recall@10=0.1658
+[18:07:34] INFO:   test union_semantic         M=200   cand_recall@M=0.1373 rerank_ndcg@10=0.1694 rerank_recall@10=0.1608
+[18:07:50] INFO:   test global_pop             M=500   cand_recall@M=0.1309 rerank_ndcg@10=0.1334 rerank_recall@10=0.1249
+[18:07:51] INFO:   test hsk_prefix2_distinct   M=500   cand_recall@M=0.2247 rerank_ndcg@10=0.1672 rerank_recall@10=0.1579
+[18:07:52] INFO:   test hsk_prefix3_distinct   M=500   cand_recall@M=0.2335 rerank_ndcg@10=0.1729 rerank_recall@10=0.1637
+[18:07:53] INFO:   test continuous_knn         M=500   cand_recall@M=0.2623 rerank_ndcg@10=0.1742 rerank_recall@10=0.1643
+[18:07:54] INFO:   test union_semantic         M=500   cand_recall@M=0.2335 rerank_ndcg@10=0.1729 rerank_recall@10=0.1637
+[18:08:10] INFO:   test global_pop             M=1000  cand_recall@M=0.1934 rerank_ndcg@10=0.1408 rerank_recall@10=0.1320
+[18:08:12] INFO:   test hsk_prefix2_distinct   M=1000  cand_recall@M=0.3188 rerank_ndcg@10=0.1691 rerank_recall@10=0.1590
+[18:08:14] INFO:   test hsk_prefix3_distinct   M=1000  cand_recall@M=0.3269 rerank_ndcg@10=0.1753 rerank_recall@10=0.1651
+[18:08:15] INFO:   test continuous_knn         M=1000  cand_recall@M=0.3650 rerank_ndcg@10=0.1744 rerank_recall@10=0.1633
+[18:08:17] INFO:   test union_semantic         M=1000  cand_recall@M=0.3272 rerank_ndcg@10=0.1755 rerank_recall@10=0.1652
+[18:08:36] INFO:   test global_pop             M=2000  cand_recall@M=0.2748 rerank_ndcg@10=0.1485 rerank_recall@10=0.1390
+[18:08:40] INFO:   test hsk_prefix2_distinct   M=2000  cand_recall@M=0.4281 rerank_ndcg@10=0.1716 rerank_recall@10=0.1597
+[18:08:43] INFO:   test hsk_prefix3_distinct   M=2000  cand_recall@M=0.4299 rerank_ndcg@10=0.1782 rerank_recall@10=0.1668
+[18:08:46] INFO:   test continuous_knn         M=2000  cand_recall@M=0.4800 rerank_ndcg@10=0.1743 rerank_recall@10=0.1620
+[18:08:50] INFO:   test union_semantic         M=2000  cand_recall@M=0.4303 rerank_ndcg@10=0.1783 rerank_recall@10=0.1669
+[18:09:19] INFO:   test global_pop             M=5000  cand_recall@M=0.4138 rerank_ndcg@10=0.1572 rerank_recall@10=0.1456
+[18:09:28] INFO:   test hsk_prefix2_distinct   M=5000  cand_recall@M=0.5855 rerank_ndcg@10=0.1762 rerank_recall@10=0.1621
+[18:09:38] INFO:   test hsk_prefix3_distinct   M=5000  cand_recall@M=0.5741 rerank_ndcg@10=0.1837 rerank_recall@10=0.1703
+[18:09:48] INFO:   test continuous_knn         M=5000  cand_recall@M=0.6261 rerank_ndcg@10=0.1777 rerank_recall@10=0.1627
+[18:09:58] INFO:   test union_semantic         M=5000  cand_recall@M=0.5771 rerank_ndcg@10=0.1836 rerank_recall@10=0.1702
+[18:09:58] INFO: DONE. outputs → /Users/ivanpleskov/Desktop/TermPaper/exp/saved/candidate_generation/seed43

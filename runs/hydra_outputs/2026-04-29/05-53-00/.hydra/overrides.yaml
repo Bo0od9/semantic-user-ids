@@ -1,0 +1,6 @@
+- feature_preset=all_semantic
+- features_variant=real
+- loss_mode=logloss
+- trainer.seed=44
+- run_name=catboost_p5_all_semantic_real_logloss_44
+- out_dir=saved/catboost_p5_all_semantic_real_logloss_44

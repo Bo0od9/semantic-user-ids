@@ -1,0 +1,6 @@
+[2026-04-21 22:49:22,026][__main__][INFO] - model=sasrec_id split_set=full seed=42 device=mps
+[2026-04-21 22:49:42,990][src.sasrec.trainer][INFO] - [epoch 2/5 step 50] loss=20.4572 tau=0.1025 grad_norm=1.669
+[2026-04-21 22:49:54,523][src.sasrec.trainer][INFO] - [epoch 3/5 step 100] loss=20.4286 tau=0.1018 grad_norm=1.507
+[2026-04-21 22:50:03,936][src.sasrec.trainer][INFO] - [epoch 5/5 step 150] loss=20.0207 tau=0.0985 grad_norm=2.263
+[2026-04-21 22:50:29,454][src.sasrec.trainer][INFO] - [step 175] new best ndcg@10=0.10501
+[2026-04-21 22:51:32,004][__main__][INFO] - DONE. best val ndcg@10=0.10501. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_smoke_e5 vectors_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_vectors/sasrec_id_smoke_e5

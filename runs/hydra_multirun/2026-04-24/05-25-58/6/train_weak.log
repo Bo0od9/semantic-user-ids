@@ -1,0 +1,21 @@
+[2026-04-24 05:42:01,606][__main__][INFO] - model=weak run=weak_rqvae_fpmc_learnable_real_seed42 arch=fpmc code_kind=learnable variant=real seed=42 device=mps
+[2026-04-24 05:42:05,562][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-04-24 05:42:05,933][__main__][INFO] - trainable params: 34028480
+[2026-04-24 05:42:05,936][__main__][INFO] - train users: 8793
+[2026-04-24 05:42:15,762][src.weakmodels.trainer][INFO] - [epoch 2/20 step 50] loss=21.7900 grad_norm=0.290
+[2026-04-24 05:42:21,164][src.weakmodels.trainer][INFO] - [epoch 3/20 step 100] loss=20.5947 grad_norm=0.737
+[2026-04-24 05:42:26,471][src.weakmodels.trainer][INFO] - [epoch 5/20 step 150] loss=20.5265 grad_norm=0.765
+[2026-04-24 05:42:31,745][src.weakmodels.trainer][INFO] - [epoch 6/20 step 200] loss=20.5559 grad_norm=1.184
+[2026-04-24 05:42:37,217][src.weakmodels.trainer][INFO] - [epoch 8/20 step 250] loss=20.5497 grad_norm=0.903
+[2026-04-24 05:42:42,517][src.weakmodels.trainer][INFO] - [epoch 9/20 step 300] loss=20.4996 grad_norm=0.832
+[2026-04-24 05:42:47,887][src.weakmodels.trainer][INFO] - [epoch 10/20 step 350] loss=20.4179 grad_norm=1.043
+[2026-04-24 05:42:53,184][src.weakmodels.trainer][INFO] - [epoch 12/20 step 400] loss=20.3898 grad_norm=0.799
+[2026-04-24 05:42:58,461][src.weakmodels.trainer][INFO] - [epoch 13/20 step 450] loss=20.5539 grad_norm=0.869
+[2026-04-24 05:43:04,002][src.weakmodels.trainer][INFO] - [epoch 15/20 step 500] loss=20.3296 grad_norm=0.924
+[2026-04-24 05:43:24,048][src.weakmodels.trainer][INFO] - [step 500] new best ndcg@10=0.11085
+[2026-04-24 05:43:29,514][src.weakmodels.trainer][INFO] - [epoch 16/20 step 550] loss=20.2402 grad_norm=0.852
+[2026-04-24 05:43:34,657][src.weakmodels.trainer][INFO] - [epoch 18/20 step 600] loss=20.3079 grad_norm=0.974
+[2026-04-24 05:43:39,912][src.weakmodels.trainer][INFO] - [epoch 19/20 step 650] loss=20.3857 grad_norm=1.132
+[2026-04-24 05:43:45,186][src.weakmodels.trainer][INFO] - [epoch 20/20 step 700] loss=20.4001 grad_norm=1.086
+[2026-04-24 05:44:05,270][src.weakmodels.trainer][INFO] - [step 700] new best ndcg@10=0.11555
+[2026-04-24 05:44:52,115][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_fpmc_learnable_real_seed42 best val ndcg@10=0.11555

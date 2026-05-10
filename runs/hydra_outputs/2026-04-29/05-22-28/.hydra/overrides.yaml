@@ -1,0 +1,6 @@
+- feature_preset=hsk_int
+- features_variant=permuted
+- loss_mode=logloss
+- trainer.seed=42
+- run_name=catboost_p5_hsk_int_permuted_logloss_42
+- out_dir=saved/catboost_p5_hsk_int_permuted_logloss_42

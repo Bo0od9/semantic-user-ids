@@ -1,0 +1,49 @@
+data:
+  split_set: full
+  k_values:
+  - 10
+  - 100
+  metrics:
+  - recall
+  - ndcg
+  - hitrate
+  - coverage
+  primary_k: 10
+trainer:
+  device: auto
+  seed: 42
+  epochs: 20
+  batch_size: 256
+  eval_batch_size: 256
+  lr: 0.001
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  eval_every: 500
+  early_stopping_patience: 3
+  tuning_metric: ndcg@10
+  log_every: 50
+  num_workers: 2
+  cudnn_deterministic: true
+  n_uniform_negatives: 4096
+  init_temperature: 0.05
+  max_n_pos_per_step: 8192
+wandb:
+  enabled: false
+  project: semantic-user-ids
+  entity: bod9-hse-university
+  mode: online
+  tags: []
+model:
+  d_code: 64
+  code_source:
+    kind: precomputed
+    D: 4
+    K: 256
+    source:
+      type: hskmeans_frozen
+      hskmeans_run_name: hskmeans_B16-8-8_m5_seed${trainer.seed}
+model_name: fusion_3_2_hskmeans
+sasrec_run_name: sasrec_id_seed${trainer.seed}
+codes_variant: real
+permute_seed: ${trainer.seed}
+run_name: fusion_3_2_hskmeans_${codes_variant}_seed${trainer.seed}

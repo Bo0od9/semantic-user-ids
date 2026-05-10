@@ -1,0 +1,5 @@
+[2026-04-24 03:11:47,810][__main__][INFO] - model=weak run=smoke_weak_neumf arch=neumf code_kind=none variant=none seed=42 device=mps
+[2026-04-24 03:11:51,909][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-04-24 03:11:52,295][__main__][INFO] - trainable params: 34621953
+[2026-04-24 03:11:52,296][__main__][INFO] - train users: 8793
+[2026-04-24 03:15:07,566][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00050

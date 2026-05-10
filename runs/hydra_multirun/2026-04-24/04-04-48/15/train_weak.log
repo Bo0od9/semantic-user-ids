@@ -1,0 +1,21 @@
+[2026-04-24 04:45:47,015][__main__][INFO] - model=weak run=weak_twotower_learnable_permuted_seed42 arch=twotower code_kind=learnable variant=permuted seed=42 device=mps
+[2026-04-24 04:45:51,072][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-04-24 04:45:51,334][__main__][INFO] - trainable params: 17493312
+[2026-04-24 04:45:51,337][__main__][INFO] - train users: 8793
+[2026-04-24 04:46:00,632][src.weakmodels.trainer][INFO] - [epoch 2/20 step 50] loss=20.6620 grad_norm=3.361
+[2026-04-24 04:46:05,609][src.weakmodels.trainer][INFO] - [epoch 3/20 step 100] loss=20.3791 grad_norm=1.452
+[2026-04-24 04:46:10,605][src.weakmodels.trainer][INFO] - [epoch 5/20 step 150] loss=20.3900 grad_norm=1.501
+[2026-04-24 04:46:15,628][src.weakmodels.trainer][INFO] - [epoch 6/20 step 200] loss=20.3174 grad_norm=1.664
+[2026-04-24 04:46:20,239][src.weakmodels.trainer][INFO] - [epoch 8/20 step 250] loss=20.5480 grad_norm=1.694
+[2026-04-24 04:46:24,833][src.weakmodels.trainer][INFO] - [epoch 9/20 step 300] loss=20.5574 grad_norm=1.534
+[2026-04-24 04:46:29,414][src.weakmodels.trainer][INFO] - [epoch 10/20 step 350] loss=20.3623 grad_norm=2.007
+[2026-04-24 04:46:33,993][src.weakmodels.trainer][INFO] - [epoch 12/20 step 400] loss=20.3844 grad_norm=1.477
+[2026-04-24 04:46:38,584][src.weakmodels.trainer][INFO] - [epoch 13/20 step 450] loss=20.3009 grad_norm=1.666
+[2026-04-24 04:46:43,170][src.weakmodels.trainer][INFO] - [epoch 15/20 step 500] loss=20.3233 grad_norm=3.672
+[2026-04-24 04:47:02,729][src.weakmodels.trainer][INFO] - [step 500] new best ndcg@10=0.09692
+[2026-04-24 04:47:07,441][src.weakmodels.trainer][INFO] - [epoch 16/20 step 550] loss=20.3077 grad_norm=1.467
+[2026-04-24 04:47:12,049][src.weakmodels.trainer][INFO] - [epoch 18/20 step 600] loss=20.3976 grad_norm=1.664
+[2026-04-24 04:47:16,658][src.weakmodels.trainer][INFO] - [epoch 19/20 step 650] loss=20.3702 grad_norm=2.319
+[2026-04-24 04:47:21,253][src.weakmodels.trainer][INFO] - [epoch 20/20 step 700] loss=20.4354 grad_norm=2.066
+[2026-04-24 04:47:40,775][src.weakmodels.trainer][INFO] - [step 700] ndcg@10=0.09462 (best=0.09692 @ step 500, no_improve=1/3)
+[2026-04-24 04:48:26,450][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_twotower_learnable_permuted_seed42 best val ndcg@10=0.09692

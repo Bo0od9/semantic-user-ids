@@ -1,0 +1,19 @@
+model:
+  branching:
+  - 16
+  - 16
+  - 8
+trainer:
+  seed: 42
+  device: auto
+  cudnn_deterministic: true
+  n_init: 5
+  max_iter: 100
+  min_cluster_size: 5
+  eval_batch_size: 4096
+source_run: sasrec_content_seed42_mean
+run_name: null
+eval:
+  neighbor_ks:
+  - 10
+  - 50

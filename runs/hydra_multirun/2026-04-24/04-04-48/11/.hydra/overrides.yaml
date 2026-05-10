@@ -1,0 +1,4 @@
+- model.arch=fpmc
+- model.code_kind=learnable
+- code_variant=permuted
+- trainer.seed=44

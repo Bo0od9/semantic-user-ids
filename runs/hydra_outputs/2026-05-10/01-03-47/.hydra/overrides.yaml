@@ -1,0 +1,4 @@
+- model.branching=[32,16,8]
+- trainer.min_cluster_size=3
+- trainer.seed=43
+- source_run=sasrec_content_seed43_mean

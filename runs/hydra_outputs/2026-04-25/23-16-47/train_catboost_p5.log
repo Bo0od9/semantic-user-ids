@@ -1,0 +1,55 @@
+[2026-04-25 23:16:47,949][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+feature_preset: codemf_int
+features_variant: permuted
+loss_mode: logloss
+interactions:
+  sasrec_content_run: sasrec_content_seed${trainer.seed}_mean
+  audio_centroid_run: audio_centroid
+  rqvae_run: rqvae_D4_K256_seed${trainer.seed}
+  codemf_run: codemf_3_7_seed${trainer.seed}
+  hskmeans_run: hskmeans_B16-8-8_m5_seed${trainer.seed}
+run_name: catboost_p5_codemf_int_permuted_logloss_42
+out_dir: saved/catboost_p5_codemf_int_permuted_logloss_42
+
+[2026-04-25 23:16:47,966][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-25 23:16:48,695][__main__][INFO] - Interaction features: preset=codemf_int variant=permuted features=['codemf_score']
+[2026-04-25 23:16:52,749][__main__][INFO] - X_tr shape=(1000000, 19) X_va shape=(100000, 19)
+[2026-04-25 23:16:54,684][__main__][INFO] - Training done. best_iteration=115
+[2026-04-25 23:17:35,841][__main__][INFO] - metrics: {'recall': {10: 0.06163042038679123, 100: 0.06897923350334167}, 'ndcg': {10: 0.06016312167048454, 100: 0.058482930064201355}, 'hitrate': {10: 0.31200000643730164, 100: 0.6853333115577698}, 'coverage': {10: 0.0006630206916110636, 100: 0.002422133393631169}}
+[2026-04-25 23:17:35,881][__main__][INFO] - Done → saved/catboost_p5_codemf_int_permuted_logloss_42

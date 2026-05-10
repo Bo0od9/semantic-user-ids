@@ -1,0 +1,36 @@
+[2026-05-06 21:19:57,864][__main__][INFO] - model=weak run=weak_sasrec_gated_prefix_permuted_uidstable_seed42 arch=sasrec_gated_prefix code_kind=prefix_tokens variant=permuted_uidstable seed=42 device=mps
+[2026-05-06 21:20:02,670][__main__][INFO] - prefix-token encoding: K_per_level=(17, 126, 576) for D=3
+[2026-05-06 21:20:02,673][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-06 21:20:02,896][__main__][INFO] - trainable params: 16867119
+[2026-05-06 21:20:02,899][__main__][INFO] - train users: 8793
+[2026-05-06 21:20:14,843][src.weakmodels.trainer][INFO] - [epoch 1/20 step 50] loss=19.7522 grad_norm=5.514
+[2026-05-06 21:20:19,883][src.weakmodels.trainer][INFO] - [epoch 2/20 step 100] loss=19.1973 grad_norm=5.738
+[2026-05-06 21:20:24,773][src.weakmodels.trainer][INFO] - [epoch 3/20 step 150] loss=19.0404 grad_norm=4.040
+[2026-05-06 21:20:30,172][src.weakmodels.trainer][INFO] - [epoch 3/20 step 200] loss=18.8464 grad_norm=5.726
+[2026-05-06 21:20:35,693][src.weakmodels.trainer][INFO] - [epoch 4/20 step 250] loss=18.8496 grad_norm=5.339
+[2026-05-06 21:20:41,002][src.weakmodels.trainer][INFO] - [epoch 5/20 step 300] loss=19.0042 grad_norm=4.840
+[2026-05-06 21:20:47,583][src.weakmodels.trainer][INFO] - [epoch 6/20 step 350] loss=18.8081 grad_norm=3.833
+[2026-05-06 21:20:53,932][src.weakmodels.trainer][INFO] - [epoch 6/20 step 400] loss=19.1080 grad_norm=5.762
+[2026-05-06 21:21:00,391][src.weakmodels.trainer][INFO] - [epoch 7/20 step 450] loss=18.8700 grad_norm=4.389
+[2026-05-06 21:21:06,328][src.weakmodels.trainer][INFO] - [epoch 8/20 step 500] loss=18.8541 grad_norm=4.278
+[2026-05-06 21:21:39,222][src.weakmodels.trainer][INFO] - [step 500] new best ndcg@10=0.08541
+[2026-05-06 21:21:48,812][src.weakmodels.trainer][INFO] - [epoch 8/20 step 550] loss=18.7215 grad_norm=5.412
+[2026-05-06 21:21:54,860][src.weakmodels.trainer][INFO] - [epoch 9/20 step 600] loss=18.5737 grad_norm=4.068
+[2026-05-06 21:22:01,318][src.weakmodels.trainer][INFO] - [epoch 10/20 step 650] loss=19.0089 grad_norm=5.607
+[2026-05-06 21:22:07,121][src.weakmodels.trainer][INFO] - [epoch 11/20 step 700] loss=18.8506 grad_norm=5.510
+[2026-05-06 21:22:11,916][src.weakmodels.trainer][INFO] - [epoch 11/20 step 750] loss=18.7895 grad_norm=5.997
+[2026-05-06 21:22:17,060][src.weakmodels.trainer][INFO] - [epoch 12/20 step 800] loss=19.0449 grad_norm=7.545
+[2026-05-06 21:22:24,071][src.weakmodels.trainer][INFO] - [epoch 13/20 step 850] loss=18.5955 grad_norm=6.327
+[2026-05-06 21:22:29,292][src.weakmodels.trainer][INFO] - [epoch 14/20 step 900] loss=18.5493 grad_norm=4.211
+[2026-05-06 21:22:34,272][src.weakmodels.trainer][INFO] - [epoch 14/20 step 950] loss=18.8008 grad_norm=5.652
+[2026-05-06 21:22:39,237][src.weakmodels.trainer][INFO] - [epoch 15/20 step 1000] loss=18.5652 grad_norm=5.974
+[2026-05-06 21:23:13,197][src.weakmodels.trainer][INFO] - [step 1000] new best ndcg@10=0.08622
+[2026-05-06 21:23:27,869][src.weakmodels.trainer][INFO] - [epoch 16/20 step 1050] loss=18.4724 grad_norm=5.520
+[2026-05-06 21:23:38,429][src.weakmodels.trainer][INFO] - [epoch 16/20 step 1100] loss=18.6031 grad_norm=4.391
+[2026-05-06 21:23:45,118][src.weakmodels.trainer][INFO] - [epoch 17/20 step 1150] loss=18.5818 grad_norm=4.210
+[2026-05-06 21:23:50,057][src.weakmodels.trainer][INFO] - [epoch 18/20 step 1200] loss=18.9665 grad_norm=5.932
+[2026-05-06 21:23:57,029][src.weakmodels.trainer][INFO] - [epoch 19/20 step 1250] loss=18.5875 grad_norm=4.749
+[2026-05-06 21:24:04,112][src.weakmodels.trainer][INFO] - [epoch 19/20 step 1300] loss=18.5665 grad_norm=5.535
+[2026-05-06 21:24:10,922][src.weakmodels.trainer][INFO] - [epoch 20/20 step 1350] loss=18.7262 grad_norm=5.332
+[2026-05-06 21:24:41,651][src.weakmodels.trainer][INFO] - [step 1380] new best ndcg@10=0.08859
+[2026-05-06 21:25:47,551][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_sasrec_gated_prefix_permuted_uidstable_seed42 best val ndcg@10=0.08859

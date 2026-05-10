@@ -1,0 +1,6 @@
+- model.arch=bprmf
+- model.code_kind=learnable
+- model.code_D=1
+- code_variant=real
+- trainer.seed=43
+- run_name=weak_$\{model.arch\}_hsk_lvl1_$\{code_variant\}_seed$\{trainer.seed\}

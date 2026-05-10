@@ -1,0 +1,2 @@
+name,method_pair,metric,mean_delta,delta_seed42,delta_seed43,delta_seed44,compat_seed42,compat_seed43,compat_seed44,global_pop_seed42,global_pop_seed43,global_pop_seed44,n_positive_seeds,sign_3of3,bootstrap_ci_lo,bootstrap_ci_hi,delta_threshold,pass
+H5a_cohort_item_coverage,R2_compat_candgen,rerank_coverage@10,0.11212586917669183,0.11438065052677569,0.10960153606181039,0.11239542094148938,0.11819014513637914,0.11341486316096072,0.11620491555109283,0.0038094946096034524,0.0038133270991503373,0.0038094946096034524,3,True,0.10960153606181039,0.11438065052677569,0.05,True

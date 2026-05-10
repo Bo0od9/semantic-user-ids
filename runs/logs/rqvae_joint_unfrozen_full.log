@@ -1,0 +1,202 @@
+=== seed=42 ===
+[2026-04-23 17:30:34,283][__main__][INFO] - run=rqvae_joint_unfrozen_seed42 seed=42 split_set=full lambda_rec=1.0 d_latent=64 D=4 K=256 device=mps
+[2026-04-23 17:30:34,550][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-04-23 17:30:34,558][__main__][INFO] - z_u^content users: train=8815 val=7687 test=8428
+[2026-04-23 17:30:34,564][__main__][INFO] - joint trainable params: head=12480 backbone=16812288 (freeze_sasrec=False)
+[2026-04-23 17:30:38,288][__main__][INFO] - train users: 8793 (dropped 22 without z_u^content or too-short)
+/Users/ivanpleskov/Desktop/TermPaper/exp/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py:124: UserWarning: init_kmeans: batch size 64 < K=256; centroids will contain duplicates and rely on dead-code reset to recover
+  return func(*args, **kwargs)
+[2026-04-23 17:30:45,202][src.rqvae.joint_trainer][INFO] - k-means init done in latent space on first batch (size=64)
+[2026-04-23 17:30:48,679][src.rqvae.joint_trainer][INFO] - [epoch 1/20 step 50] total=12.7724 recon=0.2137 commit=0.1191 recsys=12.5290 tau=0.0487 grad_norm=6.182 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 17:30:51,920][src.rqvae.joint_trainer][INFO] - [epoch 1/20 step 100] total=11.9805 recon=0.1912 commit=0.0261 recsys=11.7827 tau=0.0486 grad_norm=6.346 util=['1.00', '1.00', '1.00', '1.00'] n_reset=1
+[2026-04-23 17:30:55,374][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 150] total=12.1964 recon=0.1759 commit=0.0115 recsys=12.0176 tau=0.0484 grad_norm=6.482 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:30:58,559][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 200] total=11.9055 recon=0.1635 commit=0.0091 recsys=11.7397 tau=0.0482 grad_norm=6.877 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 17:31:01,832][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 250] total=11.6659 recon=0.1569 commit=0.0049 recsys=11.5078 tau=0.0478 grad_norm=6.744 util=['1.00', '1.00', '1.00', '1.00'] n_reset=8
+[2026-04-23 17:31:04,906][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 300] total=11.9602 recon=0.1770 commit=0.0047 recsys=11.7820 tau=0.0475 grad_norm=6.712 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:31:08,005][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 350] total=11.6421 recon=0.1766 commit=0.0032 recsys=11.4647 tau=0.0473 grad_norm=7.281 util=['1.00', '1.00', '1.00', '1.00'] n_reset=27
+[2026-04-23 17:31:11,310][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 400] total=12.1320 recon=0.1803 commit=0.0160 recsys=11.9476 tau=0.0471 grad_norm=7.781 util=['1.00', '1.00', '1.00', '1.00'] n_reset=8
+[2026-04-23 17:31:14,453][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 450] total=12.2013 recon=0.1642 commit=0.0022 recsys=12.0365 tau=0.0468 grad_norm=6.658 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:31:17,790][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 500] total=11.1590 recon=0.1824 commit=0.0037 recsys=10.9757 tau=0.0468 grad_norm=7.455 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:31:21,134][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 550] total=12.4639 recon=0.1525 commit=0.0019 recsys=12.3109 tau=0.0464 grad_norm=7.607 util=['1.00', '1.00', '1.00', '1.00'] n_reset=8
+[2026-04-23 17:31:24,226][src.rqvae.joint_trainer][INFO] - [epoch 5/20 step 600] total=12.2665 recon=0.1747 commit=0.0108 recsys=12.0891 tau=0.0465 grad_norm=6.935 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:31:27,291][src.rqvae.joint_trainer][INFO] - [epoch 5/20 step 650] total=12.2779 recon=0.1648 commit=0.0020 recsys=12.1126 tau=0.0465 grad_norm=7.228 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:31:30,506][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 700] total=12.0797 recon=0.1675 commit=0.0019 recsys=11.9117 tau=0.0462 grad_norm=6.889 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:31:33,481][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 750] total=12.4964 recon=0.1747 commit=0.0030 recsys=12.3210 tau=0.0465 grad_norm=7.487 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:31:36,585][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 800] total=13.1009 recon=0.1585 commit=0.0105 recsys=12.9398 tau=0.0466 grad_norm=7.460 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:31:39,684][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 850] total=12.8433 recon=0.1457 commit=0.0018 recsys=12.6972 tau=0.0468 grad_norm=6.650 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:31:42,857][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 900] total=12.8248 recon=0.1581 commit=0.0019 recsys=12.6662 tau=0.0470 grad_norm=6.602 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:31:45,796][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 950] total=12.8069 recon=0.1792 commit=0.0084 recsys=12.6256 tau=0.0471 grad_norm=7.584 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:31:48,927][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1000] total=13.2468 recon=0.1549 commit=0.0013 recsys=13.0916 tau=0.0476 grad_norm=8.337 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:31:51,992][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1050] total=12.1860 recon=0.1735 commit=0.0022 recsys=12.0120 tau=0.0479 grad_norm=6.897 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:31:55,005][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1100] total=12.8911 recon=0.1693 commit=0.0053 recsys=12.7206 tau=0.0479 grad_norm=7.429 util=['1.00', '1.00', '1.00', '1.00'] n_reset=17
+[2026-04-23 17:31:57,898][src.rqvae.joint_trainer][INFO] - [epoch 9/20 step 1150] total=12.6999 recon=0.1603 commit=0.0017 recsys=12.5392 tau=0.0483 grad_norm=7.111 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:32:00,837][src.rqvae.joint_trainer][INFO] - [epoch 9/20 step 1200] total=13.3280 recon=0.1498 commit=0.0015 recsys=13.1779 tau=0.0484 grad_norm=7.463 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:32:03,930][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1250] total=13.1044 recon=0.1431 commit=0.0013 recsys=12.9609 tau=0.0486 grad_norm=7.505 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:32:07,065][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1300] total=12.0847 recon=0.1732 commit=0.0014 recsys=11.9112 tau=0.0484 grad_norm=8.350 util=['1.00', '1.00', '1.00', '1.00'] n_reset=7
+[2026-04-23 17:32:10,263][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1350] total=12.9600 recon=0.1660 commit=0.0023 recsys=12.7934 tau=0.0487 grad_norm=7.989 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:32:13,397][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1400] total=12.9603 recon=0.1579 commit=0.0024 recsys=12.8017 tau=0.0489 grad_norm=7.302 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:32:16,489][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1450] total=12.7438 recon=0.1642 commit=0.0025 recsys=12.5790 tau=0.0488 grad_norm=7.845 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:32:19,418][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1500] total=13.5813 recon=0.1333 commit=0.0013 recsys=13.4476 tau=0.0487 grad_norm=7.517 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:32:22,423][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1550] total=12.1052 recon=0.1938 commit=0.0028 recsys=11.9107 tau=0.0491 grad_norm=6.829 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:32:25,394][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1600] total=12.2483 recon=0.1677 commit=0.0020 recsys=12.0801 tau=0.0489 grad_norm=7.673 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:32:28,424][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1650] total=13.2277 recon=0.1592 commit=0.0019 recsys=13.0680 tau=0.0489 grad_norm=7.642 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:32:31,510][src.rqvae.joint_trainer][INFO] - [epoch 13/20 step 1700] total=12.7728 recon=0.1585 commit=0.0019 recsys=12.6138 tau=0.0490 grad_norm=6.312 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:32:34,751][src.rqvae.joint_trainer][INFO] - [epoch 13/20 step 1750] total=12.4633 recon=0.1825 commit=0.0029 recsys=12.2801 tau=0.0491 grad_norm=7.291 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:32:37,734][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1800] total=12.5173 recon=0.1595 commit=0.0014 recsys=12.3574 tau=0.0489 grad_norm=7.444 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:32:40,737][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1850] total=12.5708 recon=0.1652 commit=0.0014 recsys=12.4052 tau=0.0490 grad_norm=7.277 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:32:43,822][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1900] total=11.9359 recon=0.1636 commit=0.0022 recsys=11.7717 tau=0.0492 grad_norm=7.757 util=['1.00', '1.00', '1.00', '1.00'] n_reset=6
+[2026-04-23 17:32:46,663][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 1950] total=12.4509 recon=0.1546 commit=0.0016 recsys=12.2960 tau=0.0489 grad_norm=7.553 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:32:49,745][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 2000] total=12.2227 recon=0.1744 commit=0.0021 recsys=12.0478 tau=0.0491 grad_norm=7.876 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:33:12,751][src.rqvae.joint_trainer][INFO] - [step 2000] new best ndcg@10=0.26962 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:33:15,657][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 2050] total=12.5192 recon=0.1848 commit=0.0017 recsys=12.3339 tau=0.0491 grad_norm=7.852 util=['1.00', '1.00', '1.00', '1.00'] n_reset=17
+[2026-04-23 17:33:18,532][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2100] total=12.4543 recon=0.1652 commit=0.0011 recsys=12.2889 tau=0.0488 grad_norm=7.535 util=['1.00', '1.00', '1.00', '1.00'] n_reset=5
+[2026-04-23 17:33:21,456][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2150] total=12.8133 recon=0.1446 commit=0.0014 recsys=12.6683 tau=0.0490 grad_norm=7.417 util=['1.00', '1.00', '1.00', '1.00'] n_reset=7
+[2026-04-23 17:33:24,505][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2200] total=12.8345 recon=0.1773 commit=0.0018 recsys=12.6568 tau=0.0489 grad_norm=8.582 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:33:27,439][src.rqvae.joint_trainer][INFO] - [epoch 17/20 step 2250] total=12.5564 recon=0.1577 commit=0.0017 recsys=12.3983 tau=0.0486 grad_norm=7.805 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:33:30,237][src.rqvae.joint_trainer][INFO] - [epoch 17/20 step 2300] total=12.5821 recon=0.1831 commit=0.0104 recsys=12.3965 tau=0.0489 grad_norm=8.159 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:33:33,246][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2350] total=11.7811 recon=0.1929 commit=0.0164 recsys=11.5842 tau=0.0490 grad_norm=7.924 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:33:36,013][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2400] total=12.5310 recon=0.1802 commit=0.0020 recsys=12.3503 tau=0.0490 grad_norm=7.703 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:33:38,710][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2450] total=12.4071 recon=0.1735 commit=0.0025 recsys=12.2330 tau=0.0488 grad_norm=8.309 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:33:41,515][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2500] total=12.9274 recon=0.1527 commit=0.0015 recsys=12.7743 tau=0.0487 grad_norm=7.563 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:33:44,263][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2550] total=12.0338 recon=0.1641 commit=0.0017 recsys=11.8693 tau=0.0484 grad_norm=7.607 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:33:47,028][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2600] total=12.4381 recon=0.1750 commit=0.0023 recsys=12.2626 tau=0.0482 grad_norm=7.488 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:33:49,683][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2650] total=13.1404 recon=0.1524 commit=0.0019 recsys=12.9875 tau=0.0482 grad_norm=7.658 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:33:52,505][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2700] total=12.7970 recon=0.1597 commit=0.0024 recsys=12.6366 tau=0.0481 grad_norm=7.693 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:33:55,113][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2750] total=12.2351 recon=0.1461 commit=0.0021 recsys=12.0885 tau=0.0481 grad_norm=7.286 util=['1.00', '1.00', '1.00', '1.00'] n_reset=20
+[2026-04-23 17:34:17,877][src.rqvae.joint_trainer][INFO] - [step 2760] new best ndcg@10=0.27275 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:35:11,060][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/rqvae_joint_unfrozen_seed42 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_codes/rqvae_joint_unfrozen_seed42 best val/ndcg@10=0.27275 utilization=['1.00', '1.00', '1.00', '1.00']
+=== seed=43 ===
+[2026-04-23 17:35:13,343][__main__][INFO] - run=rqvae_joint_unfrozen_seed43 seed=43 split_set=full lambda_rec=1.0 d_latent=64 D=4 K=256 device=mps
+[2026-04-23 17:35:13,606][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed43/model_best.pth
+[2026-04-23 17:35:13,614][__main__][INFO] - z_u^content users: train=8815 val=7687 test=8428
+[2026-04-23 17:35:13,620][__main__][INFO] - joint trainable params: head=12480 backbone=16812288 (freeze_sasrec=False)
+[2026-04-23 17:35:17,532][__main__][INFO] - train users: 8793 (dropped 22 without z_u^content or too-short)
+/Users/ivanpleskov/Desktop/TermPaper/exp/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py:124: UserWarning: init_kmeans: batch size 64 < K=256; centroids will contain duplicates and rely on dead-code reset to recover
+  return func(*args, **kwargs)
+[2026-04-23 17:35:24,596][src.rqvae.joint_trainer][INFO] - k-means init done in latent space on first batch (size=64)
+[2026-04-23 17:35:27,692][src.rqvae.joint_trainer][INFO] - [epoch 1/20 step 50] total=12.4951 recon=0.1851 commit=0.1117 recsys=12.2820 tau=0.0484 grad_norm=6.920 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 17:35:30,698][src.rqvae.joint_trainer][INFO] - [epoch 1/20 step 100] total=12.2941 recon=0.1655 commit=0.0248 recsys=12.1224 tau=0.0482 grad_norm=6.555 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 17:35:33,950][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 150] total=11.6514 recon=0.1776 commit=0.0136 recsys=11.4704 tau=0.0480 grad_norm=5.793 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:35:37,151][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 200] total=11.4928 recon=0.1718 commit=0.0099 recsys=11.3185 tau=0.0481 grad_norm=6.901 util=['1.00', '1.00', '1.00', '1.00'] n_reset=3
+[2026-04-23 17:35:40,412][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 250] total=11.5408 recon=0.1721 commit=0.0073 recsys=11.3669 tau=0.0477 grad_norm=6.559 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-23 17:35:43,612][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 300] total=12.1586 recon=0.1659 commit=0.0059 recsys=11.9913 tau=0.0475 grad_norm=6.605 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:35:46,951][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 350] total=11.7584 recon=0.2094 commit=0.0088 recsys=11.5468 tau=0.0472 grad_norm=8.192 util=['1.00', '1.00', '1.00', '1.00'] n_reset=18
+[2026-04-23 17:35:50,273][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 400] total=11.9253 recon=0.1694 commit=0.0043 recsys=11.7548 tau=0.0471 grad_norm=7.265 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:35:53,529][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 450] total=12.1167 recon=0.1666 commit=0.0034 recsys=11.9493 tau=0.0467 grad_norm=6.298 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:35:56,799][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 500] total=12.4801 recon=0.1418 commit=0.0023 recsys=12.3377 tau=0.0465 grad_norm=6.079 util=['1.00', '1.00', '1.00', '1.00'] n_reset=18
+[2026-04-23 17:36:00,094][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 550] total=11.4454 recon=0.1801 commit=0.0041 recsys=11.2643 tau=0.0463 grad_norm=7.407 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-23 17:36:03,299][src.rqvae.joint_trainer][INFO] - [epoch 5/20 step 600] total=11.9996 recon=0.1788 commit=0.0044 recsys=11.8197 tau=0.0460 grad_norm=7.044 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:36:06,392][src.rqvae.joint_trainer][INFO] - [epoch 5/20 step 650] total=11.8617 recon=0.1548 commit=0.0027 recsys=11.7062 tau=0.0460 grad_norm=6.442 util=['1.00', '1.00', '1.00', '1.00'] n_reset=17
+[2026-04-23 17:36:09,613][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 700] total=11.3907 recon=0.1735 commit=0.0030 recsys=11.2164 tau=0.0460 grad_norm=6.271 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:36:12,738][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 750] total=12.2452 recon=0.1691 commit=0.0033 recsys=12.0753 tau=0.0458 grad_norm=7.099 util=['1.00', '1.00', '1.00', '1.00'] n_reset=17
+[2026-04-23 17:36:15,948][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 800] total=11.9990 recon=0.1632 commit=0.0030 recsys=11.8351 tau=0.0464 grad_norm=7.674 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:36:18,914][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 850] total=11.3061 recon=0.1812 commit=0.0023 recsys=11.1243 tau=0.0464 grad_norm=7.091 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:36:22,099][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 900] total=12.4395 recon=0.1543 commit=0.0021 recsys=12.2846 tau=0.0467 grad_norm=6.100 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:36:25,208][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 950] total=12.1445 recon=0.1734 commit=0.0020 recsys=11.9706 tau=0.0471 grad_norm=7.041 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:36:28,302][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1000] total=12.7184 recon=0.1773 commit=0.0032 recsys=12.5403 tau=0.0475 grad_norm=7.364 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:36:31,311][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1050] total=11.8389 recon=0.1626 commit=0.0015 recsys=11.6760 tau=0.0478 grad_norm=6.942 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:36:34,368][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1100] total=12.5387 recon=0.1600 commit=0.0016 recsys=12.3783 tau=0.0481 grad_norm=6.991 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:36:37,325][src.rqvae.joint_trainer][INFO] - [epoch 9/20 step 1150] total=10.7524 recon=0.2083 commit=0.0026 recsys=10.5434 tau=0.0485 grad_norm=7.050 util=['1.00', '1.00', '1.00', '1.00'] n_reset=7
+[2026-04-23 17:36:40,513][src.rqvae.joint_trainer][INFO] - [epoch 9/20 step 1200] total=12.5531 recon=0.1522 commit=0.0018 recsys=12.4005 tau=0.0489 grad_norm=7.368 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:36:43,466][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1250] total=11.9149 recon=0.1526 commit=0.0044 recsys=11.7613 tau=0.0493 grad_norm=7.191 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:36:46,693][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1300] total=12.6245 recon=0.1618 commit=0.0018 recsys=12.4623 tau=0.0496 grad_norm=8.437 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:36:49,933][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1350] total=11.5694 recon=0.1709 commit=0.0058 recsys=11.3970 tau=0.0495 grad_norm=6.710 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:36:53,222][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1400] total=12.4500 recon=0.1544 commit=0.0036 recsys=12.2947 tau=0.0500 grad_norm=6.672 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:36:56,289][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1450] total=13.2269 recon=0.1378 commit=0.0093 recsys=13.0867 tau=0.0503 grad_norm=6.232 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:36:59,320][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1500] total=12.2047 recon=0.1581 commit=0.0039 recsys=12.0456 tau=0.0505 grad_norm=6.730 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:37:02,483][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1550] total=11.6285 recon=0.1912 commit=0.0076 recsys=11.4353 tau=0.0505 grad_norm=8.093 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:37:05,540][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1600] total=12.5011 recon=0.1455 commit=0.0024 recsys=12.3550 tau=0.0506 grad_norm=6.440 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:37:08,549][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1650] total=12.9014 recon=0.1615 commit=0.0040 recsys=12.7390 tau=0.0505 grad_norm=7.017 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:37:11,524][src.rqvae.joint_trainer][INFO] - [epoch 13/20 step 1700] total=11.7632 recon=0.1546 commit=0.0031 recsys=11.6078 tau=0.0507 grad_norm=6.811 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:37:14,380][src.rqvae.joint_trainer][INFO] - [epoch 13/20 step 1750] total=12.9534 recon=0.1504 commit=0.0034 recsys=12.8022 tau=0.0512 grad_norm=6.743 util=['1.00', '1.00', '1.00', '1.00'] n_reset=5
+[2026-04-23 17:37:17,594][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1800] total=11.8125 recon=0.1809 commit=0.0078 recsys=11.6296 tau=0.0510 grad_norm=8.036 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:37:20,702][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1850] total=12.5439 recon=0.1660 commit=0.0030 recsys=12.3771 tau=0.0512 grad_norm=7.422 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:37:23,612][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1900] total=12.6527 recon=0.1435 commit=0.0052 recsys=12.5080 tau=0.0511 grad_norm=6.522 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:37:26,238][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 1950] total=13.1649 recon=0.1642 commit=0.0046 recsys=12.9995 tau=0.0515 grad_norm=7.028 util=['1.00', '1.00', '1.00', '1.00'] n_reset=3
+[2026-04-23 17:37:29,244][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 2000] total=12.3585 recon=0.1643 commit=0.0022 recsys=12.1937 tau=0.0516 grad_norm=7.372 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:37:52,456][src.rqvae.joint_trainer][INFO] - [step 2000] new best ndcg@10=0.27626 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:37:55,642][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 2050] total=12.6558 recon=0.1456 commit=0.0035 recsys=12.5094 tau=0.0512 grad_norm=7.298 util=['1.00', '1.00', '1.00', '1.00'] n_reset=8
+[2026-04-23 17:37:58,466][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2100] total=11.7487 recon=0.1817 commit=0.0039 recsys=11.5661 tau=0.0513 grad_norm=7.020 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:38:01,192][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2150] total=11.3162 recon=0.1727 commit=0.0052 recsys=11.1422 tau=0.0515 grad_norm=8.522 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:38:04,242][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2200] total=12.9419 recon=0.1392 commit=0.0034 recsys=12.8019 tau=0.0514 grad_norm=7.175 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:38:07,065][src.rqvae.joint_trainer][INFO] - [epoch 17/20 step 2250] total=12.7134 recon=0.1551 commit=0.0030 recsys=12.5576 tau=0.0513 grad_norm=7.463 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:38:09,740][src.rqvae.joint_trainer][INFO] - [epoch 17/20 step 2300] total=12.8104 recon=0.1548 commit=0.0046 recsys=12.6544 tau=0.0512 grad_norm=7.035 util=['1.00', '1.00', '1.00', '1.00'] n_reset=8
+[2026-04-23 17:38:12,620][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2350] total=13.0488 recon=0.1481 commit=0.0039 recsys=12.8998 tau=0.0511 grad_norm=7.108 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:38:15,539][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2400] total=12.0731 recon=0.1871 commit=0.0057 recsys=11.8846 tau=0.0513 grad_norm=7.565 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:38:18,240][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2450] total=12.8271 recon=0.1555 commit=0.0023 recsys=12.6710 tau=0.0508 grad_norm=7.390 util=['1.00', '1.00', '1.00', '1.00'] n_reset=19
+[2026-04-23 17:38:20,960][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2500] total=12.3284 recon=0.1657 commit=0.0022 recsys=12.1622 tau=0.0510 grad_norm=7.266 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:38:23,723][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2550] total=12.6827 recon=0.1619 commit=0.0032 recsys=12.5200 tau=0.0510 grad_norm=7.375 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:38:26,484][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2600] total=11.8145 recon=0.1843 commit=0.0080 recsys=11.6282 tau=0.0510 grad_norm=7.672 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:38:29,545][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2650] total=12.3165 recon=0.1526 commit=0.0037 recsys=12.1630 tau=0.0509 grad_norm=6.858 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:38:32,280][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2700] total=12.2046 recon=0.1625 commit=0.0023 recsys=12.0416 tau=0.0510 grad_norm=7.706 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:38:35,154][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2750] total=12.2488 recon=0.1745 commit=0.0026 recsys=12.0736 tau=0.0512 grad_norm=6.585 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:38:58,030][src.rqvae.joint_trainer][INFO] - [step 2760] new best ndcg@10=0.27996 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:39:50,854][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/rqvae_joint_unfrozen_seed43 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_codes/rqvae_joint_unfrozen_seed43 best val/ndcg@10=0.27996 utilization=['1.00', '1.00', '1.00', '1.00']
+=== seed=44 ===
+[2026-04-23 17:39:53,197][__main__][INFO] - run=rqvae_joint_unfrozen_seed44 seed=44 split_set=full lambda_rec=1.0 d_latent=64 D=4 K=256 device=mps
+[2026-04-23 17:39:53,461][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed44/model_best.pth
+[2026-04-23 17:39:53,470][__main__][INFO] - z_u^content users: train=8815 val=7687 test=8428
+[2026-04-23 17:39:53,476][__main__][INFO] - joint trainable params: head=12480 backbone=16812288 (freeze_sasrec=False)
+[2026-04-23 17:39:57,432][__main__][INFO] - train users: 8793 (dropped 22 without z_u^content or too-short)
+/Users/ivanpleskov/Desktop/TermPaper/exp/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py:124: UserWarning: init_kmeans: batch size 64 < K=256; centroids will contain duplicates and rely on dead-code reset to recover
+  return func(*args, **kwargs)
+[2026-04-23 17:40:04,517][src.rqvae.joint_trainer][INFO] - k-means init done in latent space on first batch (size=64)
+[2026-04-23 17:40:07,592][src.rqvae.joint_trainer][INFO] - [epoch 1/20 step 50] total=12.2032 recon=0.2040 commit=0.1103 recsys=11.9716 tau=0.0486 grad_norm=6.726 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 17:40:10,530][src.rqvae.joint_trainer][INFO] - [epoch 1/20 step 100] total=12.6044 recon=0.1636 commit=0.0218 recsys=12.4354 tau=0.0483 grad_norm=7.626 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 17:40:13,764][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 150] total=11.7308 recon=0.1737 commit=0.0098 recsys=11.5547 tau=0.0482 grad_norm=7.639 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:40:16,967][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 200] total=12.3748 recon=0.1726 commit=0.0075 recsys=12.2003 tau=0.0478 grad_norm=6.554 util=['1.00', '1.00', '1.00', '1.00'] n_reset=1
+[2026-04-23 17:40:20,183][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 250] total=13.0387 recon=0.1652 commit=0.0048 recsys=12.8723 tau=0.0477 grad_norm=6.714 util=['1.00', '1.00', '1.00', '1.00'] n_reset=2
+[2026-04-23 17:40:23,334][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 300] total=11.3949 recon=0.1785 commit=0.0039 recsys=11.2154 tau=0.0471 grad_norm=6.978 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:40:26,514][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 350] total=12.5682 recon=0.1519 commit=0.0029 recsys=12.4156 tau=0.0469 grad_norm=6.599 util=['1.00', '1.00', '1.00', '1.00'] n_reset=27
+[2026-04-23 17:40:29,791][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 400] total=12.0939 recon=0.1537 commit=0.0027 recsys=11.9395 tau=0.0467 grad_norm=6.018 util=['1.00', '1.00', '1.00', '1.00'] n_reset=8
+[2026-04-23 17:40:33,159][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 450] total=11.8683 recon=0.1786 commit=0.0033 recsys=11.6889 tau=0.0464 grad_norm=7.544 util=['1.00', '1.00', '1.00', '1.00'] n_reset=20
+[2026-04-23 17:40:36,323][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 500] total=12.7954 recon=0.1555 commit=0.0033 recsys=12.6390 tau=0.0459 grad_norm=6.097 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:40:39,576][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 550] total=12.6652 recon=0.1644 commit=0.0033 recsys=12.5000 tau=0.0459 grad_norm=6.969 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:40:42,830][src.rqvae.joint_trainer][INFO] - [epoch 5/20 step 600] total=11.7972 recon=0.1850 commit=0.0183 recsys=11.6077 tau=0.0460 grad_norm=6.745 util=['1.00', '1.00', '1.00', '1.00'] n_reset=17
+[2026-04-23 17:40:45,997][src.rqvae.joint_trainer][INFO] - [epoch 5/20 step 650] total=12.9602 recon=0.1663 commit=0.0017 recsys=12.7935 tau=0.0459 grad_norm=7.101 util=['1.00', '1.00', '1.00', '1.00'] n_reset=17
+[2026-04-23 17:40:49,241][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 700] total=12.7212 recon=0.1555 commit=0.0021 recsys=12.5651 tau=0.0460 grad_norm=7.009 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:40:52,428][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 750] total=12.4388 recon=0.1652 commit=0.0031 recsys=12.2728 tau=0.0461 grad_norm=8.177 util=['1.00', '1.00', '1.00', '1.00'] n_reset=18
+[2026-04-23 17:40:55,470][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 800] total=12.4291 recon=0.1440 commit=0.0022 recsys=12.2845 tau=0.0461 grad_norm=6.629 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:40:58,509][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 850] total=12.6348 recon=0.1496 commit=0.0018 recsys=12.4848 tau=0.0465 grad_norm=7.482 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:41:01,675][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 900] total=12.2838 recon=0.1728 commit=0.0029 recsys=12.1103 tau=0.0467 grad_norm=6.908 util=['1.00', '1.00', '1.00', '1.00'] n_reset=21
+[2026-04-23 17:41:04,768][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 950] total=11.5269 recon=0.1811 commit=0.0032 recsys=11.3450 tau=0.0470 grad_norm=7.286 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:41:07,812][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1000] total=12.4966 recon=0.1685 commit=0.0018 recsys=12.3276 tau=0.0469 grad_norm=7.661 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:41:10,812][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1050] total=13.2047 recon=0.1408 commit=0.0013 recsys=13.0635 tau=0.0471 grad_norm=7.045 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:41:13,858][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 1100] total=12.3586 recon=0.1663 commit=0.0021 recsys=12.1918 tau=0.0473 grad_norm=7.537 util=['1.00', '1.00', '1.00', '1.00'] n_reset=5
+[2026-04-23 17:41:16,849][src.rqvae.joint_trainer][INFO] - [epoch 9/20 step 1150] total=11.8909 recon=0.1877 commit=0.0024 recsys=11.7026 tau=0.0475 grad_norm=7.341 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:41:19,953][src.rqvae.joint_trainer][INFO] - [epoch 9/20 step 1200] total=12.4984 recon=0.1756 commit=0.0025 recsys=12.3221 tau=0.0477 grad_norm=7.258 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:41:23,197][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1250] total=12.3423 recon=0.1641 commit=0.0022 recsys=12.1776 tau=0.0481 grad_norm=7.349 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:41:26,226][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1300] total=13.1920 recon=0.1576 commit=0.0014 recsys=13.0341 tau=0.0480 grad_norm=8.155 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:41:29,389][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 1350] total=13.3951 recon=0.1740 commit=0.0047 recsys=13.2199 tau=0.0482 grad_norm=7.168 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:41:32,590][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1400] total=11.8515 recon=0.1768 commit=0.0018 recsys=11.6743 tau=0.0483 grad_norm=7.634 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:41:35,718][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1450] total=12.3284 recon=0.1662 commit=0.0023 recsys=12.1616 tau=0.0482 grad_norm=6.599 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:41:38,779][src.rqvae.joint_trainer][INFO] - [epoch 11/20 step 1500] total=12.0971 recon=0.1764 commit=0.0016 recsys=11.9203 tau=0.0485 grad_norm=6.939 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:41:41,810][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1550] total=12.1037 recon=0.1697 commit=0.0028 recsys=11.9333 tau=0.0486 grad_norm=8.189 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:41:44,777][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1600] total=12.4266 recon=0.1654 commit=0.0017 recsys=12.2608 tau=0.0485 grad_norm=7.509 util=['1.00', '1.00', '1.00', '1.00'] n_reset=7
+[2026-04-23 17:41:47,805][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 1650] total=12.0746 recon=0.1829 commit=0.0024 recsys=11.8912 tau=0.0486 grad_norm=8.033 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:41:50,884][src.rqvae.joint_trainer][INFO] - [epoch 13/20 step 1700] total=12.0709 recon=0.1755 commit=0.0022 recsys=11.8948 tau=0.0487 grad_norm=7.965 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:41:53,936][src.rqvae.joint_trainer][INFO] - [epoch 13/20 step 1750] total=12.9161 recon=0.1575 commit=0.0018 recsys=12.7581 tau=0.0486 grad_norm=7.049 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:41:56,895][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1800] total=13.1673 recon=0.1587 commit=0.0027 recsys=13.0080 tau=0.0486 grad_norm=7.656 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:41:59,921][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1850] total=12.0235 recon=0.1655 commit=0.0082 recsys=11.8560 tau=0.0487 grad_norm=8.229 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:42:03,059][src.rqvae.joint_trainer][INFO] - [epoch 14/20 step 1900] total=12.1673 recon=0.1782 commit=0.0029 recsys=11.9884 tau=0.0486 grad_norm=8.498 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:42:05,903][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 1950] total=13.6136 recon=0.1409 commit=0.0018 recsys=13.4723 tau=0.0486 grad_norm=7.689 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:42:08,871][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 2000] total=12.8863 recon=0.1597 commit=0.0016 recsys=12.7262 tau=0.0487 grad_norm=7.437 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:42:31,989][src.rqvae.joint_trainer][INFO] - [step 2000] new best ndcg@10=0.26840 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:42:34,982][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 2050] total=11.9814 recon=0.1721 commit=0.0023 recsys=11.8087 tau=0.0489 grad_norm=7.284 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:42:37,973][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2100] total=12.5276 recon=0.1774 commit=0.0020 recsys=12.3496 tau=0.0487 grad_norm=7.562 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:42:40,920][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2150] total=12.4910 recon=0.1699 commit=0.0020 recsys=12.3205 tau=0.0486 grad_norm=8.047 util=['1.00', '1.00', '1.00', '1.00'] n_reset=11
+[2026-04-23 17:42:43,936][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 2200] total=13.0011 recon=0.1653 commit=0.0019 recsys=12.8354 tau=0.0484 grad_norm=7.444 util=['1.00', '1.00', '1.00', '1.00'] n_reset=12
+[2026-04-23 17:42:46,788][src.rqvae.joint_trainer][INFO] - [epoch 17/20 step 2250] total=12.4644 recon=0.1794 commit=0.0026 recsys=12.2843 tau=0.0481 grad_norm=10.133 util=['1.00', '1.00', '1.00', '1.00'] n_reset=14
+[2026-04-23 17:42:49,715][src.rqvae.joint_trainer][INFO] - [epoch 17/20 step 2300] total=12.2369 recon=0.1609 commit=0.0033 recsys=12.0752 tau=0.0482 grad_norm=7.284 util=['1.00', '1.00', '1.00', '1.00'] n_reset=19
+[2026-04-23 17:42:52,677][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2350] total=12.7607 recon=0.1563 commit=0.0022 recsys=12.6039 tau=0.0482 grad_norm=7.147 util=['1.00', '1.00', '1.00', '1.00'] n_reset=13
+[2026-04-23 17:42:55,523][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2400] total=12.8540 recon=0.1770 commit=0.0043 recsys=12.6759 tau=0.0482 grad_norm=8.252 util=['1.00', '1.00', '1.00', '1.00'] n_reset=17
+[2026-04-23 17:42:58,354][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 2450] total=12.4213 recon=0.1668 commit=0.0030 recsys=12.2538 tau=0.0481 grad_norm=7.005 util=['1.00', '1.00', '1.00', '1.00'] n_reset=17
+[2026-04-23 17:43:01,218][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2500] total=12.8081 recon=0.1692 commit=0.0024 recsys=12.6384 tau=0.0482 grad_norm=7.688 util=['1.00', '1.00', '1.00', '1.00'] n_reset=8
+[2026-04-23 17:43:04,228][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2550] total=12.2370 recon=0.1779 commit=0.0022 recsys=12.0585 tau=0.0482 grad_norm=7.428 util=['1.00', '1.00', '1.00', '1.00'] n_reset=15
+[2026-04-23 17:43:07,148][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 2600] total=13.0663 recon=0.1494 commit=0.0017 recsys=12.9165 tau=0.0480 grad_norm=6.919 util=['1.00', '1.00', '1.00', '1.00'] n_reset=20
+[2026-04-23 17:43:10,037][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2650] total=12.3688 recon=0.1699 commit=0.0016 recsys=12.1985 tau=0.0478 grad_norm=7.249 util=['1.00', '1.00', '1.00', '1.00'] n_reset=16
+[2026-04-23 17:43:12,850][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2700] total=13.0438 recon=0.1632 commit=0.0021 recsys=12.8801 tau=0.0480 grad_norm=8.340 util=['1.00', '1.00', '1.00', '1.00'] n_reset=18
+[2026-04-23 17:43:15,717][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 2750] total=12.3180 recon=0.1538 commit=0.0013 recsys=12.1639 tau=0.0480 grad_norm=7.357 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:43:38,781][src.rqvae.joint_trainer][INFO] - [step 2760] new best ndcg@10=0.26934 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:44:32,093][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/rqvae_joint_unfrozen_seed44 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_codes/rqvae_joint_unfrozen_seed44 best val/ndcg@10=0.26934 utilization=['1.00', '1.00', '1.00', '1.00']
+=== ALL DONE ===

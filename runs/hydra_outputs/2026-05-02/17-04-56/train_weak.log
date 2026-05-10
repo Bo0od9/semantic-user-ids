@@ -1,0 +1,8 @@
+[2026-05-02 17:04:56,746][__main__][INFO] - model=weak run=weak_neumf_smoke_test arch=neumf code_kind=none variant=none seed=42 device=mps
+[2026-05-02 17:05:00,590][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 17:05:01,011][__main__][INFO] - trainable params: 34621953
+[2026-05-02 17:05:01,012][__main__][INFO] - train users: 8793
+[2026-05-02 17:05:23,486][src.weakmodels.trainer][INFO] - [epoch 1/1 step 20] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:08:56,530][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00051
+[2026-05-02 17:12:15,972][src.weakmodels.trainer][INFO] - [step 35] ndcg@10=0.00051 (best=0.00051 @ step 35, no_improve=1/99)
+[2026-05-02 17:19:18,806][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_smoke_test best val ndcg@10=0.00051

@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /Users/ivanpleskov/Desktop/TermPaper/exp
+configfile: pyproject.toml
+plugins: hydra-core-1.3.2, anyio-4.13.0
+collected 508 items
+
+tests/test_backfill_sprint12_manifest.py ........                        [  1%]
+tests/test_baselines.py .........                                        [  3%]
+tests/test_codemf.py ..............                                      [  6%]
+tests/test_compat_candidates.py ..........................               [ 11%]
+tests/test_compat_features.py ............                               [ 13%]
+tests/test_compat_prefix_features.py ......                              [ 14%]
+tests/test_compat_scripts_record_run.py .........                        [ 16%]
+tests/test_compatibility.py ..........                                   [ 18%]
+tests/test_compatibility_e2e.py .....                                    [ 19%]
+tests/test_efficiency_frontier_seen_policy.py ......                     [ 20%]
+tests/test_fusion.py .............................                       [ 26%]
+tests/test_graph_codes.py .......................                        [ 30%]
+tests/test_loo_compat_features.py .........                              [ 32%]
+tests/test_loo_semantic_stats.py .........                               [ 34%]
+tests/test_manifest.py ...........                                       [ 36%]
+tests/test_metrics.py .............                                      [ 39%]
+tests/test_pca.py ....................                                   [ 43%]
+tests/test_prefix_tokens.py ..................                           [ 46%]
+tests/test_quantization_flat.py .............                            [ 49%]
+tests/test_ranking.py ......                                             [ 50%]
+tests/test_retrieval.py ........................                         [ 55%]
+tests/test_rqvae.py .........................................            [ 63%]
+tests/test_rqvae_analysis.py ...................                         [ 66%]
+tests/test_rqvae_joint.py .................                              [ 70%]
+tests/test_rqvae_with_encoder.py ....................................... [ 77%]
+                                                                         [ 77%]
+tests/test_sasrec.py ......................                              [ 82%]
+tests/test_sasrec_compat_reranker.py ..........                          [ 84%]
+tests/test_sasrec_scorer.py .....                                        [ 85%]
+tests/test_segments.py .........                                         [ 87%]
+tests/test_stats_paired.py ..............                                [ 89%]
+tests/test_stats_sprint7.py ......                                       [ 90%]
+tests/test_tail_diversity.py ...............                             [ 93%]
+tests/test_wandb_writer.py ..........                                    [ 95%]
+tests/test_weakmodels.py ......                                          [ 97%]
+tests/test_weakmodels_prefix.py ...............                          [100%]
+
+============================= 508 passed in 4.58s ==============================

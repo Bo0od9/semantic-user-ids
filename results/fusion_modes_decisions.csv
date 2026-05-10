@@ -1,0 +1,6 @@
+id,block,mean_delta,p_raw,p_adj_holm4,n_paired,sign_consistent,bootstrap_ci_lo,bootstrap_ci_hi,decision,h_s3_film_1_decision,h_s3_film_2_decision,h_s3_gated_1_decision,h_s3_gated_2_decision,any_ci_covers_zero,film_winner,gated_winner,headline_decision
+H_S3_film_1_real_vs_permuted,MODES_FILM,0.0009163282251757849,0.0019734799676886334,0.0019734799676886334,8428.0,False,0.0004454245159128147,0.0013946450180086036,NEGATIVE,,,,,,,,
+H_S3_film_2_real_vs_sasrec_id,MODES_FILM,-0.0034626651498722025,9.832366392300012e-50,3.932946556920005e-49,8428.0,False,-0.004002490373704924,-0.0029250856717611454,NEGATIVE,,,,,,,,
+H_S3_gated_1_real_vs_permuted,MODES_GATED,0.0010219007457024953,6.523363340306905e-05,0.0001304672668061381,8428.0,True,0.0005973926611940703,0.0014464635175505905,NEGATIVE,,,,,,,,
+H_S3_gated_2_real_vs_sasrec_id,MODES_GATED,-0.0030465172372405955,1.1681674233579964e-31,3.5045022700739894e-31,8428.0,False,-0.0036076437378913077,-0.002472797066382586,NEGATIVE,,,,,,,,
+headline_decision,,,,,,,,,,NEGATIVE,NEGATIVE,NEGATIVE,NEGATIVE,False,False,False,modes_negative_confirms_3_1

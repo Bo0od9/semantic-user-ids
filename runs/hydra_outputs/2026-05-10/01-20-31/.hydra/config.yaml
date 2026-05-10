@@ -1,0 +1,46 @@
+data:
+  split_set: full
+  k_values:
+  - 10
+  - 100
+  metrics:
+  - recall
+  - ndcg
+  - hitrate
+  - coverage
+  primary_k: 10
+  max_seq_len: 200
+trainer:
+  device: auto
+  seed: 42
+  epochs: 20
+  batch_size: 256
+  eval_batch_size: 256
+  lr: 0.0003
+  weight_decay: 0.01
+  grad_clip_norm: 1.0
+  eval_every: 500
+  early_stopping_patience: 3
+  tuning_metric: ndcg@10
+  log_every: 50
+  num_workers: 2
+  cudnn_deterministic: true
+  n_uniform_negatives: 4096
+  init_temperature: 0.05
+  max_n_pos_per_step: 8192
+  loss_kind: sampled_softmax
+  neumf_n_neg: 128
+model:
+  arch: bprmf
+  d_model: 32
+  code_kind: none
+  code_D: 3
+  code_K: 1024
+  code_K_per_level: null
+model_name: weak
+codes_dir: research/hskmeans/artifacts/user_codes
+codes_run_name: hskmeans_B16-8-8_m5_seed${trainer.seed}
+code_variant: none
+permute_seed: ${trainer.seed}
+prefix_vocab_run: seed${trainer.seed}
+run_name: d5_bprmf_none_d32_lr3em4_seed42

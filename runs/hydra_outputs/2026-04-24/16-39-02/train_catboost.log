@@ -1,0 +1,57 @@
+[2026-04-24 16:39:02,692][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: hskmeans
+code_variant: permuted
+codes_dir: research/hskmeans/artifacts/user_codes
+codes_run_name: hskmeans_B16-8-8_m5_seed42
+permute_seed: 42
+run_name: catboost_4_5_hskmeans_permuted_42
+out_dir: saved/catboost_4_5_hskmeans_permuted_42
+
+[2026-04-24 16:39:02,711][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-24 16:39:03,056][__main__][INFO] - item_feats: 260927 items × 9 features
+[2026-04-24 16:39:03,115][__main__][INFO] - uids: train=8815 val=7687 test=8428 union=8815
+[2026-04-24 16:39:03,115][__main__][INFO] - Computing user features
+[2026-04-24 16:39:03,390][__main__][INFO] - user_feats: 8815 users × 9 features
+[2026-04-24 16:39:03,397][__main__][INFO] - codes: kind=hskmeans variant=permuted D=3 shape=(8815, 3)
+[2026-04-24 16:39:03,397][__main__][INFO] - Building training frame: 200000 positives × 4 negatives
+[2026-04-24 16:39:06,624][__main__][INFO] - train rows: 1000000 (pos=200000, neg=800000)
+[2026-04-24 16:39:06,624][__main__][INFO] - Building val frame
+[2026-04-24 16:39:06,845][__main__][INFO] - val rows: 100000
+[2026-04-24 16:39:06,988][__main__][INFO] - X_tr shape=(1000000, 21) X_va shape=(100000, 21)
+[2026-04-24 16:39:06,988][__main__][INFO] - cat_feature_indices=[18, 19, 20]
+[2026-04-24 16:39:14,350][__main__][INFO] - Training done. best_iteration=118
+[2026-04-24 16:39:14,351][__main__][INFO] - Eval subsample: 8428 → 1500 test users
+[2026-04-24 16:39:14,351][__main__][INFO] - Running full-item ranking over 1500 test users
+[2026-04-24 16:41:06,087][__main__][INFO] - metrics: {'recall': {10: 0.05968042463064194, 100: 0.0682026743888855}, 'ndcg': {10: 0.058350637555122375, 100: 0.058095838874578476}, 'hitrate': {10: 0.3113333284854889, 100: 0.6779999732971191}, 'coverage': {10: 0.0006323607752359855, 100: 0.00232632115495905}}
+[2026-04-24 16:41:06,128][__main__][INFO] - Done → saved/catboost_4_5_hskmeans_permuted_42

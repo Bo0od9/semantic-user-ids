@@ -1,0 +1,2 @@
+name,n,mean_delta,median_delta,frac_improved,ci_lo,ci_hi,cohens_dz,p_raw,p_adj,reject,n_paired,delta_threshold,n_min,mean_delta_right,sign_consistent_3_of_3,decision,eval_protocol,eval_users,seen_policy,candidate_M,code_budget_type,uses_sasrec_score
+D4_2_pq_M3K256_vs_random_hash,1500,0.03642734896971119,0.0,0.46,0.030688156593756545,0.04228199995524353,0.31413041965707234,1.946892325051328e-38,1.946892325051328e-38,true,1500,0.003,1500,0.03642734896971119,true,PASS,P5_within_P2,1500,n/a,full_catalog,leaf_cardinality,false

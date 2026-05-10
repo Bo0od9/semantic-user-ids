@@ -1,0 +1,9 @@
+[2026-04-21 16:54:23,555][__main__][INFO] - model=sasrec_id split_set=full seed=42 device=mps
+[2026-04-21 16:54:49,584][src.sasrec.trainer][INFO] - [epoch 1/5 step 50] loss=21.0312 tau=0.1043 grad_norm=2.729
+[2026-04-21 16:55:03,640][src.sasrec.trainer][INFO] - [epoch 2/5 step 100] loss=20.3218 tau=0.1081 grad_norm=1.516
+[2026-04-21 16:55:17,354][src.sasrec.trainer][INFO] - [epoch 3/5 step 150] loss=20.1025 tau=0.1116 grad_norm=1.540
+[2026-04-21 16:55:31,312][src.sasrec.trainer][INFO] - [epoch 3/5 step 200] loss=19.5701 tau=0.1135 grad_norm=1.251
+[2026-04-21 16:55:46,045][src.sasrec.trainer][INFO] - [epoch 4/5 step 250] loss=18.8037 tau=0.1138 grad_norm=1.289
+[2026-04-21 16:56:00,613][src.sasrec.trainer][INFO] - [epoch 5/5 step 300] loss=18.6958 tau=0.1148 grad_norm=1.159
+[2026-04-21 16:56:39,643][src.sasrec.trainer][INFO] - [step 345] new best recall@10=0.15177
+[2026-04-21 16:57:59,779][__main__][INFO] - DONE. best val recall@10=0.15177. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42 vectors_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_vectors/sasrec_id_seed42

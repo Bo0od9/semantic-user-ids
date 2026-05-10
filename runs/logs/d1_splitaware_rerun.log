@@ -1,0 +1,85 @@
+==== D1 split-aware seed=42 variant=sasrec_score_only_catboost M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  33%|███▎      | 5/15 [00:00<00:00, 49.89it/s]Ranking users:  73%|███████▎  | 11/15 [00:00<00:00, 52.00it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 51.98it/s]
+[02:07:27] INFO: metrics: {'recall': {10: 0.1109304204583168, 100: 0.11563116312026978}, 'ndcg': {10: 0.11328362673521042, 100: 0.10207793116569519}, 'hitrate': {10: 0.49399998784065247, 100: 0.8346666693687439}, 'coverage': {10: 0.006645536874298175, 100: 0.049649902079892075}, 'candidate_recall': {1000: 0.9413333333333334}}
+[02:07:27] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_score_only_catboost__M1000__splitaware_seed42
+==== D1 split-aware seed=42 variant=sasrec_compat_real M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.70it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.42it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.85it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.70it/s]
+[02:08:08] INFO: metrics: {'recall': {10: 0.11345609277486801, 100: 0.12045180052518845}, 'ndcg': {10: 0.11684572696685791, 100: 0.10724546015262604}, 'hitrate': {10: 0.4986666738986969, 100: 0.8306666612625122}, 'coverage': {10: 0.011033737405481227, 100: 0.0706442798177268}, 'candidate_recall': {1000: 0.9413333333333334}}
+[02:08:08] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_real__M1000__splitaware_seed42
+==== D1 split-aware seed=42 variant=sasrec_compat_permuted_user M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 37.57it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 39.64it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.30it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 39.92it/s]
+[02:08:50] INFO: metrics: {'recall': {10: 0.11211375892162323, 100: 0.1150728166103363}, 'ndcg': {10: 0.11567346006631851, 100: 0.10291677713394165}, 'hitrate': {10: 0.503333330154419, 100: 0.8446666598320007}, 'coverage': {10: 0.007331552503190547, 100: 0.04870327716181154}, 'candidate_recall': {1000: 0.9413333333333334}}
+[02:08:50] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_permuted_user__M1000__splitaware_seed42
+==== D1 split-aware seed=42 variant=sasrec_compat_permuted_item M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.55it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.28it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.62it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.45it/s]
+[02:09:32] INFO: metrics: {'recall': {10: 0.11211375892162323, 100: 0.1150728166103363}, 'ndcg': {10: 0.11567346006631851, 100: 0.10291677713394165}, 'hitrate': {10: 0.503333330154419, 100: 0.8446666598320007}, 'coverage': {10: 0.007331552503190547, 100: 0.04870327716181154}, 'candidate_recall': {1000: 0.9413333333333334}}
+[02:09:32] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_permuted_item__M1000__splitaware_seed42
+==== D1 split-aware seed=42 variant=sasrec_compat_random_hash_user M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.79it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.51it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.78it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.67it/s]
+[02:10:14] INFO: metrics: {'recall': {10: 0.113387830555439, 100: 0.11622274667024612}, 'ndcg': {10: 0.11711730808019638, 100: 0.10398513823747635}, 'hitrate': {10: 0.512666642665863, 100: 0.8453333377838135}, 'coverage': {10: 0.007795283738363604, 100: 0.048906399107796435}, 'candidate_recall': {1000: 0.9413333333333334}}
+[02:10:14] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_random_hash_user__M1000__splitaware_seed42
+==== D1 split-aware seed=42 variant=sasrec_compat_random_hash_item M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.53it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.45it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.61it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.51it/s]
+[02:10:55] INFO: metrics: {'recall': {10: 0.11278041452169418, 100: 0.11474812775850296}, 'ndcg': {10: 0.11652994900941849, 100: 0.1029651090502739}, 'hitrate': {10: 0.5080000162124634, 100: 0.8446666598320007}, 'coverage': {10: 0.007327720013643663, 100: 0.04888723666006201}, 'candidate_recall': {1000: 0.9413333333333334}}
+[02:10:55] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_random_hash_item__M1000__splitaware_seed42
+==== D1 split-aware seed=42 variant=stats_only M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 83.55it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 84.56it/s]
+[02:11:31] INFO: metrics: {'recall': {10: 0.09142592549324036, 100: 0.10178973525762558}, 'ndcg': {10: 0.09169018268585205, 100: 0.0892643854022026}, 'hitrate': {10: 0.4386666715145111, 100: 0.8113333582878113}, 'coverage': {10: 0.005905866391749417, 100: 0.0459975395417109}, 'candidate_recall': {1000: 0.9413333333333334}}
+[02:11:31] INFO: Done → saved/sasrec_compat_reranker__variant_stats_only__M1000__splitaware_seed42
+==== D1 split-aware seed=43 variant=sasrec_score_only_catboost M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  33%|███▎      | 5/15 [00:00<00:00, 49.52it/s]Ranking users:  73%|███████▎  | 11/15 [00:00<00:00, 51.71it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 51.64it/s]
+[02:12:08] INFO: metrics: {'recall': {10: 0.10255000740289688, 100: 0.11063890904188156}, 'ndcg': {10: 0.1027924120426178, 100: 0.09706135839223862}, 'hitrate': {10: 0.47733333706855774, 100: 0.8320000171661377}, 'coverage': {10: 0.006411755011938205, 100: 0.046564747994649845}, 'candidate_recall': {1000: 0.9473333333333334}}
+[02:12:08] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_score_only_catboost__M1000__splitaware_seed43
+==== D1 split-aware seed=43 variant=sasrec_compat_real M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.15it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.02it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.47it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.29it/s]
+[02:12:50] INFO: metrics: {'recall': {10: 0.10916349291801453, 100: 0.12065344303846359}, 'ndcg': {10: 0.11282595992088318, 100: 0.10793318599462509}, 'hitrate': {10: 0.49666666984558105, 100: 0.8320000171661377}, 'coverage': {10: 0.01057767114940194, 100: 0.06708006453912398}, 'candidate_recall': {1000: 0.9473333333333334}}
+[02:12:50] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_real__M1000__splitaware_seed43
+==== D1 split-aware seed=43 variant=sasrec_compat_permuted_user M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.63it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.59it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.99it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.73it/s]
+[02:13:32] INFO: metrics: {'recall': {10: 0.10976006090641022, 100: 0.11339638382196426}, 'ndcg': {10: 0.11147818714380264, 100: 0.10060422122478485}, 'hitrate': {10: 0.4873333275318146, 100: 0.8373333215713501}, 'coverage': {10: 0.006235460492781506, 100: 0.04452586355570715}, 'candidate_recall': {1000: 0.9473333333333334}}
+[02:13:32] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_permuted_user__M1000__splitaware_seed43
+==== D1 split-aware seed=43 variant=sasrec_compat_permuted_item M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.71it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.38it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.84it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.62it/s]
+[02:14:13] INFO: metrics: {'recall': {10: 0.10976006090641022, 100: 0.11339638382196426}, 'ndcg': {10: 0.11147818714380264, 100: 0.10060422122478485}, 'hitrate': {10: 0.4873333275318146, 100: 0.8373333215713501}, 'coverage': {10: 0.006235460492781506, 100: 0.04452586355570715}, 'candidate_recall': {1000: 0.9473333333333334}}
+[02:14:13] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_permuted_item__M1000__splitaware_seed43
+==== D1 split-aware seed=43 variant=sasrec_compat_random_hash_user M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 39.03it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.62it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 41.22it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 41.03it/s]
+[02:14:55] INFO: metrics: {'recall': {10: 0.10325820744037628, 100: 0.10942409187555313}, 'ndcg': {10: 0.10321328788995743, 100: 0.09697751700878143}, 'hitrate': {10: 0.4673333466053009, 100: 0.8333333134651184}, 'coverage': {10: 0.006760511560704718, 100: 0.043234314578406985}, 'candidate_recall': {1000: 0.9473333333333334}}
+[02:14:55] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_random_hash_user__M1000__splitaware_seed43
+==== D1 split-aware seed=43 variant=sasrec_compat_random_hash_item M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.90it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.88it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 41.41it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 41.13it/s]
+[02:15:36] INFO: metrics: {'recall': {10: 0.10976006090641022, 100: 0.11339638382196426}, 'ndcg': {10: 0.11147818714380264, 100: 0.10060422122478485}, 'hitrate': {10: 0.4873333275318146, 100: 0.8373333215713501}, 'coverage': {10: 0.006235460492781506, 100: 0.04452586355570715}, 'candidate_recall': {1000: 0.9473333333333334}}
+[02:15:36] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_random_hash_item__M1000__splitaware_seed43
+==== D1 split-aware seed=43 variant=stats_only M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 82.11it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 84.31it/s]
+[02:16:13] INFO: metrics: {'recall': {10: 0.0873100608587265, 100: 0.10162916779518127}, 'ndcg': {10: 0.08834385126829147, 100: 0.08816992491483688}, 'hitrate': {10: 0.4259999990463257, 100: 0.8193333148956299}, 'coverage': {10: 0.0053309929597167025, 100: 0.041371724658621}, 'candidate_recall': {1000: 0.9473333333333334}}
+[02:16:13] INFO: Done → saved/sasrec_compat_reranker__variant_stats_only__M1000__splitaware_seed43
+==== D1 split-aware seed=44 variant=sasrec_score_only_catboost M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  33%|███▎      | 5/15 [00:00<00:00, 49.34it/s]Ranking users:  73%|███████▎  | 11/15 [00:00<00:00, 52.20it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 52.26it/s]
+[02:16:49] INFO: metrics: {'recall': {10: 0.10189788788557053, 100: 0.11061637103557587}, 'ndcg': {10: 0.10454046726226807, 100: 0.09687693417072296}, 'hitrate': {10: 0.46799999475479126, 100: 0.828000009059906}, 'coverage': {10: 0.00753467444917544, 100: 0.051140740513630246}, 'candidate_recall': {1000: 0.9426666666666667}}
+[02:16:49] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_score_only_catboost__M1000__splitaware_seed44
+==== D1 split-aware seed=44 variant=sasrec_compat_real M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.53it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.30it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.70it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.52it/s]
+[02:17:31] INFO: metrics: {'recall': {10: 0.11579339951276779, 100: 0.11915320158004761}, 'ndcg': {10: 0.12110893428325653, 100: 0.10845036804676056}, 'hitrate': {10: 0.49000000953674316, 100: 0.8286666870117188}, 'coverage': {10: 0.011217696903731695, 100: 0.07234973766609051}, 'candidate_recall': {1000: 0.9426666666666667}}
+[02:17:31] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_real__M1000__splitaware_seed44
+==== D1 split-aware seed=44 variant=sasrec_compat_permuted_user M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.10it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 39.99it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.59it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.30it/s]
+[02:18:13] INFO: metrics: {'recall': {10: 0.10334630310535431, 100: 0.11251042038202286}, 'ndcg': {10: 0.1064426451921463, 100: 0.09958589822053909}, 'hitrate': {10: 0.4779999852180481, 100: 0.8320000171661377}, 'coverage': {10: 0.008182365182598964, 100: 0.051382187355083986}, 'candidate_recall': {1000: 0.9426666666666667}}
+[02:18:13] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_permuted_user__M1000__splitaware_seed44
+==== D1 split-aware seed=44 variant=sasrec_compat_permuted_item M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.61it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.35it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.80it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.60it/s]
+[02:18:54] INFO: metrics: {'recall': {10: 0.10334630310535431, 100: 0.11251042038202286}, 'ndcg': {10: 0.1064426451921463, 100: 0.09958589822053909}, 'hitrate': {10: 0.4779999852180481, 100: 0.8320000171661377}, 'coverage': {10: 0.008182365182598964, 100: 0.051382187355083986}, 'candidate_recall': {1000: 0.9426666666666667}}
+[02:18:54] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_permuted_item__M1000__splitaware_seed44
+==== D1 split-aware seed=44 variant=sasrec_compat_random_hash_user M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 38.32it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 39.91it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.63it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.34it/s]
+[02:19:36] INFO: metrics: {'recall': {10: 0.10334630310535431, 100: 0.11251042038202286}, 'ndcg': {10: 0.1064426451921463, 100: 0.09958589822053909}, 'hitrate': {10: 0.4779999852180481, 100: 0.8320000171661377}, 'coverage': {10: 0.008182365182598964, 100: 0.051382187355083986}, 'candidate_recall': {1000: 0.9426666666666667}}
+[02:19:36] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_random_hash_user__M1000__splitaware_seed44
+==== D1 split-aware seed=44 variant=sasrec_compat_random_hash_item M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  27%|██▋       | 4/15 [00:00<00:00, 39.12it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 40.78it/s]Ranking users:  93%|█████████▎| 14/15 [00:00<00:00, 40.90it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 40.71it/s]
+[02:20:18] INFO: metrics: {'recall': {10: 0.10334630310535431, 100: 0.11251042038202286}, 'ndcg': {10: 0.1064426451921463, 100: 0.09958589822053909}, 'hitrate': {10: 0.4779999852180481, 100: 0.8320000171661377}, 'coverage': {10: 0.008182365182598964, 100: 0.051382187355083986}, 'candidate_recall': {1000: 0.9426666666666667}}
+[02:20:18] INFO: Done → saved/sasrec_compat_reranker__variant_sasrec_compat_random_hash_item__M1000__splitaware_seed44
+==== D1 split-aware seed=44 variant=stats_only M=1000 ====
+Ranking users:   0%|          | 0/15 [00:00<?, ?it/s]Ranking users:  60%|██████    | 9/15 [00:00<00:00, 81.15it/s]Ranking users: 100%|██████████| 15/15 [00:00<00:00, 82.93it/s]
+[02:20:54] INFO: metrics: {'recall': {10: 0.09141560643911362, 100: 0.10091090947389603}, 'ndcg': {10: 0.09302061796188354, 100: 0.08861230313777924}, 'hitrate': {10: 0.44466665387153625, 100: 0.8119999766349792}, 'coverage': {10: 0.006660866832485715, 100: 0.04945061262345407}, 'candidate_recall': {1000: 0.9426666666666667}}
+[02:20:54] INFO: Done → saved/sasrec_compat_reranker__variant_stats_only__M1000__splitaware_seed44
+==== Block D D1 split-aware rerun complete ====

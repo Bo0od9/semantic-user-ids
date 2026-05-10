@@ -1,0 +1,6 @@
+- feature_preset=zq_int
+- features_variant=real
+- loss_mode=logloss
+- trainer.seed=42
+- run_name=catboost_p5_zq_int_real_logloss_42
+- out_dir=saved/catboost_p5_zq_int_real_logloss_42

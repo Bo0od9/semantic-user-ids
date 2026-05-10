@@ -1,0 +1,22 @@
+[2026-04-23 15:26:11,152][__main__][INFO] - model=fusion_3_1_init_large run=fusion_3_1_init05_real_seed44 split_set=full seed=44 device=mps
+[2026-04-23 15:26:11,405][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed44/model_best.pth
+[2026-04-23 15:26:11,412][__main__][INFO] - codes kind=learnable d_code=64 variant=real
+[2026-04-23 15:26:11,415][__main__][INFO] - fusion trainable params: 69696
+[2026-04-23 15:26:15,376][__main__][INFO] - train users: 8793 (dropped 22 without codes or too-short history)
+[2026-04-23 15:26:31,729][src.fusion.trainer][INFO] - [epoch 2/20 step 50] loss=13.6879 tau=0.0509 grad_norm=0.600
+[2026-04-23 15:26:38,401][src.fusion.trainer][INFO] - [epoch 3/20 step 100] loss=13.8510 tau=0.0513 grad_norm=0.666
+[2026-04-23 15:26:44,815][src.fusion.trainer][INFO] - [epoch 5/20 step 150] loss=13.6991 tau=0.0514 grad_norm=0.586
+[2026-04-23 15:26:51,406][src.fusion.trainer][INFO] - [epoch 6/20 step 200] loss=14.3019 tau=0.0515 grad_norm=0.478
+[2026-04-23 15:26:57,969][src.fusion.trainer][INFO] - [epoch 8/20 step 250] loss=14.1790 tau=0.0514 grad_norm=0.428
+[2026-04-23 15:27:04,474][src.fusion.trainer][INFO] - [epoch 9/20 step 300] loss=13.9026 tau=0.0517 grad_norm=0.443
+[2026-04-23 15:27:11,027][src.fusion.trainer][INFO] - [epoch 10/20 step 350] loss=14.4590 tau=0.0515 grad_norm=0.552
+[2026-04-23 15:27:17,600][src.fusion.trainer][INFO] - [epoch 12/20 step 400] loss=14.0297 tau=0.0516 grad_norm=0.396
+[2026-04-23 15:27:24,010][src.fusion.trainer][INFO] - [epoch 13/20 step 450] loss=13.8568 tau=0.0513 grad_norm=0.373
+[2026-04-23 15:27:30,554][src.fusion.trainer][INFO] - [epoch 15/20 step 500] loss=13.6812 tau=0.0508 grad_norm=0.358
+[2026-04-23 15:27:51,669][src.fusion.trainer][INFO] - [step 500] new best ndcg@10=0.26018
+[2026-04-23 15:27:58,317][src.fusion.trainer][INFO] - [epoch 16/20 step 550] loss=13.8349 tau=0.0506 grad_norm=0.326
+[2026-04-23 15:28:04,802][src.fusion.trainer][INFO] - [epoch 18/20 step 600] loss=13.6424 tau=0.0509 grad_norm=0.340
+[2026-04-23 15:28:11,364][src.fusion.trainer][INFO] - [epoch 19/20 step 650] loss=13.6533 tau=0.0513 grad_norm=0.327
+[2026-04-23 15:28:18,018][src.fusion.trainer][INFO] - [epoch 20/20 step 700] loss=13.4452 tau=0.0513 grad_norm=0.510
+[2026-04-23 15:28:39,911][src.fusion.trainer][INFO] - [step 700] new best ndcg@10=0.26041
+[2026-04-23 15:29:29,954][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/fusion_3_1_init05_real_seed44 best val ndcg@10=0.26041

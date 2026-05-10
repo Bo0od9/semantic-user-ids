@@ -1,0 +1,21 @@
+[2026-04-24 06:04:04,200][__main__][INFO] - model=weak run=weak_rqvae_twotower_learnable_real_seed44 arch=twotower code_kind=learnable variant=real seed=44 device=mps
+[2026-04-24 06:04:08,167][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-04-24 06:04:08,359][__main__][INFO] - trainable params: 17362240
+[2026-04-24 06:04:08,361][__main__][INFO] - train users: 8793
+[2026-04-24 06:04:17,461][src.weakmodels.trainer][INFO] - [epoch 2/20 step 50] loss=20.5617 grad_norm=1.360
+[2026-04-24 06:04:22,252][src.weakmodels.trainer][INFO] - [epoch 3/20 step 100] loss=20.3581 grad_norm=1.290
+[2026-04-24 06:04:26,964][src.weakmodels.trainer][INFO] - [epoch 5/20 step 150] loss=20.1541 grad_norm=1.135
+[2026-04-24 06:04:31,841][src.weakmodels.trainer][INFO] - [epoch 6/20 step 200] loss=20.2847 grad_norm=1.251
+[2026-04-24 06:04:36,795][src.weakmodels.trainer][INFO] - [epoch 8/20 step 250] loss=20.1939 grad_norm=2.526
+[2026-04-24 06:04:41,597][src.weakmodels.trainer][INFO] - [epoch 9/20 step 300] loss=20.3376 grad_norm=2.174
+[2026-04-24 06:04:46,495][src.weakmodels.trainer][INFO] - [epoch 10/20 step 350] loss=20.2532 grad_norm=1.544
+[2026-04-24 06:04:51,374][src.weakmodels.trainer][INFO] - [epoch 12/20 step 400] loss=20.3449 grad_norm=2.131
+[2026-04-24 06:04:56,256][src.weakmodels.trainer][INFO] - [epoch 13/20 step 450] loss=20.1898 grad_norm=1.693
+[2026-04-24 06:05:01,148][src.weakmodels.trainer][INFO] - [epoch 15/20 step 500] loss=20.1716 grad_norm=1.767
+[2026-04-24 06:05:20,644][src.weakmodels.trainer][INFO] - [step 500] new best ndcg@10=0.09473
+[2026-04-24 06:05:25,595][src.weakmodels.trainer][INFO] - [epoch 16/20 step 550] loss=20.2275 grad_norm=3.787
+[2026-04-24 06:05:30,365][src.weakmodels.trainer][INFO] - [epoch 18/20 step 600] loss=20.1078 grad_norm=1.547
+[2026-04-24 06:05:35,306][src.weakmodels.trainer][INFO] - [epoch 19/20 step 650] loss=20.1700 grad_norm=2.246
+[2026-04-24 06:05:40,238][src.weakmodels.trainer][INFO] - [epoch 20/20 step 700] loss=20.2207 grad_norm=2.579
+[2026-04-24 06:05:59,813][src.weakmodels.trainer][INFO] - [step 700] ndcg@10=0.08938 (best=0.09473 @ step 500, no_improve=1/3)
+[2026-04-24 06:06:45,534][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_twotower_learnable_real_seed44 best val ndcg@10=0.09473

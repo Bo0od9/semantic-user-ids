@@ -1,0 +1,5 @@
+- trainer.seed=43
+- code_variant=real
+- trainer.batch_size=128
+- trainer.n_uniform_negatives=1024
+- trainer.max_n_pos_per_step=2048

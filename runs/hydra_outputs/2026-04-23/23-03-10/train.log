@@ -1,0 +1,25 @@
+[2026-04-23 23:03:10,452][__main__][INFO] - run_name=tiger_tuned_smoke run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/tiger/saved/tiger_tuned_smoke device=cpu source=sasrec_content_seed42_mean
+[2026-04-23 23:03:10,454][__main__][INFO] - users: train=(8815, 64), val=(7687, 64), test=(8428, 64)
+[2026-04-23 23:03:10,455][__main__][INFO] - model: input_dim=64, embed_dim=64, hidden=[64], D=3, K=[256, 256, 256], params=77,824, mode=rotation_trick
+[2026-04-23 23:03:10,936][research.tiger.trainer][INFO] - k-means init prepared on first batch (size=1024)
+[2026-04-23 23:03:11,114][research.tiger.trainer][INFO] - [epoch 2] new best val_recon=0.94904 util_full=['0.922', '0.898', '0.961']
+[2026-04-23 23:03:11,130][research.tiger.trainer][INFO] - [epoch 3/20 step 20] loss=1.25044 recon=0.92848 qz=0.32196 util=l0=0.613, l1=0.621, l2=0.723
+[2026-04-23 23:03:11,275][research.tiger.trainer][INFO] - [epoch 4] new best val_recon=0.41649 util_full=['0.688', '0.824', '0.930']
+[2026-04-23 23:03:11,309][research.tiger.trainer][INFO] - [epoch 5/20 step 40] loss=0.54734 recon=0.34566 qz=0.20168 util=l0=0.434, l1=0.578, l2=0.660
+[2026-04-23 23:03:11,439][research.tiger.trainer][INFO] - [epoch 6] new best val_recon=0.19828 util_full=['0.445', '0.781', '0.910']
+[2026-04-23 23:03:11,490][research.tiger.trainer][INFO] - [epoch 7/20 step 60] loss=0.32609 recon=0.19791 qz=0.12818 util=l0=0.301, l1=0.535, l2=0.633
+[2026-04-23 23:03:11,600][research.tiger.trainer][INFO] - [epoch 8] new best val_recon=0.18621 util_full=['0.359', '0.730', '0.836']
+[2026-04-23 23:03:11,665][research.tiger.trainer][INFO] - [epoch 9/20 step 80] loss=0.25147 recon=0.18368 qz=0.06779 util=l0=0.230, l1=0.449, l2=0.539
+[2026-04-23 23:03:11,760][research.tiger.trainer][INFO] - [epoch 10] new best val_recon=0.18343 util_full=['0.262', '0.676', '0.785']
+[2026-04-23 23:03:11,844][research.tiger.trainer][INFO] - [epoch 12/20 step 100] loss=0.22998 recon=0.18667 qz=0.04331 util=l0=0.191, l1=0.422, l2=0.508
+[2026-04-23 23:03:11,921][research.tiger.trainer][INFO] - [epoch 12] new best val_recon=0.18223 util_full=['0.223', '0.633', '0.758']
+[2026-04-23 23:03:12,021][research.tiger.trainer][INFO] - [epoch 14/20 step 120] loss=0.21769 recon=0.18405 qz=0.03363 util=l0=0.176, l1=0.395, l2=0.477
+[2026-04-23 23:03:12,083][research.tiger.trainer][INFO] - [epoch 14] new best val_recon=0.18057 util_full=['0.203', '0.602', '0.738']
+[2026-04-23 23:03:12,196][research.tiger.trainer][INFO] - [epoch 16/20 step 140] loss=0.20938 recon=0.18148 qz=0.02790 util=l0=0.168, l1=0.379, l2=0.449
+[2026-04-23 23:03:12,241][research.tiger.trainer][INFO] - [epoch 16] new best val_recon=0.17672 util_full=['0.195', '0.590', '0.719']
+[2026-04-23 23:03:12,370][research.tiger.trainer][INFO] - [epoch 18/20 step 160] loss=0.19601 recon=0.16953 qz=0.02648 util=l0=0.172, l1=0.363, l2=0.461
+[2026-04-23 23:03:12,397][research.tiger.trainer][INFO] - [epoch 18] new best val_recon=0.16847 util_full=['0.195', '0.551', '0.719']
+[2026-04-23 23:03:12,543][research.tiger.trainer][INFO] - [epoch 20/20 step 180] loss=0.17963 recon=0.15465 qz=0.02497 util=l0=0.172, l1=0.305, l2=0.367
+[2026-04-23 23:03:12,555][research.tiger.trainer][INFO] - [epoch 20] new best val_recon=0.15862 util_full=['0.195', '0.570', '0.719']
+[2026-04-23 23:03:12,581][__main__][INFO] - final: train_recon_in=0.16192 val_recon_in=0.15862
+[2026-04-23 23:03:12,581][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/tiger/saved/tiger_tuned_smoke

@@ -1,0 +1,19 @@
+[2026-04-23 22:12:44,164][__main__][INFO] - [whitened] D=4 K=[1024, 256, 64, 64] (30 bits) seed=43 source_run=sasrec_content_seed42_mean whitening=zca device=cpu run_name=rqvae_white_D4_K1024-256-64-64_seed43
+[2026-04-23 22:12:44,165][__main__][INFO] - loaded vectors: train=(8815, 64), val=(7687, 64), d=64
+[2026-04-23 22:12:44,166][__main__][INFO] - whitening fit done (mode=zca); roundtrip_err≈1.36e-05
+[2026-04-23 22:12:45,457][src.rqvae.trainer][INFO] - k-means init done on first batch (size=2048)
+[2026-04-23 22:12:45,513][src.rqvae.trainer][INFO] - [epoch 1] new best val_recon=1.36448
+[2026-04-23 22:12:45,567][src.rqvae.trainer][INFO] - [epoch 2] val_recon=1.37831 (best=1.36448, no_improve=1)
+[2026-04-23 22:12:45,618][src.rqvae.trainer][INFO] - [epoch 3] val_recon=1.38734 (best=1.36448, no_improve=2)
+[2026-04-23 22:12:45,671][src.rqvae.trainer][INFO] - [epoch 4] val_recon=1.39213 (best=1.36448, no_improve=3)
+[2026-04-23 22:12:45,721][src.rqvae.trainer][INFO] - [epoch 5] val_recon=1.39617 (best=1.36448, no_improve=4)
+[2026-04-23 22:12:45,773][src.rqvae.trainer][INFO] - [epoch 6] val_recon=1.39789 (best=1.36448, no_improve=5)
+[2026-04-23 22:12:45,826][src.rqvae.trainer][INFO] - [epoch 7] val_recon=1.39925 (best=1.36448, no_improve=6)
+[2026-04-23 22:12:45,879][src.rqvae.trainer][INFO] - [epoch 8] val_recon=1.39977 (best=1.36448, no_improve=7)
+[2026-04-23 22:12:45,933][src.rqvae.trainer][INFO] - [epoch 9] val_recon=1.40086 (best=1.36448, no_improve=8)
+[2026-04-23 22:12:45,973][src.rqvae.trainer][INFO] - [epoch 10/100 step 50] recon=1.4064 commit=1.4395 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 22:12:45,984][src.rqvae.trainer][INFO] - [epoch 10] val_recon=1.40102 (best=1.36448, no_improve=9)
+[2026-04-23 22:12:46,038][src.rqvae.trainer][INFO] - [epoch 11] val_recon=1.40125 (best=1.36448, no_improve=10)
+[2026-04-23 22:12:46,039][src.rqvae.trainer][INFO] - [epoch 11] early stopping
+[2026-04-23 22:12:46,072][__main__][INFO] - final (INPUT-space recon): train=0.05625 val=0.05372 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 22:12:46,098][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/semantic_ids/saved/rqvae_white_D4_K1024-256-64-64_seed43 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/semantic_ids/artifacts/user_codes/rqvae_white_D4_K1024-256-64-64_seed43

@@ -1,0 +1,21 @@
+[2026-04-24 13:27:24,907][__main__][INFO] - model=weak run=weak_mlpranker_learnable_permuted_uidstable_seed42 arch=mlpranker code_kind=learnable variant=permuted_uidstable seed=42 device=mps
+[2026-04-24 13:27:29,309][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-04-24 13:27:29,520][__main__][INFO] - trainable params: 17575744
+[2026-04-24 13:27:29,523][__main__][INFO] - train users: 8793
+[2026-04-24 13:27:40,914][src.weakmodels.trainer][INFO] - [epoch 2/20 step 50] loss=20.5793 grad_norm=3.108
+[2026-04-24 13:27:47,206][src.weakmodels.trainer][INFO] - [epoch 3/20 step 100] loss=20.4098 grad_norm=1.335
+[2026-04-24 13:27:53,463][src.weakmodels.trainer][INFO] - [epoch 5/20 step 150] loss=20.5142 grad_norm=1.716
+[2026-04-24 13:27:59,896][src.weakmodels.trainer][INFO] - [epoch 6/20 step 200] loss=20.3365 grad_norm=1.804
+[2026-04-24 13:28:06,118][src.weakmodels.trainer][INFO] - [epoch 8/20 step 250] loss=20.4097 grad_norm=2.270
+[2026-04-24 13:28:12,525][src.weakmodels.trainer][INFO] - [epoch 9/20 step 300] loss=20.4465 grad_norm=4.924
+[2026-04-24 13:28:18,714][src.weakmodels.trainer][INFO] - [epoch 10/20 step 350] loss=20.3322 grad_norm=2.413
+[2026-04-24 13:28:24,938][src.weakmodels.trainer][INFO] - [epoch 12/20 step 400] loss=20.3640 grad_norm=1.820
+[2026-04-24 13:28:31,193][src.weakmodels.trainer][INFO] - [epoch 13/20 step 450] loss=20.3051 grad_norm=2.662
+[2026-04-24 13:28:37,478][src.weakmodels.trainer][INFO] - [epoch 15/20 step 500] loss=20.3885 grad_norm=1.888
+[2026-04-24 13:28:57,979][src.weakmodels.trainer][INFO] - [step 500] new best ndcg@10=0.09403
+[2026-04-24 13:29:04,457][src.weakmodels.trainer][INFO] - [epoch 16/20 step 550] loss=20.3274 grad_norm=3.503
+[2026-04-24 13:29:10,695][src.weakmodels.trainer][INFO] - [epoch 18/20 step 600] loss=20.4534 grad_norm=4.242
+[2026-04-24 13:29:17,163][src.weakmodels.trainer][INFO] - [epoch 19/20 step 650] loss=20.3068 grad_norm=3.384
+[2026-04-24 13:29:23,442][src.weakmodels.trainer][INFO] - [epoch 20/20 step 700] loss=20.3087 grad_norm=1.929
+[2026-04-24 13:29:43,917][src.weakmodels.trainer][INFO] - [step 700] ndcg@10=0.09099 (best=0.09403 @ step 500, no_improve=1/3)
+[2026-04-24 13:30:32,197][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_mlpranker_learnable_permuted_uidstable_seed42 best val ndcg@10=0.09403

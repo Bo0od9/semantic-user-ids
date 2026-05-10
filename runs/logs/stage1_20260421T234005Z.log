@@ -1,0 +1,10 @@
+[2026-04-21 23:40:05Z] stage-1 runner started
+[2026-04-21 23:40:05Z] repo=/root/exp
+[2026-04-21 23:40:05Z] seeds=[42 43 44] split=full skip_id=0 skip_content=0 skip_agg=0
+[2026-04-21 23:40:05Z] extra hydra overrides: ''
+cuda=True device=NVIDIA H100 80GB HBM3 bf16=True
+[2026-04-21 23:40:07Z] === SASRec-ID ===
+[2026-04-21 23:40:07Z] → sasrec_id seed=42 split=full
+[2026-04-21 23:57:32Z] ✓ sasrec_id seed=42 done
+[2026-04-21 23:57:32Z] → sasrec_id seed=43 split=full
+[2026-04-22 00:01:52Z] FAIL: sasrec_id seed=43 exited non-zero (see /root/exp/logs/sasrec_id_seed43_20260421T234005Z.log)

@@ -1,0 +1,38 @@
+model:
+  name: catboost
+  iterations: 120
+  depth: 6
+  learning_rate: 0.08
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 20
+  verbose: 30
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 200000
+  n_positives_val: 20000
+  n_negatives: 4
+  eval_batch_size: 100
+  K_for_ranking: 100
+  test_user_subsample: 1500
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: none
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+run_name: catboost_4_5_none_none_42
+out_dir: saved/catboost_4_5_none_none_42

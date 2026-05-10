@@ -1,0 +1,5 @@
+- trainer.epochs=5
+- trainer.eval_every_epochs=1
+- trainer.log_every=20
+- trainer.device=cpu
+- run_name=tiger_user_smoke

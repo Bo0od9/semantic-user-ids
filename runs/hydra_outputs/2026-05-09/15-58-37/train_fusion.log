@@ -1,0 +1,8 @@
+[2026-05-09 15:58:37,657][__main__][INFO] - model=fusion_3_1 run=_smoke_fusion_codewd0 split_set=subsample_10pct seed=42 device=mps
+[2026-05-09 15:58:37,990][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-05-09 15:58:37,998][__main__][INFO] - codes kind=learnable d_code=64 variant=real
+[2026-05-09 15:58:38,001][__main__][INFO] - fusion trainable params: 69696
+[2026-05-09 15:58:38,406][__main__][INFO] - train users: 882 (dropped 0 without codes or too-short history)
+[2026-05-09 15:58:41,751][src.fusion.trainer][INFO] - FusionTrainer: 2 param-groups — code (n=6, wd=0.0), other (n=1, wd=0.0); cfg.weight_decay=0.01
+[2026-05-09 15:58:46,104][src.fusion.trainer][INFO] - [step 8] new best ndcg@10=0.26984
+[2026-05-09 15:58:51,102][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/_smoke_fusion_codewd0 best val ndcg@10=0.26984

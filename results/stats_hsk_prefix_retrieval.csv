@@ -1,0 +1,15 @@
+pair,description,alternative,metric,split,n_users,n_nonzero,mean_delta,W,p_value,p_bonferroni,reject_at_0.05
+#H1,prefix3_distinct real     > prefix3_distinct permuted_uidstable,greater,recall@10,test,8428,5524,0.06561002038416888,13243441.5,0.0,0.0,True
+#H1,prefix3_distinct real     > prefix3_distinct permuted_uidstable,greater,ndcg@10,test,8428,5929,0.06835782496334349,14937676.0,0.0,0.0,True
+#H2,prefix2_distinct real     > prefix2_distinct permuted_uidstable,greater,recall@10,test,8428,5241,0.05246702306593752,11007121.5,0.0,0.0,True
+#H2,prefix2_distinct real     > prefix2_distinct permuted_uidstable,greater,ndcg@10,test,8428,5599,0.054793878160965176,12376925.0,2.1620121660929817e-308,3.026817032530174e-307,True
+#H3,prefix1_distinct real     > prefix1_distinct permuted_uidstable,greater,recall@10,test,8428,4079,0.027469502516789843,5987196.0,7.287223686330439e-131,1.0202113160862615e-129,True
+#H3,prefix1_distinct real     > prefix1_distinct permuted_uidstable,greater,ndcg@10,test,8428,4678,0.030663548368035927,7803585.5,7.538262082069858e-141,1.05535669148978e-139,True
+#H4,prefix3_distinct real     > mostpop_distinct,greater,recall@10,test,8428,5502,0.041074332767433615,11018673.5,6.1269224355419325e-189,8.577691409758706e-188,True
+#H4,prefix3_distinct real     > mostpop_distinct,greater,ndcg@10,test,8428,5742,0.04228027164317247,12016630.0,1.907739961968915e-198,2.670835946756481e-197,True
+#H5,prefix2_distinct real     > mostpop_distinct,greater,recall@10,test,8428,5095,0.04556099921930507,9790170.5,2.7484708878226366e-217,3.8478592429516914e-216,True
+#H5,prefix2_distinct real     > mostpop_distinct,greater,ndcg@10,test,8428,5432,0.04713102329267182,11083250.5,9.07954429151961e-226,1.2711362008127454e-224,True
+#H6,prefix3_distinct real     > prefix2_distinct real,greater,recall@10,test,8428,5064,-0.004486666451871462,5858857.0,0.9999999494148417,1.0,False
+#H6,prefix3_distinct real     > prefix2_distinct real,greater,ndcg@10,test,8428,5869,-0.004850751649499355,8031057.5,0.9999962878593385,1.0,False
+#H7,prefix3_distinct real     > prefix3_listens real,greater,recall@10,test,8428,5273,0.03403083869550607,10593142.5,8.424449574037568e-239,1.1794229403652595e-237,True
+#H7,prefix3_distinct real     > prefix3_listens real,greater,ndcg@10,test,8428,5934,0.035812057270949126,13038247.0,4.199343256803859e-226,5.879080559525402e-225,True

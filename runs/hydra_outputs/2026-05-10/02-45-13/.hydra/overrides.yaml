@@ -1,0 +1,5 @@
+- codes_run_name=flat_kmeans_K2048_seed43
+- model.D=1
+- model.K=2048
+- trainer.seed=43
+- run_name=codemf_flat_kmeans_K2048_seed43

@@ -1,0 +1,4 @@
+- model.arch=fpmc
+- model.code_kind=none
+- code_variant=none
+- trainer.seed=43

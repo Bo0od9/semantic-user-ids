@@ -1,0 +1,32 @@
+data:
+  split_set: full
+  k_values:
+  - 10
+  - 100
+  metrics:
+  - recall
+  - ndcg
+  - hitrate
+  - coverage
+  primary_k: 10
+trainer:
+  device: auto
+  seed: 44
+  cudnn_deterministic: true
+  n_init: 3
+  max_iter: 100
+  whitening_eps: 1.0e-05
+  whitening_mode: zca
+  eval_batch_size: 4096
+wandb:
+  enabled: false
+  project: semantic-user-ids
+  entity: bod9-hse-university
+  mode: online
+  tags: []
+model:
+  D: 3
+  K: 256
+  decorrelate: false
+source_run: sasrec_content_seed42_mean
+run_name: rkmeans_D${model.D}_K${model.K}_seed${trainer.seed}

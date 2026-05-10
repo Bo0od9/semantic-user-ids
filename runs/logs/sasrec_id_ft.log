@@ -1,0 +1,187 @@
+=== ablation seed=42 ===
+[18:20:46] INFO: loaded SASRec-ID checkpoint from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[18:20:46] INFO: resumed loss state (log_tau=-2.9208)
+[18:20:50] INFO: train users: 8793, batch_size=64
+[18:20:57] INFO: [epoch 1/20 step 50] loss=12.7034 tau=0.0537 grad_norm=5.541
+[18:21:00] INFO: [epoch 1/20 step 100] loss=12.9521 tau=0.0535 grad_norm=5.766
+[18:21:03] INFO: [epoch 2/20 step 150] loss=12.1564 tau=0.0533 grad_norm=6.243
+[18:21:06] INFO: [epoch 2/20 step 200] loss=12.7383 tau=0.0531 grad_norm=5.670
+[18:21:09] INFO: [epoch 2/20 step 250] loss=12.7499 tau=0.0530 grad_norm=5.836
+[18:21:12] INFO: [epoch 3/20 step 300] loss=13.3335 tau=0.0528 grad_norm=6.222
+[18:21:15] INFO: [epoch 3/20 step 350] loss=12.6567 tau=0.0526 grad_norm=6.171
+[18:21:18] INFO: [epoch 3/20 step 400] loss=12.6601 tau=0.0524 grad_norm=5.957
+[18:21:20] INFO: [epoch 4/20 step 450] loss=12.2734 tau=0.0522 grad_norm=6.265
+[18:21:23] INFO: [epoch 4/20 step 500] loss=13.3573 tau=0.0520 grad_norm=6.105
+[18:21:26] INFO: [epoch 4/20 step 550] loss=12.8548 tau=0.0518 grad_norm=7.300
+[18:21:28] INFO: [epoch 5/20 step 600] loss=13.3410 tau=0.0516 grad_norm=6.163
+[18:21:31] INFO: [epoch 5/20 step 650] loss=12.7093 tau=0.0514 grad_norm=6.882
+[18:21:34] INFO: [epoch 6/20 step 700] loss=13.0452 tau=0.0512 grad_norm=6.967
+[18:21:37] INFO: [epoch 6/20 step 750] loss=13.2005 tau=0.0511 grad_norm=6.084
+[18:21:39] INFO: [epoch 6/20 step 800] loss=12.2308 tau=0.0509 grad_norm=6.944
+[18:21:42] INFO: [epoch 7/20 step 850] loss=13.0288 tau=0.0508 grad_norm=6.587
+[18:21:45] INFO: [epoch 7/20 step 900] loss=12.4173 tau=0.0506 grad_norm=7.562
+[18:21:48] INFO: [epoch 7/20 step 950] loss=12.6721 tau=0.0505 grad_norm=7.053
+[18:21:51] INFO: [epoch 8/20 step 1000] loss=12.9012 tau=0.0503 grad_norm=6.119
+[18:21:53] INFO: [epoch 8/20 step 1050] loss=13.2864 tau=0.0502 grad_norm=7.157
+[18:21:56] INFO: [epoch 8/20 step 1100] loss=12.6418 tau=0.0501 grad_norm=6.870
+[18:21:58] INFO: [epoch 9/20 step 1150] loss=13.2284 tau=0.0499 grad_norm=6.432
+[18:22:01] INFO: [epoch 9/20 step 1200] loss=12.6828 tau=0.0498 grad_norm=6.439
+[18:22:04] INFO: [epoch 10/20 step 1250] loss=12.9143 tau=0.0497 grad_norm=7.276
+[18:22:07] INFO: [epoch 10/20 step 1300] loss=13.4296 tau=0.0496 grad_norm=6.840
+[18:22:09] INFO: [epoch 10/20 step 1350] loss=12.4333 tau=0.0494 grad_norm=7.267
+[18:22:12] INFO: [epoch 11/20 step 1400] loss=12.8290 tau=0.0493 grad_norm=7.584
+[18:22:14] INFO: [epoch 11/20 step 1450] loss=12.4975 tau=0.0492 grad_norm=8.085
+[18:22:16] INFO: [epoch 11/20 step 1500] loss=11.7020 tau=0.0490 grad_norm=7.572
+[18:22:19] INFO: [epoch 12/20 step 1550] loss=11.8004 tau=0.0489 grad_norm=7.485
+[18:22:21] INFO: [epoch 12/20 step 1600] loss=13.1158 tau=0.0488 grad_norm=6.757
+[18:22:24] INFO: [epoch 12/20 step 1650] loss=12.5704 tau=0.0487 grad_norm=6.535
+[18:22:27] INFO: [epoch 13/20 step 1700] loss=12.9381 tau=0.0486 grad_norm=6.800
+[18:22:29] INFO: [epoch 13/20 step 1750] loss=12.7505 tau=0.0484 grad_norm=7.290
+[18:22:32] INFO: [epoch 14/20 step 1800] loss=12.8730 tau=0.0483 grad_norm=7.424
+[18:22:34] INFO: [epoch 14/20 step 1850] loss=12.9282 tau=0.0482 grad_norm=7.343
+[18:22:37] INFO: [epoch 14/20 step 1900] loss=12.9467 tau=0.0481 grad_norm=6.958
+[18:22:39] INFO: [epoch 15/20 step 1950] loss=13.2570 tau=0.0479 grad_norm=6.839
+[18:22:42] INFO: [epoch 15/20 step 2000] loss=13.2284 tau=0.0478 grad_norm=7.385
+[18:23:05] INFO: [step 2000] new best ndcg@10=0.27256
+[18:23:08] INFO: [epoch 15/20 step 2050] loss=12.5574 tau=0.0477 grad_norm=7.241
+[18:23:10] INFO: [epoch 16/20 step 2100] loss=12.7123 tau=0.0475 grad_norm=6.763
+[18:23:13] INFO: [epoch 16/20 step 2150] loss=13.0393 tau=0.0474 grad_norm=7.448
+[18:23:15] INFO: [epoch 16/20 step 2200] loss=12.8251 tau=0.0473 grad_norm=8.316
+[18:23:18] INFO: [epoch 17/20 step 2250] loss=13.0067 tau=0.0472 grad_norm=6.844
+[18:23:20] INFO: [epoch 17/20 step 2300] loss=12.7566 tau=0.0471 grad_norm=7.184
+[18:23:23] INFO: [epoch 18/20 step 2350] loss=12.1074 tau=0.0469 grad_norm=7.354
+[18:23:25] INFO: [epoch 18/20 step 2400] loss=12.9186 tau=0.0468 grad_norm=7.565
+[18:23:28] INFO: [epoch 18/20 step 2450] loss=13.6673 tau=0.0467 grad_norm=7.126
+[18:23:30] INFO: [epoch 19/20 step 2500] loss=11.7214 tau=0.0466 grad_norm=7.658
+[18:23:33] INFO: [epoch 19/20 step 2550] loss=12.4719 tau=0.0465 grad_norm=7.276
+[18:23:35] INFO: [epoch 19/20 step 2600] loss=12.8146 tau=0.0463 grad_norm=7.242
+[18:23:38] INFO: [epoch 20/20 step 2650] loss=12.6189 tau=0.0462 grad_norm=7.711
+[18:23:40] INFO: [epoch 20/20 step 2700] loss=12.9153 tau=0.0461 grad_norm=8.055
+[18:23:42] INFO: [epoch 20/20 step 2750] loss=13.2674 tau=0.0460 grad_norm=7.749
+[18:24:06] INFO: [step 2760] new best ndcg@10=0.27491
+[18:24:58] INFO: DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_ft_seed42 best val ndcg@10=0.27491
+=== ablation seed=43 ===
+[18:25:00] INFO: loaded SASRec-ID checkpoint from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed43/model_best.pth
+[18:25:00] INFO: resumed loss state (log_tau=-3.0286)
+[18:25:04] INFO: train users: 8793, batch_size=64
+[18:25:12] INFO: [epoch 1/20 step 50] loss=11.0167 tau=0.0482 grad_norm=5.593
+[18:25:14] INFO: [epoch 1/20 step 100] loss=12.9751 tau=0.0481 grad_norm=5.884
+[18:25:17] INFO: [epoch 2/20 step 150] loss=11.8635 tau=0.0479 grad_norm=5.618
+[18:25:20] INFO: [epoch 2/20 step 200] loss=11.6317 tau=0.0478 grad_norm=5.704
+[18:25:23] INFO: [epoch 2/20 step 250] loss=12.7418 tau=0.0476 grad_norm=5.547
+[18:25:26] INFO: [epoch 3/20 step 300] loss=11.5997 tau=0.0475 grad_norm=5.579
+[18:25:28] INFO: [epoch 3/20 step 350] loss=12.8148 tau=0.0473 grad_norm=5.686
+[18:25:31] INFO: [epoch 3/20 step 400] loss=12.2036 tau=0.0472 grad_norm=5.766
+[18:25:34] INFO: [epoch 4/20 step 450] loss=11.9273 tau=0.0470 grad_norm=7.049
+[18:25:36] INFO: [epoch 4/20 step 500] loss=12.8991 tau=0.0469 grad_norm=5.868
+[18:25:39] INFO: [epoch 4/20 step 550] loss=12.0121 tau=0.0467 grad_norm=6.147
+[18:25:42] INFO: [epoch 5/20 step 600] loss=11.9104 tau=0.0465 grad_norm=6.243
+[18:25:45] INFO: [epoch 5/20 step 650] loss=12.8474 tau=0.0464 grad_norm=6.014
+[18:25:47] INFO: [epoch 6/20 step 700] loss=11.4494 tau=0.0463 grad_norm=6.040
+[18:25:50] INFO: [epoch 6/20 step 750] loss=12.0029 tau=0.0462 grad_norm=6.276
+[18:25:53] INFO: [epoch 6/20 step 800] loss=12.7009 tau=0.0460 grad_norm=6.207
+[18:25:56] INFO: [epoch 7/20 step 850] loss=11.8749 tau=0.0459 grad_norm=6.509
+[18:25:58] INFO: [epoch 7/20 step 900] loss=12.9293 tau=0.0458 grad_norm=6.317
+[18:26:01] INFO: [epoch 7/20 step 950] loss=13.2493 tau=0.0457 grad_norm=5.709
+[18:26:04] INFO: [epoch 8/20 step 1000] loss=12.1693 tau=0.0456 grad_norm=7.134
+[18:26:06] INFO: [epoch 8/20 step 1050] loss=13.0118 tau=0.0456 grad_norm=6.037
+[18:26:09] INFO: [epoch 8/20 step 1100] loss=12.1135 tau=0.0455 grad_norm=6.502
+[18:26:11] INFO: [epoch 9/20 step 1150] loss=12.2546 tau=0.0454 grad_norm=6.666
+[18:26:14] INFO: [epoch 9/20 step 1200] loss=12.5606 tau=0.0453 grad_norm=5.947
+[18:26:16] INFO: [epoch 10/20 step 1250] loss=12.6163 tau=0.0452 grad_norm=6.622
+[18:26:19] INFO: [epoch 10/20 step 1300] loss=12.8386 tau=0.0452 grad_norm=5.972
+[18:26:22] INFO: [epoch 10/20 step 1350] loss=12.1609 tau=0.0451 grad_norm=7.126
+[18:26:24] INFO: [epoch 11/20 step 1400] loss=11.4857 tau=0.0451 grad_norm=6.562
+[18:26:27] INFO: [epoch 11/20 step 1450] loss=12.8781 tau=0.0450 grad_norm=7.000
+[18:26:29] INFO: [epoch 11/20 step 1500] loss=12.2390 tau=0.0449 grad_norm=7.636
+[18:26:31] INFO: [epoch 12/20 step 1550] loss=12.7834 tau=0.0449 grad_norm=6.847
+[18:26:34] INFO: [epoch 12/20 step 1600] loss=13.5248 tau=0.0448 grad_norm=7.112
+[18:26:36] INFO: [epoch 12/20 step 1650] loss=12.4426 tau=0.0447 grad_norm=6.979
+[18:26:39] INFO: [epoch 13/20 step 1700] loss=11.9419 tau=0.0447 grad_norm=6.529
+[18:26:41] INFO: [epoch 13/20 step 1750] loss=12.7863 tau=0.0446 grad_norm=7.859
+[18:26:44] INFO: [epoch 14/20 step 1800] loss=12.7871 tau=0.0445 grad_norm=6.773
+[18:26:46] INFO: [epoch 14/20 step 1850] loss=12.2508 tau=0.0445 grad_norm=8.088
+[18:26:49] INFO: [epoch 14/20 step 1900] loss=13.4822 tau=0.0444 grad_norm=6.251
+[18:26:52] INFO: [epoch 15/20 step 1950] loss=12.9900 tau=0.0444 grad_norm=6.580
+[18:26:54] INFO: [epoch 15/20 step 2000] loss=13.3663 tau=0.0443 grad_norm=6.366
+[18:27:17] INFO: [step 2000] new best ndcg@10=0.27838
+[18:27:19] INFO: [epoch 15/20 step 2050] loss=12.4131 tau=0.0442 grad_norm=6.890
+[18:27:22] INFO: [epoch 16/20 step 2100] loss=12.0307 tau=0.0441 grad_norm=6.554
+[18:27:24] INFO: [epoch 16/20 step 2150] loss=11.6537 tau=0.0441 grad_norm=7.322
+[18:27:27] INFO: [epoch 16/20 step 2200] loss=12.9950 tau=0.0440 grad_norm=6.928
+[18:27:29] INFO: [epoch 17/20 step 2250] loss=13.5955 tau=0.0440 grad_norm=6.181
+[18:27:32] INFO: [epoch 17/20 step 2300] loss=11.9094 tau=0.0439 grad_norm=7.670
+[18:27:34] INFO: [epoch 18/20 step 2350] loss=12.8874 tau=0.0438 grad_norm=6.354
+[18:27:37] INFO: [epoch 18/20 step 2400] loss=12.2498 tau=0.0437 grad_norm=7.797
+[18:27:39] INFO: [epoch 18/20 step 2450] loss=11.5889 tau=0.0437 grad_norm=7.275
+[18:27:42] INFO: [epoch 19/20 step 2500] loss=13.2658 tau=0.0436 grad_norm=6.996
+[18:27:44] INFO: [epoch 19/20 step 2550] loss=12.5622 tau=0.0435 grad_norm=6.647
+[18:27:47] INFO: [epoch 19/20 step 2600] loss=12.7149 tau=0.0435 grad_norm=7.383
+[18:27:49] INFO: [epoch 20/20 step 2650] loss=12.6186 tau=0.0434 grad_norm=7.895
+[18:27:52] INFO: [epoch 20/20 step 2700] loss=13.0181 tau=0.0433 grad_norm=6.679
+[18:27:54] INFO: [epoch 20/20 step 2750] loss=11.5436 tau=0.0432 grad_norm=7.356
+[18:28:16] INFO: [step 2760] new best ndcg@10=0.28040
+[18:29:07] INFO: DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_ft_seed43 best val ndcg@10=0.28040
+=== ablation seed=44 ===
+[18:29:10] INFO: loaded SASRec-ID checkpoint from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed44/model_best.pth
+[18:29:10] INFO: resumed loss state (log_tau=-2.9126)
+[18:29:14] INFO: train users: 8793, batch_size=64
+[18:29:21] INFO: [epoch 1/20 step 50] loss=12.4056 tau=0.0541 grad_norm=5.242
+[18:29:24] INFO: [epoch 1/20 step 100] loss=12.4870 tau=0.0540 grad_norm=5.960
+[18:29:27] INFO: [epoch 2/20 step 150] loss=13.1885 tau=0.0538 grad_norm=5.407
+[18:29:30] INFO: [epoch 2/20 step 200] loss=11.6093 tau=0.0536 grad_norm=6.724
+[18:29:33] INFO: [epoch 2/20 step 250] loss=12.1424 tau=0.0534 grad_norm=5.862
+[18:29:35] INFO: [epoch 3/20 step 300] loss=12.5799 tau=0.0532 grad_norm=6.231
+[18:29:38] INFO: [epoch 3/20 step 350] loss=13.0598 tau=0.0530 grad_norm=6.090
+[18:29:41] INFO: [epoch 3/20 step 400] loss=12.6726 tau=0.0528 grad_norm=6.345
+[18:29:43] INFO: [epoch 4/20 step 450] loss=12.8953 tau=0.0526 grad_norm=6.310
+[18:29:46] INFO: [epoch 4/20 step 500] loss=12.4166 tau=0.0524 grad_norm=7.446
+[18:29:49] INFO: [epoch 4/20 step 550] loss=13.2192 tau=0.0523 grad_norm=6.103
+[18:29:51] INFO: [epoch 5/20 step 600] loss=13.0709 tau=0.0521 grad_norm=5.932
+[18:29:54] INFO: [epoch 5/20 step 650] loss=12.0511 tau=0.0519 grad_norm=5.964
+[18:29:57] INFO: [epoch 6/20 step 700] loss=13.1215 tau=0.0517 grad_norm=6.547
+[18:29:59] INFO: [epoch 6/20 step 750] loss=12.9976 tau=0.0515 grad_norm=7.916
+[18:30:02] INFO: [epoch 6/20 step 800] loss=11.9583 tau=0.0514 grad_norm=6.540
+[18:30:05] INFO: [epoch 7/20 step 850] loss=12.1561 tau=0.0512 grad_norm=7.270
+[18:30:07] INFO: [epoch 7/20 step 900] loss=13.4059 tau=0.0511 grad_norm=5.993
+[18:30:10] INFO: [epoch 7/20 step 950] loss=12.7457 tau=0.0509 grad_norm=6.827
+[18:30:13] INFO: [epoch 8/20 step 1000] loss=12.8453 tau=0.0508 grad_norm=7.252
+[18:30:16] INFO: [epoch 8/20 step 1050] loss=12.4303 tau=0.0507 grad_norm=6.659
+[18:30:18] INFO: [epoch 8/20 step 1100] loss=13.1660 tau=0.0505 grad_norm=6.952
+[18:30:20] INFO: [epoch 9/20 step 1150] loss=13.1677 tau=0.0504 grad_norm=7.843
+[18:30:23] INFO: [epoch 9/20 step 1200] loss=13.0646 tau=0.0502 grad_norm=6.737
+[18:30:26] INFO: [epoch 10/20 step 1250] loss=12.4458 tau=0.0501 grad_norm=7.013
+[18:30:28] INFO: [epoch 10/20 step 1300] loss=13.6962 tau=0.0499 grad_norm=6.505
+[18:30:31] INFO: [epoch 10/20 step 1350] loss=13.6748 tau=0.0498 grad_norm=7.327
+[18:30:33] INFO: [epoch 11/20 step 1400] loss=12.3000 tau=0.0497 grad_norm=7.675
+[18:30:36] INFO: [epoch 11/20 step 1450] loss=13.1878 tau=0.0496 grad_norm=6.134
+[18:30:38] INFO: [epoch 11/20 step 1500] loss=11.5387 tau=0.0494 grad_norm=7.505
+[18:30:41] INFO: [epoch 12/20 step 1550] loss=13.2409 tau=0.0493 grad_norm=6.818
+[18:30:43] INFO: [epoch 12/20 step 1600] loss=12.3324 tau=0.0492 grad_norm=7.349
+[18:30:45] INFO: [epoch 12/20 step 1650] loss=12.9960 tau=0.0490 grad_norm=7.502
+[18:30:48] INFO: [epoch 13/20 step 1700] loss=12.4601 tau=0.0489 grad_norm=7.407
+[18:30:50] INFO: [epoch 13/20 step 1750] loss=12.6456 tau=0.0488 grad_norm=6.870
+[18:30:53] INFO: [epoch 14/20 step 1800] loss=12.1904 tau=0.0487 grad_norm=6.786
+[18:30:55] INFO: [epoch 14/20 step 1850] loss=12.5037 tau=0.0485 grad_norm=7.332
+[18:30:57] INFO: [epoch 14/20 step 1900] loss=12.2965 tau=0.0484 grad_norm=6.872
+[18:31:00] INFO: [epoch 15/20 step 1950] loss=12.1879 tau=0.0483 grad_norm=7.212
+[18:31:02] INFO: [epoch 15/20 step 2000] loss=12.9622 tau=0.0481 grad_norm=7.049
+[18:31:25] INFO: [step 2000] new best ndcg@10=0.26893
+[18:31:28] INFO: [epoch 15/20 step 2050] loss=13.0044 tau=0.0480 grad_norm=7.339
+[18:31:30] INFO: [epoch 16/20 step 2100] loss=13.0157 tau=0.0479 grad_norm=6.782
+[18:31:32] INFO: [epoch 16/20 step 2150] loss=12.4349 tau=0.0478 grad_norm=7.149
+[18:31:35] INFO: [epoch 16/20 step 2200] loss=12.3614 tau=0.0476 grad_norm=7.152
+[18:31:37] INFO: [epoch 17/20 step 2250] loss=12.5686 tau=0.0475 grad_norm=6.755
+[18:31:40] INFO: [epoch 17/20 step 2300] loss=12.9426 tau=0.0474 grad_norm=7.229
+[18:31:42] INFO: [epoch 18/20 step 2350] loss=12.6890 tau=0.0473 grad_norm=6.734
+[18:31:45] INFO: [epoch 18/20 step 2400] loss=12.9370 tau=0.0472 grad_norm=7.215
+[18:31:47] INFO: [epoch 18/20 step 2450] loss=12.8219 tau=0.0471 grad_norm=6.948
+[18:31:49] INFO: [epoch 19/20 step 2500] loss=12.2772 tau=0.0469 grad_norm=7.316
+[18:31:52] INFO: [epoch 19/20 step 2550] loss=12.6238 tau=0.0468 grad_norm=7.458
+[18:31:54] INFO: [epoch 19/20 step 2600] loss=12.7626 tau=0.0467 grad_norm=7.609
+[18:31:56] INFO: [epoch 20/20 step 2650] loss=12.7726 tau=0.0465 grad_norm=7.733
+[18:31:59] INFO: [epoch 20/20 step 2700] loss=12.5722 tau=0.0464 grad_norm=7.371
+[18:32:01] INFO: [epoch 20/20 step 2750] loss=12.7708 tau=0.0463 grad_norm=7.539
+[18:32:23] INFO: [step 2760] new best ndcg@10=0.27167
+[18:33:15] INFO: DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_ft_seed44 best val ndcg@10=0.27167
+=== ABLATION ALL DONE ===

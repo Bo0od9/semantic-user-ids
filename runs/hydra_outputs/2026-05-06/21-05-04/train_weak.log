@@ -1,0 +1,13 @@
+[2026-05-06 21:05:04,157][__main__][INFO] - model=weak run=weak_sasrec_gated_prefix_real_seed42 arch=sasrec_gated_prefix code_kind=prefix_tokens variant=real seed=42 device=mps
+[2026-05-06 21:05:08,334][__main__][INFO] - prefix-token encoding: K_per_level=(17, 126, 576) for D=3
+[2026-05-06 21:05:08,336][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-06 21:05:08,544][__main__][INFO] - trainable params: 16867119
+[2026-05-06 21:05:08,547][__main__][INFO] - train users: 8793
+[2026-05-06 21:05:26,291][src.weakmodels.trainer][INFO] - [epoch 2/20 step 50] loss=20.5035 grad_norm=2.388
+[2026-05-06 21:05:38,032][src.weakmodels.trainer][INFO] - [epoch 3/20 step 100] loss=20.1197 grad_norm=2.677
+[2026-05-06 21:05:51,470][src.weakmodels.trainer][INFO] - [epoch 5/20 step 150] loss=19.4470 grad_norm=2.449
+[2026-05-06 21:06:03,341][src.weakmodels.trainer][INFO] - [epoch 6/20 step 200] loss=19.5396 grad_norm=2.664
+[2026-05-06 21:06:14,001][src.weakmodels.trainer][INFO] - [epoch 8/20 step 250] loss=19.3096 grad_norm=2.669
+[2026-05-06 21:06:24,674][src.weakmodels.trainer][INFO] - [epoch 9/20 step 300] loss=19.3494 grad_norm=2.894
+[2026-05-06 21:06:34,734][src.weakmodels.trainer][INFO] - [epoch 10/20 step 350] loss=19.5573 grad_norm=3.265
+[2026-05-06 21:06:45,456][src.weakmodels.trainer][INFO] - [epoch 12/20 step 400] loss=19.1772 grad_norm=3.107

@@ -1,0 +1,10 @@
+wrote /Users/ivanpleskov/Desktop/TermPaper/exp/results/stats_exp_3_1_val.csv
+pair                           description    metric  n_users  mean_delta  p_value  p_bonferroni  reject_at_0.05
+  #2  SASRec-ID          < Fusion-3.1 real recall@10    23061   -0.001079 0.999605      1.000000           False
+  #2  SASRec-ID          < Fusion-3.1 real   ndcg@10    23061   -0.000712 1.000000      1.000000           False
+  #3 Fusion-3.1 permuted < Fusion-3.1 real recall@10    23061    0.000176 0.053713      0.429704           False
+  #3 Fusion-3.1 permuted < Fusion-3.1 real   ndcg@10    23061    0.000127 0.172767      1.000000           False
+  #4 Fusion-3.1 PCA k=12 < Fusion-3.1 real recall@10    23061   -0.000494 0.809479      1.000000           False
+  #4 Fusion-3.1 PCA k=12 < Fusion-3.1 real   ndcg@10    23061   -0.000348 0.852470      1.000000           False
+  #5 Fusion-3.2 z_q      < Fusion-3.1 real recall@10    23061   -0.000317 0.699903      1.000000           False
+  #5 Fusion-3.2 z_q      < Fusion-3.1 real   ndcg@10    23061   -0.000293 0.933692      1.000000           False

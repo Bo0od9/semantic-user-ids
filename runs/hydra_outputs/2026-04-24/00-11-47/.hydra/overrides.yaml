@@ -1,0 +1,3 @@
+- trainer.seed=44
+- model.D=3
+- model.K=256

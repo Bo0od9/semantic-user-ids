@@ -1,0 +1,82 @@
+[2026-04-23 22:54:07,128][__main__][INFO] - run_name=tiger_user_K256_D3_seed43 run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/tiger/saved/tiger_user_K256_D3_seed43 device=cpu source=sasrec_content_seed42_mean
+[2026-04-23 22:54:07,129][__main__][INFO] - users: train=(8815, 64), val=(7687, 64), test=(8428, 64)
+[2026-04-23 22:54:07,129][__main__][INFO] - model: input_dim=64, embed_dim=32, hidden=[48], D=3, K=[256, 256, 256], params=33,792, mode=ste
+[2026-04-23 22:54:07,164][research.tiger.trainer][INFO] - k-means init prepared on first batch (size=1024)
+[2026-04-23 22:54:07,317][research.tiger.trainer][INFO] - [epoch 5] new best val_recon=0.74031 util_full=['0.266', '0.586', '0.797']
+[2026-04-23 22:54:07,335][research.tiger.trainer][INFO] - [epoch 6/200 step 50] loss=0.96490 recon=0.67312 qz=0.29178 util=l0=0.098, l1=0.242, l2=0.508
+[2026-04-23 22:54:07,498][research.tiger.trainer][INFO] - [epoch 10] new best val_recon=0.22479 util_full=['0.105', '0.578', '0.605']
+[2026-04-23 22:54:07,536][research.tiger.trainer][INFO] - [epoch 12/200 step 100] loss=0.27480 recon=0.20318 qz=0.07162 util=l0=0.055, l1=0.242, l2=0.305
+[2026-04-23 22:54:07,671][research.tiger.trainer][INFO] - [epoch 15] new best val_recon=0.18409 util_full=['0.074', '0.383', '0.539']
+[2026-04-23 22:54:07,723][research.tiger.trainer][INFO] - [epoch 17/200 step 150] loss=0.20651 recon=0.18606 qz=0.02045 util=l0=0.043, l1=0.195, l2=0.316
+[2026-04-23 22:54:07,832][research.tiger.trainer][INFO] - [epoch 20] new best val_recon=0.18199 util_full=['0.070', '0.328', '0.496']
+[2026-04-23 22:54:07,896][research.tiger.trainer][INFO] - [epoch 23/200 step 200] loss=0.19956 recon=0.17806 qz=0.02150 util=l0=0.062, l1=0.191, l2=0.316
+[2026-04-23 22:54:07,982][research.tiger.trainer][INFO] - [epoch 25] new best val_recon=0.16632 util_full=['0.074', '0.312', '0.512']
+[2026-04-23 22:54:08,062][research.tiger.trainer][INFO] - [epoch 28/200 step 250] loss=0.19483 recon=0.15880 qz=0.03603 util=l0=0.066, l1=0.207, l2=0.367
+[2026-04-23 22:54:08,133][research.tiger.trainer][INFO] - [epoch 30] new best val_recon=0.14385 util_full=['0.098', '0.328', '0.523']
+[2026-04-23 22:54:08,228][research.tiger.trainer][INFO] - [epoch 34/200 step 300] loss=0.16910 recon=0.13990 qz=0.02919 util=l0=0.082, l1=0.242, l2=0.375
+[2026-04-23 22:54:08,284][research.tiger.trainer][INFO] - [epoch 35] new best val_recon=0.13900 util_full=['0.102', '0.359', '0.539']
+[2026-04-23 22:54:08,394][research.tiger.trainer][INFO] - [epoch 39/200 step 350] loss=0.16930 recon=0.13949 qz=0.02981 util=l0=0.082, l1=0.258, l2=0.410
+[2026-04-23 22:54:08,434][research.tiger.trainer][INFO] - [epoch 40] new best val_recon=0.13752 util_full=['0.094', '0.391', '0.566']
+[2026-04-23 22:54:08,612][research.tiger.trainer][INFO] - [epoch 45/200 step 400] loss=0.16790 recon=0.14021 qz=0.02770 util=l0=0.078, l1=0.320, l2=0.453
+[2026-04-23 22:54:08,637][research.tiger.trainer][INFO] - [epoch 45] new best val_recon=0.13623 util_full=['0.102', '0.418', '0.574']
+[2026-04-23 22:54:08,774][research.tiger.trainer][INFO] - [epoch 50/200 step 450] loss=0.16864 recon=0.13748 qz=0.03116 util=l0=0.078, l1=0.359, l2=0.480
+[2026-04-23 22:54:08,783][research.tiger.trainer][INFO] - [epoch 50] new best val_recon=0.13420 util_full=['0.094', '0.438', '0.605']
+[2026-04-23 22:54:08,930][research.tiger.trainer][INFO] - [epoch 55] new best val_recon=0.12680 util_full=['0.102', '0.473', '0.648']
+[2026-04-23 22:54:08,945][research.tiger.trainer][INFO] - [epoch 56/200 step 500] loss=0.17617 recon=0.12486 qz=0.05131 util=l0=0.078, l1=0.406, l2=0.551
+[2026-04-23 22:54:09,075][research.tiger.trainer][INFO] - [epoch 60] new best val_recon=0.11029 util_full=['0.109', '0.551', '0.719']
+[2026-04-23 22:54:09,107][research.tiger.trainer][INFO] - [epoch 62/200 step 550] loss=0.17418 recon=0.11373 qz=0.06046 util=l0=0.098, l1=0.508, l2=0.598
+[2026-04-23 22:54:09,224][research.tiger.trainer][INFO] - [epoch 65] new best val_recon=0.10370 util_full=['0.109', '0.613', '0.738']
+[2026-04-23 22:54:09,270][research.tiger.trainer][INFO] - [epoch 67/200 step 600] loss=0.16565 recon=0.10235 qz=0.06330 util=l0=0.090, l1=0.562, l2=0.668
+[2026-04-23 22:54:09,373][research.tiger.trainer][INFO] - [epoch 70] new best val_recon=0.09324 util_full=['0.137', '0.676', '0.785']
+[2026-04-23 22:54:09,435][research.tiger.trainer][INFO] - [epoch 73/200 step 650] loss=0.15831 recon=0.08841 qz=0.06990 util=l0=0.105, l1=0.621, l2=0.727
+[2026-04-23 22:54:09,520][research.tiger.trainer][INFO] - [epoch 75] new best val_recon=0.08544 util_full=['0.137', '0.719', '0.809']
+[2026-04-23 22:54:09,596][research.tiger.trainer][INFO] - [epoch 78/200 step 700] loss=0.15123 recon=0.08723 qz=0.06399 util=l0=0.109, l1=0.672, l2=0.754
+[2026-04-23 22:54:09,669][research.tiger.trainer][INFO] - [epoch 80] new best val_recon=0.08198 util_full=['0.145', '0.777', '0.859']
+[2026-04-23 22:54:09,761][research.tiger.trainer][INFO] - [epoch 84/200 step 750] loss=0.14273 recon=0.08535 qz=0.05737 util=l0=0.125, l1=0.738, l2=0.773
+[2026-04-23 22:54:09,817][research.tiger.trainer][INFO] - [epoch 85] new best val_recon=0.08042 util_full=['0.152', '0.801', '0.867']
+[2026-04-23 22:54:09,924][research.tiger.trainer][INFO] - [epoch 89/200 step 800] loss=0.13602 recon=0.08224 qz=0.05378 util=l0=0.125, l1=0.770, l2=0.805
+[2026-04-23 22:54:09,964][research.tiger.trainer][INFO] - [epoch 90] new best val_recon=0.07867 util_full=['0.152', '0.820', '0.895']
+[2026-04-23 22:54:10,088][research.tiger.trainer][INFO] - [epoch 95/200 step 850] loss=0.13842 recon=0.08160 qz=0.05682 util=l0=0.125, l1=0.789, l2=0.816
+[2026-04-23 22:54:10,113][research.tiger.trainer][INFO] - [epoch 95] new best val_recon=0.07644 util_full=['0.156', '0.848', '0.902']
+[2026-04-23 22:54:10,251][research.tiger.trainer][INFO] - [epoch 100/200 step 900] loss=0.13913 recon=0.07779 qz=0.06135 util=l0=0.121, l1=0.742, l2=0.812
+[2026-04-23 22:54:10,261][research.tiger.trainer][INFO] - [epoch 100] new best val_recon=0.07320 util_full=['0.156', '0.879', '0.918']
+[2026-04-23 22:54:10,411][research.tiger.trainer][INFO] - [epoch 105] new best val_recon=0.07073 util_full=['0.164', '0.891', '0.938']
+[2026-04-23 22:54:10,426][research.tiger.trainer][INFO] - [epoch 106/200 step 950] loss=0.13615 recon=0.07545 qz=0.06070 util=l0=0.129, l1=0.840, l2=0.836
+[2026-04-23 22:54:10,558][research.tiger.trainer][INFO] - [epoch 110] new best val_recon=0.06939 util_full=['0.160', '0.922', '0.945']
+[2026-04-23 22:54:10,588][research.tiger.trainer][INFO] - [epoch 112/200 step 1000] loss=0.12773 recon=0.07103 qz=0.05670 util=l0=0.125, l1=0.863, l2=0.863
+[2026-04-23 22:54:10,705][research.tiger.trainer][INFO] - [epoch 115] new best val_recon=0.06757 util_full=['0.160', '0.930', '0.941']
+[2026-04-23 22:54:10,752][research.tiger.trainer][INFO] - [epoch 117/200 step 1050] loss=0.13563 recon=0.07230 qz=0.06333 util=l0=0.133, l1=0.883, l2=0.887
+[2026-04-23 22:54:10,854][research.tiger.trainer][INFO] - [epoch 120] new best val_recon=0.06506 util_full=['0.160', '0.941', '0.957']
+[2026-04-23 22:54:10,916][research.tiger.trainer][INFO] - [epoch 123/200 step 1100] loss=0.12890 recon=0.06670 qz=0.06220 util=l0=0.121, l1=0.910, l2=0.879
+[2026-04-23 22:54:10,998][research.tiger.trainer][INFO] - [epoch 125] new best val_recon=0.06388 util_full=['0.160', '0.949', '0.957']
+[2026-04-23 22:54:11,074][research.tiger.trainer][INFO] - [epoch 128/200 step 1150] loss=0.12365 recon=0.06461 qz=0.05904 util=l0=0.125, l1=0.902, l2=0.871
+[2026-04-23 22:54:11,144][research.tiger.trainer][INFO] - [epoch 130] new best val_recon=0.06330 util_full=['0.160', '0.949', '0.965']
+[2026-04-23 22:54:11,235][research.tiger.trainer][INFO] - [epoch 134/200 step 1200] loss=0.12755 recon=0.06907 qz=0.05849 util=l0=0.141, l1=0.883, l2=0.863
+[2026-04-23 22:54:11,290][research.tiger.trainer][INFO] - [epoch 135] new best val_recon=0.06294 util_full=['0.160', '0.957', '0.965']
+[2026-04-23 22:54:11,399][research.tiger.trainer][INFO] - [epoch 139/200 step 1250] loss=0.12408 recon=0.06501 qz=0.05907 util=l0=0.141, l1=0.906, l2=0.898
+[2026-04-23 22:54:11,439][research.tiger.trainer][INFO] - [epoch 140] new best val_recon=0.06247 util_full=['0.164', '0.961', '0.969']
+[2026-04-23 22:54:11,558][research.tiger.trainer][INFO] - [epoch 145/200 step 1300] loss=0.12903 recon=0.06561 qz=0.06342 util=l0=0.148, l1=0.906, l2=0.879
+[2026-04-23 22:54:11,623][research.tiger.trainer][INFO] - [epoch 145] new best val_recon=0.06091 util_full=['0.164', '0.969', '0.977']
+[2026-04-23 22:54:11,767][research.tiger.trainer][INFO] - [epoch 150/200 step 1350] loss=0.13033 recon=0.05844 qz=0.07190 util=l0=0.129, l1=0.867, l2=0.832
+[2026-04-23 22:54:11,777][research.tiger.trainer][INFO] - [epoch 150] new best val_recon=0.05741 util_full=['0.168', '0.977', '0.980']
+[2026-04-23 22:54:11,928][research.tiger.trainer][INFO] - [epoch 155] new best val_recon=0.05602 util_full=['0.168', '0.977', '0.992']
+[2026-04-23 22:54:11,942][research.tiger.trainer][INFO] - [epoch 156/200 step 1400] loss=0.12852 recon=0.05987 qz=0.06865 util=l0=0.152, l1=0.926, l2=0.910
+[2026-04-23 22:54:12,074][research.tiger.trainer][INFO] - [epoch 160] new best val_recon=0.05537 util_full=['0.168', '0.984', '0.992']
+[2026-04-23 22:54:12,105][research.tiger.trainer][INFO] - [epoch 162/200 step 1450] loss=0.12674 recon=0.05855 qz=0.06819 util=l0=0.152, l1=0.926, l2=0.875
+[2026-04-23 22:54:12,220][research.tiger.trainer][INFO] - [epoch 165] new best val_recon=0.05492 util_full=['0.168', '0.984', '0.992']
+[2026-04-23 22:54:12,266][research.tiger.trainer][INFO] - [epoch 167/200 step 1500] loss=0.12502 recon=0.05635 qz=0.06866 util=l0=0.137, l1=0.930, l2=0.902
+[2026-04-23 22:54:12,363][research.tiger.trainer][INFO] - [epoch 170] new best val_recon=0.05434 util_full=['0.172', '0.992', '0.992']
+[2026-04-23 22:54:12,429][research.tiger.trainer][INFO] - [epoch 173/200 step 1550] loss=0.12542 recon=0.05455 qz=0.07087 util=l0=0.137, l1=0.930, l2=0.895
+[2026-04-23 22:54:12,516][research.tiger.trainer][INFO] - [epoch 175] new best val_recon=0.05328 util_full=['0.172', '0.996', '0.996']
+[2026-04-23 22:54:12,593][research.tiger.trainer][INFO] - [epoch 178/200 step 1600] loss=0.12845 recon=0.05307 qz=0.07538 util=l0=0.145, l1=0.938, l2=0.898
+[2026-04-23 22:54:12,663][research.tiger.trainer][INFO] - [epoch 180] new best val_recon=0.05166 util_full=['0.176', '0.996', '1.000']
+[2026-04-23 22:54:12,753][research.tiger.trainer][INFO] - [epoch 184/200 step 1650] loss=0.13631 recon=0.05383 qz=0.08248 util=l0=0.156, l1=0.965, l2=0.941
+[2026-04-23 22:54:12,807][research.tiger.trainer][INFO] - [epoch 185] new best val_recon=0.05043 util_full=['0.176', '0.992', '1.000']
+[2026-04-23 22:54:12,915][research.tiger.trainer][INFO] - [epoch 189/200 step 1700] loss=0.13550 recon=0.05412 qz=0.08138 util=l0=0.148, l1=0.926, l2=0.922
+[2026-04-23 22:54:12,954][research.tiger.trainer][INFO] - [epoch 190] new best val_recon=0.05010 util_full=['0.176', '0.992', '1.000']
+[2026-04-23 22:54:13,076][research.tiger.trainer][INFO] - [epoch 195/200 step 1750] loss=0.12705 recon=0.05159 qz=0.07546 util=l0=0.156, l1=0.930, l2=0.926
+[2026-04-23 22:54:13,099][research.tiger.trainer][INFO] - [epoch 195] new best val_recon=0.04937 util_full=['0.176', '0.996', '0.996']
+[2026-04-23 22:54:13,238][research.tiger.trainer][INFO] - [epoch 200/200 step 1800] loss=0.13113 recon=0.05238 qz=0.07876 util=l0=0.152, l1=0.859, l2=0.840
+[2026-04-23 22:54:13,248][research.tiger.trainer][INFO] - [epoch 200] new best val_recon=0.04908 util_full=['0.176', '0.996', '0.996']
+[2026-04-23 22:54:13,269][__main__][INFO] - final: train_recon_in=0.05154 val_recon_in=0.04908
+[2026-04-23 22:54:13,269][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/tiger/saved/tiger_user_K256_D3_seed43

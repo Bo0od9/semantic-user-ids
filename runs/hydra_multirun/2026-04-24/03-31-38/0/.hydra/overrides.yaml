@@ -1,0 +1,4 @@
+- model.arch=bprmf
+- model.code_kind=none
+- code_variant=none
+- trainer.seed=42

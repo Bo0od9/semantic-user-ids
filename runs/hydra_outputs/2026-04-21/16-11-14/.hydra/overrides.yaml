@@ -1,0 +1,7 @@
+- data.split_set=subsample_1pct
+- trainer.epochs=2
+- trainer.eval_every=0
+- trainer.batch_size=64
+- model.max_seq_len=128
+- wandb.enabled=false
+- run_name=smoke_content_1pct

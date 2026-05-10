@@ -1,0 +1,4 @@
+[2026-05-02 17:20:20,720][__main__][INFO] - model=weak run=weak_neumf_none_none_seed42 arch=neumf code_kind=none variant=none seed=42 device=mps
+[2026-05-02 17:20:24,877][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 17:20:25,369][__main__][INFO] - trainable params: 34621953
+[2026-05-02 17:20:25,370][__main__][INFO] - train users: 8793

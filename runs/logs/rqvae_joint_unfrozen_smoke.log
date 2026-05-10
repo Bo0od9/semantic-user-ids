@@ -1,0 +1,11 @@
+[2026-04-23 17:21:59,730][__main__][INFO] - run=rqvae_joint_unfrozen_seed42 seed=42 split_set=subsample_10pct lambda_rec=1.0 d_latent=64 D=4 K=256 device=mps
+[2026-04-23 17:21:59,993][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-04-23 17:22:00,001][__main__][INFO] - z_u^content users: train=8815 val=7687 test=8428
+[2026-04-23 17:22:00,008][__main__][INFO] - joint trainable params: head=12480 backbone=16812288 (freeze_sasrec=False)
+[2026-04-23 17:22:00,374][__main__][INFO] - train users: 882 (dropped 0 without z_u^content or too-short)
+[2026-04-23 17:22:03,593][src.rqvae.joint_trainer][INFO] - k-means init done in latent space on first batch (size=256)
+[2026-04-23 17:22:07,143][src.rqvae.joint_trainer][INFO] - [step 4] new best ndcg@10=0.27195 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:22:10,377][src.rqvae.joint_trainer][INFO] - [step 8] new best ndcg@10=0.27612 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:22:13,572][src.rqvae.joint_trainer][INFO] - [step 12] new best ndcg@10=0.27732 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:22:15,651][src.rqvae.joint_trainer][INFO] - [step 12] ndcg@10=0.27732 (best=0.27732 @ step 12, no_improve=1/999) util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 17:22:20,735][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/rqvae_joint_unfrozen_seed42 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_codes/rqvae_joint_unfrozen_seed42 best val/ndcg@10=0.27732 utilization=['1.00', '1.00', '1.00', '1.00']

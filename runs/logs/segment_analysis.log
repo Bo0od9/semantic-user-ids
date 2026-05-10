@@ -1,0 +1,91 @@
+Pre-registered history-length segments:
+  percentiles = [25.0, 75.0]
+  boundaries  = [506, 4243]
+  labels      = ['low', 'mid', 'high']
+  group sizes (from metadata) = [2272, 4555, 2279]
+  group sizes (observed on 8815 train users) = {'low': 2470, 'mid': 4365, 'high': 1980}
+
+wrote /Users/ivanpleskov/Desktop/TermPaper/exp/results/segment_by_history_length.csv  (rows: 42)
+wrote /Users/ivanpleskov/Desktop/TermPaper/exp/results/segment_by_history_length.png
+
+=== descriptive table (test, segment × model) ===
+                               model segment  n_users  ndcg_mean  ndcg_std    delta_ndcg  delta_ndcg_pct  recall_mean  delta_recall
+                 Fusion-3.1 PCA k=12    high     1972   0.227591  0.007353 -1.872456e-03   -8.160164e-01     0.196015     -0.002111
+Fusion-3.1 permuted (base init=0.02)    high     1972   0.227144  0.007386 -2.319330e-03   -1.010764e+00     0.195429     -0.002697
+      Fusion-3.1 permuted (init=0.5)    high     1972   0.227055  0.007658 -2.408205e-03   -1.049496e+00     0.195429     -0.002697
+    Fusion-3.1 real (base init=0.02)    high     1972   0.227266  0.007852 -2.197010e-03   -9.574575e-01     0.195598     -0.002528
+          Fusion-3.1 real (init=0.5)    high     1972   0.227619  0.007595 -1.843500e-03   -8.033978e-01     0.196122     -0.002004
+               Fusion-3.2 frozen z_q    high     1972   0.227674  0.008555 -1.788996e-03   -7.796447e-01     0.196251     -0.001874
+                           SASRec-ID    high     1972   0.229463  0.005763  2.775558e-17    1.209588e-14     0.198126      0.000000
+                 Fusion-3.1 PCA k=12     low     2179   0.146588  0.002965 -3.507088e-04   -2.386772e-01     0.137991     -0.000365
+Fusion-3.1 permuted (base init=0.02)     low     2179   0.145973  0.003506 -9.654650e-04   -6.570537e-01     0.137200     -0.001156
+      Fusion-3.1 permuted (init=0.5)     low     2179   0.145830  0.003142 -1.108918e-03   -7.546818e-01     0.137320     -0.001036
+    Fusion-3.1 real (base init=0.02)     low     2179   0.146012  0.003388 -9.268269e-04   -6.307582e-01     0.137176     -0.001180
+          Fusion-3.1 real (init=0.5)     low     2179   0.146192  0.003330 -7.468126e-04   -5.082483e-01     0.137320     -0.001036
+               Fusion-3.2 frozen z_q     low     2179   0.145867  0.004233 -1.071064e-03   -7.289198e-01     0.137785     -0.000571
+                           SASRec-ID     low     2179   0.146939  0.001933  0.000000e+00    0.000000e+00     0.138356      0.000000
+                 Fusion-3.1 PCA k=12     mid     4277   0.191405  0.003690  4.194146e-05    2.191726e-02     0.170960     -0.000060
+Fusion-3.1 permuted (base init=0.02)     mid     4277   0.190269  0.003331 -1.093278e-03   -5.713118e-01     0.169651     -0.001369
+      Fusion-3.1 permuted (init=0.5)     mid     4277   0.190304  0.003762 -1.059057e-03   -5.534292e-01     0.169722     -0.001299
+    Fusion-3.1 real (base init=0.02)     mid     4277   0.190169  0.003461 -1.194084e-03   -6.239901e-01     0.169513     -0.001507
+          Fusion-3.1 real (init=0.5)     mid     4277   0.190319  0.003678 -1.043248e-03   -5.451679e-01     0.169722     -0.001299
+               Fusion-3.2 frozen z_q     mid     4277   0.191008  0.004322 -3.546239e-04   -1.853150e-01     0.170664     -0.000356
+                           SASRec-ID     mid     4277   0.191363  0.002998  0.000000e+00    0.000000e+00     0.171020      0.000000
+
+wrote /Users/ivanpleskov/Desktop/TermPaper/exp/results/stats_segment_wilcoxon_val.csv  (rows: 24)
+
+=== Wilcoxon by segment (val) ===
+pair                        description segment    metric  n_pairs  mean_delta  p_value  p_bonferroni  reject_at_0.05_raw  reject_at_0.05_bonf
+  S1 Fusion-3.1 init05 real > SASRec-ID     mid recall@10    12201   -0.000836 0.956595      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID     mid   ndcg@10    12201   -0.000444 1.000000      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID     low recall@10     5031   -0.000841 0.946155      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID     low   ndcg@10     5031   -0.000574 1.000000      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID    high recall@10     5829   -0.001046 0.801584      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID    high   ndcg@10     5829   -0.001061 1.000000      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID     mid recall@10    12201   -0.001208 0.988758      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID     mid   ndcg@10    12201   -0.000555 1.000000      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID     low recall@10     5031   -0.000166 0.849325      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID     low   ndcg@10     5031   -0.000343 0.999998      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID    high recall@10     5829   -0.000343 0.613205      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID    high   ndcg@10     5829   -0.000203 0.999795      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID     mid recall@10    12201   -0.000872 0.990006      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID     mid   ndcg@10    12201   -0.000443 1.000000      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID     low recall@10     5031   -0.000208 0.794068      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID     low   ndcg@10     5031   -0.000268 1.000000      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID    high recall@10     5829   -0.000309 0.711748      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID    high   ndcg@10     5829   -0.000282 0.999999      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted     mid recall@10    12201    0.000737 0.008343      0.200234                True                False
+  S4  Fusion-3.1 init05 real > permuted     mid   ndcg@10    12201    0.000610 0.011229      0.269506                True                False
+  S4  Fusion-3.1 init05 real > permuted     low recall@10     5031    0.000632 0.106312      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted     low   ndcg@10     5031    0.000430 0.062823      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted    high recall@10     5829    0.000240 0.403951      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted    high   ndcg@10     5829   -0.000162 0.653891      1.000000               False                False
+
+wrote /Users/ivanpleskov/Desktop/TermPaper/exp/results/stats_segment_wilcoxon_test.csv  (rows: 24)
+
+=== Wilcoxon by segment (test) ===
+pair                        description segment    metric  n_pairs    mean_delta  p_value  p_bonferroni  reject_at_0.05_raw  reject_at_0.05_bonf
+  S1 Fusion-3.1 init05 real > SASRec-ID     mid recall@10    12831 -1.298504e-03 0.996773      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID     mid   ndcg@10    12831 -1.043248e-03 1.000000      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID     low recall@10     6537 -1.036287e-03 0.970506      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID     low   ndcg@10     6537 -7.468126e-04 1.000000      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID    high recall@10     5916 -2.003982e-03 0.999731      1.000000               False                False
+  S1 Fusion-3.1 init05 real > SASRec-ID    high   ndcg@10     5916 -1.843500e-03 1.000000      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID     mid recall@10    12831 -3.557852e-04 0.830038      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID     mid   ndcg@10    12831 -3.546239e-04 1.000000      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID     low recall@10     6537 -5.711688e-04 0.842986      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID     low   ndcg@10     6537 -1.071064e-03 1.000000      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID    high recall@10     5916 -1.874390e-03 0.998452      1.000000               False                False
+  S2         Fusion-3.2 z_q > SASRec-ID    high   ndcg@10     5916 -1.788996e-03 1.000000      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID     mid recall@10    12831 -6.006041e-05 0.645488      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID     mid   ndcg@10    12831  4.194146e-05 1.000000      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID     low recall@10     6537 -3.648341e-04 0.754574      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID     low   ndcg@10     6537 -3.507088e-04 1.000000      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID    high recall@10     5916 -2.111036e-03 0.999948      1.000000               False                False
+  S3    Fusion-3.1 PCA k=12 > SASRec-ID    high   ndcg@10     5916 -1.872456e-03 1.000000      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted     mid recall@10    12831  2.164791e-07 0.512402      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted     mid   ndcg@10    12831  1.580901e-05 0.348736      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted     low recall@10     6537 -2.428556e-07 0.844285      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted     low   ndcg@10     6537  3.621059e-04 0.163056      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted    high recall@10     5916  6.930359e-04 0.057676      1.000000               False                False
+  S4  Fusion-3.1 init05 real > permuted    high   ndcg@10     5916  5.647045e-04 0.041433      0.994385                True                False

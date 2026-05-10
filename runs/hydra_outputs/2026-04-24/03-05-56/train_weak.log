@@ -1,0 +1,6 @@
+[2026-04-24 03:05:56,714][__main__][INFO] - model=weak run=smoke_weak_bprmf_none arch=bprmf code_kind=none variant=none seed=42 device=mps
+[2026-04-24 03:06:00,555][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-04-24 03:06:00,772][__main__][INFO] - trainable params: 17263552
+[2026-04-24 03:06:00,778][__main__][INFO] - train users: 8793
+[2026-04-24 03:06:29,687][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00146
+[2026-04-24 03:07:16,537][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/smoke_weak_bprmf_none best val ndcg@10=0.00146

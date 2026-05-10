@@ -1,0 +1,11 @@
+[2026-04-24 16:12:32,170][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_permuted_uidstable_seed44 arch=neumf code_kind=learnable variant=permuted_uidstable seed=44 device=mps
+[2026-04-24 16:12:36,530][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-04-24 16:12:36,931][__main__][INFO] - trainable params: 34687489
+[2026-04-24 16:12:36,932][__main__][INFO] - train users: 8793
+[2026-04-24 16:16:24,607][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00054
+[2026-04-24 16:16:27,508][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-04-24 16:20:17,673][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00080
+[2026-04-24 16:20:23,484][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-04-24 16:24:36,197][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00080 @ step 70, no_improve=1/99)
+[2026-04-24 16:28:48,337][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00080 @ step 70, no_improve=2/99)
+[2026-04-24 16:36:56,391][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_permuted_uidstable_seed44 best val ndcg@10=0.00080

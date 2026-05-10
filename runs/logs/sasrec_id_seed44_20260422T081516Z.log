@@ -1,0 +1,124 @@
+[2026-04-22 08:59:10,922][__main__][INFO] - model=sasrec_id split_set=full seed=44 device=cuda
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: bod9 (bod9-hse-university) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run iekdbxaz
+wandb: Tracking run with wandb version 0.25.1
+wandb: Run data is saved locally in /root/exp/wandb/run-20260422_085918-iekdbxaz
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run sasrec_id_seed44
+wandb: ⭐️ View project at https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: 🚀 View run at https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/iekdbxaz
+[2026-04-22 08:59:30,613][src.sasrec.trainer][INFO] - [epoch 1/100 step 50] loss=21.4572 tau=0.1041 grad_norm=1.451
+[2026-04-22 08:59:56,861][src.sasrec.trainer][INFO] - [step 69] new best ndcg@10=0.08914
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+[2026-04-22 08:59:58,326][src.sasrec.trainer][INFO] - [epoch 2/100 step 100] loss=20.5427 tau=0.1067 grad_norm=0.901
+[2026-04-22 09:00:25,526][src.sasrec.trainer][INFO] - [step 138] new best ndcg@10=0.14705
+[2026-04-22 09:00:26,091][src.sasrec.trainer][INFO] - [epoch 3/100 step 150] loss=19.4844 tau=0.1074 grad_norm=1.153
+[2026-04-22 09:00:28,421][src.sasrec.trainer][INFO] - [epoch 3/100 step 200] loss=19.2183 tau=0.1037 grad_norm=0.953
+[2026-04-22 09:00:54,378][src.sasrec.trainer][INFO] - [step 207] new best ndcg@10=0.17313
+[2026-04-22 09:00:56,430][src.sasrec.trainer][INFO] - [epoch 4/100 step 250] loss=18.5735 tau=0.0994 grad_norm=1.036
+[2026-04-22 09:01:23,191][src.sasrec.trainer][INFO] - [step 276] new best ndcg@10=0.18744
+[2026-04-22 09:01:24,331][src.sasrec.trainer][INFO] - [epoch 5/100 step 300] loss=17.8555 tau=0.0959 grad_norm=1.080
+[2026-04-22 09:01:51,907][src.sasrec.trainer][INFO] - [step 345] new best ndcg@10=0.19675
+[2026-04-22 09:01:52,157][src.sasrec.trainer][INFO] - [epoch 6/100 step 350] loss=17.5881 tau=0.0928 grad_norm=1.391
+[2026-04-22 09:01:54,485][src.sasrec.trainer][INFO] - [epoch 6/100 step 400] loss=17.2436 tau=0.0892 grad_norm=1.370
+[2026-04-22 09:02:20,711][src.sasrec.trainer][INFO] - [step 414] new best ndcg@10=0.20517
+[2026-04-22 09:02:22,403][src.sasrec.trainer][INFO] - [epoch 7/100 step 450] loss=17.4917 tau=0.0860 grad_norm=1.237
+[2026-04-22 09:02:49,510][src.sasrec.trainer][INFO] - [step 483] new best ndcg@10=0.20909
+[2026-04-22 09:02:50,327][src.sasrec.trainer][INFO] - [epoch 8/100 step 500] loss=16.7955 tau=0.0835 grad_norm=1.465
+[2026-04-22 09:02:52,632][src.sasrec.trainer][INFO] - [epoch 8/100 step 550] loss=17.1767 tau=0.0810 grad_norm=1.612
+[2026-04-22 09:03:18,152][src.sasrec.trainer][INFO] - [step 552] new best ndcg@10=0.21099
+[2026-04-22 09:03:20,413][src.sasrec.trainer][INFO] - [epoch 9/100 step 600] loss=16.9631 tau=0.0785 grad_norm=1.618
+[2026-04-22 09:03:46,923][src.sasrec.trainer][INFO] - [step 621] new best ndcg@10=0.21540
+[2026-04-22 09:03:48,294][src.sasrec.trainer][INFO] - [epoch 10/100 step 650] loss=16.7227 tau=0.0764 grad_norm=1.307
+[2026-04-22 09:04:15,787][src.sasrec.trainer][INFO] - [step 690] new best ndcg@10=0.22370
+[2026-04-22 09:04:16,281][src.sasrec.trainer][INFO] - [epoch 11/100 step 700] loss=16.1772 tau=0.0746 grad_norm=1.639
+[2026-04-22 09:04:18,660][src.sasrec.trainer][INFO] - [epoch 11/100 step 750] loss=16.2250 tau=0.0728 grad_norm=1.531
+[2026-04-22 09:04:44,417][src.sasrec.trainer][INFO] - [step 759] new best ndcg@10=0.22405
+[2026-04-22 09:04:46,347][src.sasrec.trainer][INFO] - [epoch 12/100 step 800] loss=16.2393 tau=0.0712 grad_norm=1.706
+[2026-04-22 09:05:13,044][src.sasrec.trainer][INFO] - [step 828] new best ndcg@10=0.23426
+[2026-04-22 09:05:14,083][src.sasrec.trainer][INFO] - [epoch 13/100 step 850] loss=15.9857 tau=0.0697 grad_norm=1.607
+[2026-04-22 09:05:41,700][src.sasrec.trainer][INFO] - [step 897] new best ndcg@10=0.23592
+[2026-04-22 09:05:41,854][src.sasrec.trainer][INFO] - [epoch 14/100 step 900] loss=15.8131 tau=0.0683 grad_norm=1.951
+[2026-04-22 09:05:44,200][src.sasrec.trainer][INFO] - [epoch 14/100 step 950] loss=16.2877 tau=0.0670 grad_norm=1.518
+[2026-04-22 09:06:10,326][src.sasrec.trainer][INFO] - [step 966] ndcg@10=0.23568 (best=0.23592 @ step 897, no_improve=1/5)
+[2026-04-22 09:06:11,935][src.sasrec.trainer][INFO] - [epoch 15/100 step 1000] loss=16.3792 tau=0.0660 grad_norm=1.816
+[2026-04-22 09:06:38,928][src.sasrec.trainer][INFO] - [step 1035] new best ndcg@10=0.23678
+[2026-04-22 09:06:39,638][src.sasrec.trainer][INFO] - [epoch 16/100 step 1050] loss=16.1170 tau=0.0650 grad_norm=1.805
+[2026-04-22 09:06:41,960][src.sasrec.trainer][INFO] - [epoch 16/100 step 1100] loss=16.4415 tau=0.0640 grad_norm=1.675
+[2026-04-22 09:07:08,308][src.sasrec.trainer][INFO] - [step 1104] new best ndcg@10=0.24127
+[2026-04-22 09:07:10,464][src.sasrec.trainer][INFO] - [epoch 17/100 step 1150] loss=16.2389 tau=0.0631 grad_norm=1.569
+[2026-04-22 09:07:37,776][src.sasrec.trainer][INFO] - [step 1173] new best ndcg@10=0.24351
+[2026-04-22 09:07:39,034][src.sasrec.trainer][INFO] - [epoch 18/100 step 1200] loss=15.4035 tau=0.0622 grad_norm=1.875
+[2026-04-22 09:08:07,173][src.sasrec.trainer][INFO] - [step 1242] new best ndcg@10=0.24472
+[2026-04-22 09:08:07,566][src.sasrec.trainer][INFO] - [epoch 19/100 step 1250] loss=15.8190 tau=0.0615 grad_norm=2.042
+[2026-04-22 09:08:09,902][src.sasrec.trainer][INFO] - [epoch 19/100 step 1300] loss=16.3335 tau=0.0607 grad_norm=1.550
+[2026-04-22 09:08:36,048][src.sasrec.trainer][INFO] - [step 1311] new best ndcg@10=0.24917
+[2026-04-22 09:08:37,871][src.sasrec.trainer][INFO] - [epoch 20/100 step 1350] loss=15.4533 tau=0.0600 grad_norm=1.817
+[2026-04-22 09:09:04,874][src.sasrec.trainer][INFO] - [step 1380] ndcg@10=0.24586 (best=0.24917 @ step 1311, no_improve=1/5)
+[2026-04-22 09:09:05,840][src.sasrec.trainer][INFO] - [epoch 21/100 step 1400] loss=15.5244 tau=0.0592 grad_norm=2.333
+[2026-04-22 09:09:33,546][src.sasrec.trainer][INFO] - [step 1449] new best ndcg@10=0.25008
+[2026-04-22 09:09:33,609][src.sasrec.trainer][INFO] - [epoch 22/100 step 1450] loss=15.6148 tau=0.0586 grad_norm=1.669
+[2026-04-22 09:09:35,927][src.sasrec.trainer][INFO] - [epoch 22/100 step 1500] loss=15.4869 tau=0.0580 grad_norm=1.738
+[2026-04-22 09:10:02,252][src.sasrec.trainer][INFO] - [step 1518] new best ndcg@10=0.25048
+[2026-04-22 09:10:03,778][src.sasrec.trainer][INFO] - [epoch 23/100 step 1550] loss=15.7654 tau=0.0574 grad_norm=1.817
+[2026-04-22 09:10:30,894][src.sasrec.trainer][INFO] - [step 1587] new best ndcg@10=0.25729
+[2026-04-22 09:10:31,520][src.sasrec.trainer][INFO] - [epoch 24/100 step 1600] loss=15.7704 tau=0.0569 grad_norm=1.961
+[2026-04-22 09:10:33,840][src.sasrec.trainer][INFO] - [epoch 24/100 step 1650] loss=16.2135 tau=0.0563 grad_norm=1.904
+[2026-04-22 09:10:59,475][src.sasrec.trainer][INFO] - [step 1656] ndcg@10=0.25217 (best=0.25729 @ step 1587, no_improve=1/5)
+[2026-04-22 09:11:01,548][src.sasrec.trainer][INFO] - [epoch 25/100 step 1700] loss=15.3404 tau=0.0558 grad_norm=1.540
+[2026-04-22 09:11:27,786][src.sasrec.trainer][INFO] - [step 1725] ndcg@10=0.25659 (best=0.25729 @ step 1587, no_improve=2/5)
+[2026-04-22 09:11:28,969][src.sasrec.trainer][INFO] - [epoch 26/100 step 1750] loss=15.7101 tau=0.0553 grad_norm=1.578
+[2026-04-22 09:11:56,380][src.sasrec.trainer][INFO] - [step 1794] ndcg@10=0.25711 (best=0.25729 @ step 1587, no_improve=3/5)
+[2026-04-22 09:11:56,674][src.sasrec.trainer][INFO] - [epoch 27/100 step 1800] loss=15.1315 tau=0.0548 grad_norm=1.929
+[2026-04-22 09:11:58,991][src.sasrec.trainer][INFO] - [epoch 27/100 step 1850] loss=15.1680 tau=0.0544 grad_norm=1.628
+[2026-04-22 09:12:24,908][src.sasrec.trainer][INFO] - [step 1863] new best ndcg@10=0.26127
+[2026-04-22 09:12:26,654][src.sasrec.trainer][INFO] - [epoch 28/100 step 1900] loss=15.7338 tau=0.0540 grad_norm=1.749
+[2026-04-22 09:12:53,712][src.sasrec.trainer][INFO] - [step 1932] ndcg@10=0.25978 (best=0.26127 @ step 1863, no_improve=1/5)
+[2026-04-22 09:12:54,562][src.sasrec.trainer][INFO] - [epoch 29/100 step 1950] loss=15.4583 tau=0.0536 grad_norm=1.849
+[2026-04-22 09:12:56,889][src.sasrec.trainer][INFO] - [epoch 29/100 step 2000] loss=15.3404 tau=0.0533 grad_norm=1.602
+[2026-04-22 09:13:22,278][src.sasrec.trainer][INFO] - [step 2001] ndcg@10=0.26049 (best=0.26127 @ step 1863, no_improve=2/5)
+[2026-04-22 09:13:24,591][src.sasrec.trainer][INFO] - [epoch 30/100 step 2050] loss=15.7595 tau=0.0529 grad_norm=1.787
+[2026-04-22 09:13:51,268][src.sasrec.trainer][INFO] - [step 2070] ndcg@10=0.26093 (best=0.26127 @ step 1863, no_improve=3/5)
+[2026-04-22 09:13:52,678][src.sasrec.trainer][INFO] - [epoch 31/100 step 2100] loss=15.4524 tau=0.0525 grad_norm=1.777
+[2026-04-22 09:14:19,836][src.sasrec.trainer][INFO] - [step 2139] ndcg@10=0.25460 (best=0.26127 @ step 1863, no_improve=4/5)
+[2026-04-22 09:14:20,365][src.sasrec.trainer][INFO] - [epoch 32/100 step 2150] loss=15.2814 tau=0.0522 grad_norm=1.810
+[2026-04-22 09:14:22,676][src.sasrec.trainer][INFO] - [epoch 32/100 step 2200] loss=15.1920 tau=0.0518 grad_norm=2.303
+[2026-04-22 09:14:48,325][src.sasrec.trainer][INFO] - [step 2208] ndcg@10=0.25970 (best=0.26127 @ step 1863, no_improve=5/5)
+[2026-04-22 09:14:48,327][src.sasrec.trainer][INFO] - [epoch 32] early stopping
+[2026-04-22 09:16:09,753][__main__][INFO] - DONE. best val ndcg@10=0.26127. run_dir=/root/exp/saved/sasrec_id_seed44 vectors_dir=/root/exp/artifacts/user_vectors/sasrec_id_seed44
+wandb: updating run metadata
+wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading history steps 75-75, summary, console lines 78-78
+wandb: uploading data
+wandb: 
+wandb: Run history:
+wandb:         final/best_step ▁
+wandb:   final/best_val_metric ▁
+wandb:     final/steps_per_sec ▁
+wandb:  final/test/coverage@10 ▁
+wandb: final/test/coverage@100 ▁
+wandb:   final/test/hitrate@10 ▁
+wandb:  final/test/hitrate@100 ▁
+wandb:      final/test/ndcg@10 ▁
+wandb:     final/test/ndcg@100 ▁
+wandb:    final/test/recall@10 ▁
+wandb:                     +18 ...
+wandb: 
+wandb: Run summary:
+wandb:               best/step 1863
+wandb:         best/val_metric 0.26127
+wandb:         final/best_step 1863
+wandb:   final/best_val_metric 0.26127
+wandb:     final/steps_per_sec 0
+wandb:  final/test/coverage@10 0.12274
+wandb: final/test/coverage@100 0.33346
+wandb:   final/test/hitrate@10 0.58021
+wandb:  final/test/hitrate@100 0.81894
+wandb:      final/test/ndcg@10 0.18533
+wandb:                     +20 ...
+wandb: 
+wandb: 🚀 View run sasrec_id_seed44 at: https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/iekdbxaz
+wandb: ⭐️ View project at: https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 1 other file(s)
+wandb: Find logs at: ./wandb/run-20260422_085918-iekdbxaz/logs

@@ -1,0 +1,4 @@
+- trainer.device=cpu
+- trainer.seed=43
+- whitening.mode=pca
+- run_name=rqvae_white-pca_D$\{model.D\}_K$\{model.K\}_seed$\{trainer.seed\}

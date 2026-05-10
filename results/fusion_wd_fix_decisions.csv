@@ -1,0 +1,5 @@
+id,block,mean_delta,p_raw,p_adj_holm2,n_paired,sign_consistent,bootstrap_ci_lo,bootstrap_ci_hi,decision,mean_treatment_norm,mean_legacy_norm,h_s2_1_decision,h_s2_2_decision,h_s2_3_decision,ci1_covers_zero,ci2_covers_zero,headline_decision
+H_S2_1_fusion_real_vs_permuted_codewd0,WD_FIX,0.0013889598665622535,2.038432438391144e-06,4.076864876782288e-06,8428.0,True,0.0008737082344878704,0.0019032479013515091,NEGATIVE,,,,,,,,
+H_S2_2_fusion_real_vs_sasrec_id_baseline,WD_FIX,-0.0005480404262526883,0.00037088006600664256,0.00037088006600664256,8428.0,False,-0.00107036610439672,-1.404373940440517e-05,NEGATIVE,,,,,,,,
+H_S2_3_attractor_release_diagnostic,WD_FIX_SANITY,,,,,,,,PASS,2.956261157989502,7.538389366068543e-07,,,,,,
+headline_decision,,,,,,,,,,,,NEGATIVE,NEGATIVE,PASS,False,False,negative_persists

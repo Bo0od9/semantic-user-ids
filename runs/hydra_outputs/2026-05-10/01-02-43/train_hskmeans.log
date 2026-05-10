@@ -1,0 +1,11 @@
+[2026-05-10 01:02:43,485][__main__][INFO] - run=hskmeans_B16-16-16_m5_seed42 branching=[16, 16, 16] min_cluster_size=5 train=(8815, 64) val=(7687, 64) d=64 device=mps
+[2026-05-10 01:02:43,652][research.hskmeans.trainer][INFO] - level 1: max_children=16 nodes=16 mean_size=550.94 median_size=459.00 min_size=56 max_size=1727 mean_children=16.00
+[2026-05-10 01:02:43,822][research.hskmeans.trainer][INFO] - level 2: max_children=16 nodes=222 mean_size=39.71 median_size=34.00 min_size=5 max_size=207 mean_children=13.88
+[2026-05-10 01:02:44,314][research.hskmeans.trainer][INFO] - level 3: max_children=16 nodes=828 mean_size=10.65 median_size=10.00 min_size=5 max_size=35 mean_children=3.73
+[2026-05-10 01:02:44,333][research.hskmeans.trainer][INFO] - train reassignment after centroid recompute: 0.0315
+[2026-05-10 01:02:44,335][research.hskmeans.trainer][INFO] - fit done: recon_mse=0.050056 mean_cos=0.9750 leaf_unique=828 collision_rate=1.0000
+[2026-05-10 01:02:44,335][research.hskmeans.trainer][INFO] - deepest prefix: {'k': 3, 'n_groups': 828, 'mean_group_size': 10.646135265700483, 'median_group_size': 10.0, 'min_group_size': 2, 'max_group_size': 35, 'pct_singletons': 0.0, 'pct_groups_ge_5': 0.9927536231884058}
+[2026-05-10 01:02:44,353][__main__][INFO] - eval split=train n=8815
+[2026-05-10 01:02:46,934][__main__][INFO] - eval split=val n=7687
+[2026-05-10 01:02:51,837][__main__][INFO] - eval split=test n=8428
+[2026-05-10 01:03:00,481][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/hskmeans/saved/hskmeans_B16-16-16_m5_seed42 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/hskmeans/artifacts/user_codes/hskmeans_B16-16-16_m5_seed42

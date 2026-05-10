@@ -1,0 +1,44 @@
+[2026-05-10 02:12:24,154][__main__][INFO] - model=codemf_flat run=codemf_flat_kmeans_K512_seed42 split_set=full seed=42 device=mps
+[2026-05-10 02:12:24,200][__main__][INFO] - codes from flat_kmeans_K512_seed42: train=8815 val=7687 test=8428 variant=real kind=learnable
+[2026-05-10 02:12:24,418][__main__][INFO] - codemf trainable params: 16732160
+[2026-05-10 02:12:29,508][__main__][INFO] - train users: 8793 (dropped 22 without codes or too-short history)
+[2026-05-10 02:12:48,858][src.codemf.trainer][INFO] - [epoch 2/50 step 50] loss=22.0827 tau=0.1051 grad_norm=0.002
+[2026-05-10 02:12:55,762][src.codemf.trainer][INFO] - [epoch 3/50 step 100] loss=21.9526 tau=0.1104 grad_norm=0.001
+[2026-05-10 02:13:02,382][src.codemf.trainer][INFO] - [epoch 5/50 step 150] loss=22.0337 tau=0.1160 grad_norm=0.000
+[2026-05-10 02:13:08,996][src.codemf.trainer][INFO] - [epoch 6/50 step 200] loss=21.9128 tau=0.1217 grad_norm=0.000
+[2026-05-10 02:13:15,844][src.codemf.trainer][INFO] - [epoch 8/50 step 250] loss=22.0164 tau=0.1277 grad_norm=0.000
+[2026-05-10 02:13:22,968][src.codemf.trainer][INFO] - [epoch 9/50 step 300] loss=22.0775 tau=0.1339 grad_norm=0.000
+[2026-05-10 02:13:29,619][src.codemf.trainer][INFO] - [epoch 10/50 step 350] loss=21.9841 tau=0.1403 grad_norm=0.000
+[2026-05-10 02:13:36,891][src.codemf.trainer][INFO] - [epoch 12/50 step 400] loss=22.0714 tau=0.1469 grad_norm=0.000
+[2026-05-10 02:13:43,694][src.codemf.trainer][INFO] - [epoch 13/50 step 450] loss=22.0635 tau=0.1538 grad_norm=0.000
+[2026-05-10 02:13:50,301][src.codemf.trainer][INFO] - [epoch 15/50 step 500] loss=22.0340 tau=0.1609 grad_norm=0.000
+[2026-05-10 02:14:28,433][src.codemf.trainer][INFO] - [step 500] new best ndcg@10=0.00309
+[2026-05-10 02:14:36,372][src.codemf.trainer][INFO] - [epoch 16/50 step 550] loss=21.9912 tau=0.1682 grad_norm=0.000
+[2026-05-10 02:14:42,667][src.codemf.trainer][INFO] - [epoch 18/50 step 600] loss=22.0294 tau=0.1758 grad_norm=0.000
+[2026-05-10 02:14:48,632][src.codemf.trainer][INFO] - [epoch 19/50 step 650] loss=22.1016 tau=0.1836 grad_norm=0.000
+[2026-05-10 02:14:54,845][src.codemf.trainer][INFO] - [epoch 20/50 step 700] loss=21.9957 tau=0.1917 grad_norm=0.000
+[2026-05-10 02:15:02,499][src.codemf.trainer][INFO] - [epoch 22/50 step 750] loss=21.9857 tau=0.2000 grad_norm=0.000
+[2026-05-10 02:15:12,579][src.codemf.trainer][INFO] - [epoch 23/50 step 800] loss=22.0459 tau=0.2086 grad_norm=0.000
+[2026-05-10 02:15:22,391][src.codemf.trainer][INFO] - [epoch 25/50 step 850] loss=22.0729 tau=0.2174 grad_norm=0.000
+[2026-05-10 02:15:32,916][src.codemf.trainer][INFO] - [epoch 26/50 step 900] loss=22.1592 tau=0.2265 grad_norm=0.000
+[2026-05-10 02:15:42,961][src.codemf.trainer][INFO] - [epoch 28/50 step 950] loss=22.1326 tau=0.2359 grad_norm=0.000
+[2026-05-10 02:15:52,595][src.codemf.trainer][INFO] - [epoch 29/50 step 1000] loss=22.0789 tau=0.2455 grad_norm=0.000
+[2026-05-10 02:16:26,563][src.codemf.trainer][INFO] - [step 1000] ndcg@10=0.00026 (best=0.00309 @ step 500, no_improve=1/5)
+[2026-05-10 02:16:35,286][src.codemf.trainer][INFO] - [epoch 30/50 step 1050] loss=21.7792 tau=0.2554 grad_norm=0.000
+[2026-05-10 02:16:42,759][src.codemf.trainer][INFO] - [epoch 32/50 step 1100] loss=22.0180 tau=0.2655 grad_norm=0.000
+[2026-05-10 02:16:50,076][src.codemf.trainer][INFO] - [epoch 33/50 step 1150] loss=21.9361 tau=0.2759 grad_norm=0.000
+[2026-05-10 02:16:57,169][src.codemf.trainer][INFO] - [epoch 35/50 step 1200] loss=21.9496 tau=0.2865 grad_norm=0.000
+[2026-05-10 02:17:06,737][src.codemf.trainer][INFO] - [epoch 36/50 step 1250] loss=21.9476 tau=0.2974 grad_norm=0.000
+[2026-05-10 02:17:16,741][src.codemf.trainer][INFO] - [epoch 38/50 step 1300] loss=21.9169 tau=0.3085 grad_norm=0.000
+[2026-05-10 02:17:26,855][src.codemf.trainer][INFO] - [epoch 39/50 step 1350] loss=21.9528 tau=0.3199 grad_norm=0.000
+[2026-05-10 02:17:36,798][src.codemf.trainer][INFO] - [epoch 40/50 step 1400] loss=21.9995 tau=0.3315 grad_norm=0.000
+[2026-05-10 02:17:43,993][src.codemf.trainer][INFO] - [epoch 42/50 step 1450] loss=21.9511 tau=0.3434 grad_norm=0.000
+[2026-05-10 02:17:51,763][src.codemf.trainer][INFO] - [epoch 43/50 step 1500] loss=22.1368 tau=0.3555 grad_norm=0.000
+[2026-05-10 02:18:24,565][src.codemf.trainer][INFO] - [step 1500] ndcg@10=0.00012 (best=0.00309 @ step 500, no_improve=2/5)
+[2026-05-10 02:18:32,850][src.codemf.trainer][INFO] - [epoch 45/50 step 1550] loss=21.9994 tau=0.3678 grad_norm=0.000
+[2026-05-10 02:18:40,055][src.codemf.trainer][INFO] - [epoch 46/50 step 1600] loss=21.9259 tau=0.3803 grad_norm=0.000
+[2026-05-10 02:18:46,939][src.codemf.trainer][INFO] - [epoch 48/50 step 1650] loss=22.0824 tau=0.3930 grad_norm=0.000
+[2026-05-10 02:18:54,027][src.codemf.trainer][INFO] - [epoch 49/50 step 1700] loss=21.9490 tau=0.4060 grad_norm=0.000
+[2026-05-10 02:19:01,120][src.codemf.trainer][INFO] - [epoch 50/50 step 1750] loss=21.9215 tau=0.4191 grad_norm=0.000
+[2026-05-10 02:19:38,504][src.codemf.trainer][INFO] - [step 1750] ndcg@10=0.00010 (best=0.00309 @ step 500, no_improve=3/5)
+[2026-05-10 02:20:49,838][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/codemf_flat_kmeans_K512_seed42 best val ndcg@10=0.00309

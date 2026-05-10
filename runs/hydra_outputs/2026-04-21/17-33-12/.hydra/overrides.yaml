@@ -1,0 +1,2 @@
+- trainer.epochs=20
+- model.max_seq_len=200

@@ -1,0 +1,10 @@
+[2026-04-22 19:01:08,734][__main__][INFO] - D=4 K=256 seed=42 source_run=sasrec_content_seed42_mean device=mps
+[2026-04-22 19:01:08,735][__main__][INFO] - loaded vectors: train=(8815, 64), val=(7687, 64), d=64
+[2026-04-22 19:01:14,098][src.rqvae.trainer][INFO] - k-means init done on first batch (size=2048)
+[2026-04-22 19:01:14,714][src.rqvae.trainer][INFO] - [epoch 1] new best val_recon=0.02306
+[2026-04-22 19:01:14,786][src.rqvae.trainer][INFO] - [epoch 2] new best val_recon=0.02244
+[2026-04-22 19:01:14,838][src.rqvae.trainer][INFO] - [epoch 3] new best val_recon=0.02188
+[2026-04-22 19:01:14,894][src.rqvae.trainer][INFO] - [epoch 4] new best val_recon=0.02141
+[2026-04-22 19:01:14,962][src.rqvae.trainer][INFO] - [epoch 5] new best val_recon=0.02101
+[2026-04-22 19:01:15,216][__main__][INFO] - final: train_recon=0.02221 val_recon=0.02101 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-22 19:01:15,272][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/rqvae_smoke codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_codes/rqvae_smoke

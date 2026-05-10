@@ -1,0 +1,4 @@
+- trainer.seed=42
+- trainer.epochs=5
+- wandb.enabled=false
+- run_name=rqvae_smoke

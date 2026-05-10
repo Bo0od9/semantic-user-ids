@@ -1,0 +1,4 @@
+- data.split_set=subsample_1pct
+- trainer.seed=42
+- trainer.epochs=2
+- trainer.eval_every=200

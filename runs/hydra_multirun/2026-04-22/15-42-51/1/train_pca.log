@@ -1,0 +1,7 @@
+[2026-04-22 15:42:51,437][__main__][INFO] - source: /Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_vectors/sasrec_content_seed43
+[2026-04-22 15:42:51,437][__main__][INFO] - output: /Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/pca/pca_on_sasrec_content_seed43
+[2026-04-22 15:42:51,441][__main__][INFO] - loaded vectors: train=(8815, 64) val=(7687, 64) test=(8428, 64)
+[2026-04-22 15:42:51,452][__main__][INFO] - PCA fit: n_components=64, cum_var@5=0.5795, cum_var@10=0.7745, cum_var@32=0.9806
+[2026-04-22 15:42:51,452][__main__][INFO] - k to explain variance: 50%→4, 80%→12, 90%→19, 95%→25
+[2026-04-22 15:42:51,487][__main__][INFO] - reconstruction SSE per user (train): k=5→5.6348 k=10→3.0212 k=32→0.2601 k=64→2.9982e-13
+[2026-04-22 15:42:51,487][__main__][INFO] - DONE. artifacts in /Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/pca/pca_on_sasrec_content_seed43

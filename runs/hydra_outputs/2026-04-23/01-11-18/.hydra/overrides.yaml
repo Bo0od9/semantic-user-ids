@@ -1,0 +1,4 @@
+- data.split_set=subsample_10pct
+- trainer.epochs=5
+- trainer.eval_every=0
+- wandb.enabled=false

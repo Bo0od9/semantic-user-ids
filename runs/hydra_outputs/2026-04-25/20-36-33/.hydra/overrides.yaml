@@ -1,0 +1,3 @@
+- source_run=sasrec_id_seed44
+- trainer.seed=44
+- run_name=hskmeans_id_B16-8-8_m5_seed44

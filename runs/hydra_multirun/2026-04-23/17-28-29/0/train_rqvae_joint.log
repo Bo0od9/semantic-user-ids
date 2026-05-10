@@ -1,0 +1,16 @@
+[2026-04-23 17:28:29,330][__main__][INFO] - run=rqvae_joint_unfrozen_seed42 seed=42 split_set=full lambda_rec=1.0 d_latent=64 D=4 K=256 device=mps
+[2026-04-23 17:28:29,605][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-04-23 17:28:29,609][__main__][INFO] - z_u^content users: train=8815 val=7687 test=8428
+[2026-04-23 17:28:29,616][__main__][INFO] - joint trainable params: head=12480 backbone=16812288 (freeze_sasrec=False)
+[2026-04-23 17:28:33,309][__main__][INFO] - train users: 8793 (dropped 22 without z_u^content or too-short)
+[2026-04-23 17:28:40,176][src.rqvae.joint_trainer][INFO] - k-means init done in latent space on first batch (size=128)
+[2026-04-23 17:28:44,927][src.rqvae.joint_trainer][INFO] - [epoch 1/20 step 50] total=13.3460 recon=0.1962 commit=0.0869 recsys=13.1281 tau=0.0489 grad_norm=4.935 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 17:28:49,730][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 100] total=13.3344 recon=0.1645 commit=0.0259 recsys=13.1633 tau=0.0489 grad_norm=4.565 util=['1.00', '1.00', '1.00', '1.00'] n_reset=2
+[2026-04-23 17:28:54,537][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 150] total=13.2152 recon=0.1630 commit=0.0168 recsys=13.0479 tau=0.0488 grad_norm=4.765 util=['1.00', '1.00', '1.00', '1.00'] n_reset=20
+[2026-04-23 17:28:59,298][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 200] total=12.6554 recon=0.1588 commit=0.0146 recsys=12.4930 tau=0.0487 grad_norm=4.640 util=['1.00', '1.00', '1.00', '1.00'] n_reset=5
+[2026-04-23 17:29:04,247][src.rqvae.joint_trainer][INFO] - [epoch 4/20 step 250] total=12.4158 recon=0.1655 commit=0.0105 recsys=12.2477 tau=0.0482 grad_norm=5.038 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-23 17:29:09,052][src.rqvae.joint_trainer][INFO] - [epoch 5/20 step 300] total=13.2104 recon=0.1470 commit=0.0097 recsys=13.0610 tau=0.0477 grad_norm=4.625 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:29:14,042][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 350] total=12.6442 recon=0.1450 commit=0.0075 recsys=12.4973 tau=0.0470 grad_norm=5.093 util=['1.00', '1.00', '1.00', '1.00'] n_reset=6
+[2026-04-23 17:29:18,803][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 400] total=13.0484 recon=0.1412 commit=0.0084 recsys=12.9051 tau=0.0467 grad_norm=4.600 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 17:29:23,261][src.rqvae.joint_trainer][INFO] - [epoch 7/20 step 450] total=13.6269 recon=0.1345 commit=0.0057 recsys=13.4910 tau=0.0465 grad_norm=4.834 util=['1.00', '1.00', '1.00', '1.00'] n_reset=10
+[2026-04-23 17:29:27,560][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 500] total=12.8225 recon=0.1422 commit=0.0063 recsys=12.6788 tau=0.0464 grad_norm=5.182 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9

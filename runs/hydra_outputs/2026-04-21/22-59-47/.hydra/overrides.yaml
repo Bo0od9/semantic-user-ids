@@ -1,0 +1,3 @@
+- tune.n_trials=2
+- trainer.epochs=1
+- tune.study_name=sasrec_id_tune_smoke

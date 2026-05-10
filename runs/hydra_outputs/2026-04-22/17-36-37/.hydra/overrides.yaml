@@ -1,0 +1,4 @@
+- trainer.seed=42
+- +pooling=mean
+- +out_suffix=_mean
+- wandb.enabled=false

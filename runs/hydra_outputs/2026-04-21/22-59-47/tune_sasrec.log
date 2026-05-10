@@ -1,0 +1,7 @@
+[2026-04-21 22:59:47,973][__main__][INFO] - tune: model=sasrec_id split_set=full seed=42 device=mps n_trials=2
+[2026-04-21 22:59:59,285][__main__][INFO] - [trial 0] d_model=128 n_layers=2 max_seq_len=128 dropout=0.260 lr=1.20e-03 wd=1.33e-02
+[2026-04-21 23:00:30,349][src.sasrec.trainer][INFO] - [step 35] new best ndcg@10=0.05175
+[2026-04-21 23:00:30,455][__main__][INFO] - [trial 1] d_model=128 n_layers=2 max_seq_len=256 dropout=0.157 lr=8.11e-04 wd=7.48e-04
+[2026-04-21 23:01:07,698][src.sasrec.trainer][INFO] - [step 35] new best ndcg@10=0.03541
+[2026-04-21 23:01:07,794][__main__][INFO] - study done: total=2 completed=2 pruned=0 failed=0
+[2026-04-21 23:01:07,795][__main__][INFO] - best trial=0 ndcg@10=0.05175 params={'d_model': 128, 'n_layers': 2, 'max_seq_len': 128, 'dropout': 0.2598528437324805, 'lr': 0.0011973917635685037, 'weight_decay': 0.013311216080736894}

@@ -1,0 +1,60 @@
+=== Sprint 2 ===
+
+=== Sprint 3 (keep_seen, Block C+) ===
+
+=== Sprint 3 (exclude_seen, Block C+) ===
+
+=== Sprint 4 (segments) ===
+
+=== Sprint 5 ===
+
+=== Sprint 6 ===
+
+=== Sprint 7 ===
+
+=== Block D D1 (SASRec-score reranker, split-aware) ===
+
+=== wrote /Users/ivanpleskov/Desktop/TermPaper/exp/docs/validation_headlines.csv ===
+shape: (36, 12)
+┌────────────┬────────┬────────────┬────────────┬───┬──────────┬──────────┬────────────┬───────────┐
+│ name       ┆ status ┆ claimed_de ┆ observed_d ┆ … ┆ expected ┆ decision ┆ sign_match ┆ delta_mat │
+│ ---        ┆ ---    ┆ lta        ┆ elta       ┆   ┆ ---      ┆ ---      ┆ ---        ┆ ch        │
+│ str        ┆ str    ┆ ---        ┆ ---        ┆   ┆ str      ┆ str      ┆ bool       ┆ ---       │
+│            ┆        ┆ f64        ┆ f64        ┆   ┆          ┆          ┆            ┆ bool      │
+╞════════════╪════════╪════════════╪════════════╪═══╪══════════╪══════════╪════════════╪═══════════╡
+│ S2_H1_real ┆ OK     ┆ 0.0412     ┆ 0.041209   ┆ … ┆ PASS     ┆ PASS     ┆ true       ┆ true      │
+│ _vs_stats_ ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ only       ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ S2_H1_real ┆ OK     ┆ 0.0421     ┆ 0.042127   ┆ … ┆ PASS     ┆ PASS     ┆ true       ┆ true      │
+│ _vs_permut ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ ed_user    ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ S2_H1_real ┆ OK     ┆ 0.0412     ┆ 0.041229   ┆ … ┆ PASS     ┆ PASS     ┆ true       ┆ true      │
+│ _vs_permut ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ ed_item    ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ S2_H3_real ┆ OK     ┆ 0.0412     ┆ 0.04121    ┆ … ┆ PASS     ┆ PASS     ┆ true       ┆ true      │
+│ _vs_random ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ _hash_item ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ S3_keep_re ┆ OK     ┆ -0.0612    ┆ -0.061226  ┆ … ┆ NEGATIVE ┆ NEGATIVE ┆ true       ┆ true      │
+│ al_vs_glob ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ al_M1000   ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ …          ┆ …      ┆ …          ┆ …          ┆ … ┆ …        ┆ …        ┆ …          ┆ …         │
+│ S7_H_S7_7b ┆ OK     ┆ -0.008     ┆ -0.007951  ┆ … ┆ NEGATIVE ┆ NEGATIVE ┆ true       ┆ true      │
+│ _prefix3_v ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ s_prefix2_ ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ …          ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ D1_1_real_ ┆ OK     ┆ 0.0259     ┆ 0.025909   ┆ … ┆ PASS     ┆ PASS     ┆ true       ┆ true      │
+│ vs_stats_o ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ nly        ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ D1_2_real_ ┆ OK     ┆ 0.0101     ┆ 0.010055   ┆ … ┆ PASS     ┆ PASS     ┆ true       ┆ true      │
+│ vs_sasrec_ ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ only_catbo ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ …          ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ D1_3_real_ ┆ OK     ┆ 0.0057     ┆ 0.005729   ┆ … ┆ PASS     ┆ PASS     ┆ true       ┆ true      │
+│ vs_permute ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ d_user     ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ D1_4_real_ ┆ OK     ┆ 0.0054     ┆ 0.005443   ┆ … ┆ PASS     ┆ PASS     ┆ true       ┆ true      │
+│ vs_random_ ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+│ hash_item  ┆        ┆            ┆            ┆   ┆          ┆          ┆            ┆           │
+└────────────┴────────┴────────────┴────────────┴───┴──────────┴──────────┴────────────┴───────────┘
+
+Summary: decided=31, failed=0, skipped=5, total=36

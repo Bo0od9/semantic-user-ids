@@ -1,0 +1,12 @@
+[2026-04-23 01:11:18,264][__main__][INFO] - model=fusion_3_1 run=fusion_3_1_real_seed42 split_set=subsample_10pct seed=42 device=mps
+[2026-04-23 01:11:18,509][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-04-23 01:11:18,514][__main__][INFO] - codes kind=learnable d_code=64 variant=real
+[2026-04-23 01:11:18,518][__main__][INFO] - fusion trainable params: 73792
+[2026-04-23 01:11:18,884][__main__][INFO] - train users: 882 (dropped 0 without codes or too-short history)
+[2026-04-23 01:11:22,584][src.fusion.trainer][INFO] - [step 4] new best ndcg@10=0.00000
+[2026-04-23 01:11:25,298][src.fusion.trainer][INFO] - [step 8] new best ndcg@10=0.01062
+[2026-04-23 01:11:27,956][src.fusion.trainer][INFO] - [step 12] new best ndcg@10=0.03716
+[2026-04-23 01:11:30,609][src.fusion.trainer][INFO] - [step 16] new best ndcg@10=0.05650
+[2026-04-23 01:11:33,272][src.fusion.trainer][INFO] - [step 20] new best ndcg@10=0.06835
+[2026-04-23 01:11:35,365][src.fusion.trainer][INFO] - [step 20] ndcg@10=0.06835 (best=0.06835 @ step 20, no_improve=1/5)
+[2026-04-23 01:11:40,210][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/fusion_3_1_real_seed42 best val ndcg@10=0.06835

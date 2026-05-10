@@ -1,0 +1,5 @@
+- codes_variant=permuted
+- data.split_set=subsample_10pct
+- trainer.epochs=10
+- trainer.eval_every=0
+- wandb.enabled=false

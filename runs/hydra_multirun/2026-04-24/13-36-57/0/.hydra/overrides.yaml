@@ -1,0 +1,4 @@
+- model.arch=mlpranker
+- model.code_kind=concat
+- code_variant=permuted_uidstable
+- trainer.seed=42

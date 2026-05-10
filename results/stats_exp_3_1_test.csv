@@ -1,0 +1,33 @@
+pair,description,alternative,metric,split,n_users,n_nonzero,mean_delta,W,p_value,p_bonferroni,reject_at_0.05
+#2,SASRec-ID          < Fusion-3.1 real,greater,recall@10,test,8428,2422,-0.001661364968616814,1282675.0,0.9999999591005199,1.0,False
+#2,SASRec-ID          < Fusion-3.1 real,greater,ndcg@10,test,8428,5825,-0.0013596534259290827,7226514.0,1.0,1.0,False
+#3,Fusion-3.1 permuted < Fusion-3.1 real,greater,recall@10,test,8428,419,-3.680410451469226e-05,45349.5,0.29218060575672533,1.0,False
+#3,Fusion-3.1 permuted < Fusion-3.1 real,greater,ndcg@10,test,8428,1680,-1.2546785681463824e-05,713331.0,0.3565698512891745,1.0,False
+#4,Fusion-3.1 PCA k=12 < Fusion-3.1 real,greater,recall@10,test,8428,2201,-0.0010426161367858137,1117258.5,0.9992337993940092,1.0,False
+#4,Fusion-3.1 PCA k=12 < Fusion-3.1 real,greater,ndcg@10,test,8428,4597,-0.0008521435770231645,4917289.0,0.9999772725074305,1.0,False
+#5,Fusion-3.2 z_q      < Fusion-3.1 real,greater,recall@10,test,8428,2580,-0.0008945678070651977,1579636.5,0.9878056361190486,1.0,False
+#5,Fusion-3.2 z_q      < Fusion-3.1 real,greater,ndcg@10,test,8428,4794,-0.00048418180317775773,5577151.5,0.9616609393653797,1.0,False
+#J1,SASRec-ID          < Fusion-3.2 joint,greater,recall@10,test,8428,3001,-0.0027394199137129637,1882749.0,0.9999999999999967,1.0,False
+#J1,SASRec-ID          < Fusion-3.2 joint,greater,ndcg@10,test,8428,5878,-0.002410779334516337,7244035.0,1.0,1.0,False
+#J2,Fusion-3.2 base    < Fusion-3.2 joint,greater,recall@10,test,8428,2446,-0.0019726227521613474,1268950.5,0.9999999999636591,1.0,False
+#J2,Fusion-3.2 base    < Fusion-3.2 joint,greater,ndcg@10,test,8428,4631,-0.0015353077117650122,4633646.5,0.9999999999999994,1.0,False
+#R1,SASRec-ID          < Fusion-3.2 residual,greater,recall@10,test,8428,2776,-0.0016820349875973704,1693397.0,0.999999984946789,1.0,False
+#R1,SASRec-ID          < Fusion-3.2 residual,greater,ndcg@10,test,8428,5853,-0.0016010722607784375,7349836.0,1.0,1.0,False
+#R2,Fusion-3.2 base    < Fusion-3.2 residual,greater,recall@10,test,8428,2525,-0.0009152378260457543,1469024.5,0.9996968403730199,1.0,False
+#R2,Fusion-3.2 base    < Fusion-3.2 residual,greater,ndcg@10,test,8428,4802,-0.0007256006380271127,5404878.0,0.9999146253258646,1.0,False
+#U1,SASRec-ID          < Joint unfrozen,greater,recall@10,test,8428,5013,0.008691298620817483,7566229.5,2.87953664425805e-36,9.21451726162576e-35,True
+#U1,SASRec-ID          < Joint unfrozen,greater,ndcg@10,test,8428,6265,0.009019873474660205,11801120.0,4.252253451116992e-44,1.3607211043574374e-42,True
+#U2,Fusion-3.2 base    < Joint unfrozen,greater,recall@10,test,8428,4976,0.009458095782369096,7561069.5,5.838646135674809e-42,1.868366763415939e-40,True
+#U2,Fusion-3.2 base    < Joint unfrozen,greater,ndcg@10,test,8428,6079,0.009895345097411528,11358390.0,2.3567443489166026e-54,7.541581916533128e-53,True
+#U3,Fusion-3.2 joint   < Joint unfrozen,greater,recall@10,test,8428,4954,0.011430718534530445,7747425.5,5.722044354172381e-58,1.831054193335162e-56,True
+#U3,Fusion-3.2 joint   < Joint unfrozen,greater,ndcg@10,test,8428,6072,0.011430652809176543,11655095.5,1.8979755995942047e-71,6.073521918701455e-70,True
+#U1λ0.1,SASRec-ID < Joint unfrozen (λ=0.1),greater,recall@10,test,8428,5113,0.007792179295202352,7752570.5,5.101950698254185e-31,1.6326242234413391e-29,True
+#U1λ0.1,SASRec-ID < Joint unfrozen (λ=0.1),greater,ndcg@10,test,8428,6290,0.00809131280086337,11808880.5,1.0788931287169274e-40,3.452458011894168e-39,True
+#U1λ10,SASRec-ID < Joint unfrozen (λ=10.0),greater,recall@10,test,8428,5064,0.008794758244323459,7733417.5,2.7737242101581475e-37,8.875917472506072e-36,True
+#U1λ10,SASRec-ID < Joint unfrozen (λ=10.0),greater,ndcg@10,test,8428,6272,0.009205921972546183,11925690.0,2.137995731159058e-48,6.841586339708986e-47,True
+#A1,SASRec-ID < SASRec-ID FT (no codes),greater,recall@10,test,8428,5032,0.012317737253561669,8147910.0,6.78322670979296e-70,2.1706325471337473e-68,True
+#A1,SASRec-ID < SASRec-ID FT (no codes),greater,ndcg@10,test,8428,6298,0.012368586941023564,12702732.5,2.693585199733805e-83,8.619472639148176e-82,True
+#A2,SASRec-ID FT < Joint unfrozen (codes help?),greater,recall@10,test,8428,4613,-0.0036264386327441896,4699536.5,0.9999999999969019,1.0,False
+#A2,SASRec-ID FT < Joint unfrozen (codes help?),greater,ndcg@10,test,8428,5982,-0.00334871346636336,7965893.5,0.9999999999999003,1.0,False
+#A3,Joint unfrozen < SASRec-ID FT (codes hurt?),greater,recall@10,test,8428,4613,0.0036264386327441896,5942654.5,3.098043712783339e-12,9.913739880906685e-11,True
+#A3,Joint unfrozen < SASRec-ID FT (codes hurt?),greater,ndcg@10,test,8428,5982,0.00334871346636336,9929259.5,9.971852367429646e-14,3.190992757577487e-12,True

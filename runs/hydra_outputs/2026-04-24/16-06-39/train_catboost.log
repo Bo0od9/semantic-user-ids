@@ -1,0 +1,51 @@
+[2026-04-24 16:06:39,576][__main__][INFO] - Config:
+model:
+  name: catboost
+  iterations: 20
+  depth: 6
+  learning_rate: 0.05
+  l2_leaf_reg: 3.0
+  loss_function: Logloss
+  eval_metric: Logloss
+  od_type: Iter
+  od_wait: 30
+  verbose: 10
+  thread_count: -1
+trainer:
+  seed: 42
+  split_set: full
+  n_positives_train: 5000
+  n_positives_val: 500
+  n_negatives: 4
+  eval_batch_size: 50
+  K_for_ranking: 100
+  metrics:
+  - recall@10
+  - recall@100
+  - ndcg@10
+  - ndcg@100
+  - hitrate@10
+  - hitrate@100
+  - coverage@10
+  - coverage@100
+include_audio: false
+code_kind: rqvae
+code_variant: real
+codes_dir: artifacts/user_codes
+codes_run_name: rqvae_D4_K256_seed42
+permute_seed: 42
+run_name: smoke_rqvae
+out_dir: saved/smoke_rqvae
+
+[2026-04-24 16:06:39,596][__main__][INFO] - Computing item features (include_audio=False)
+[2026-04-24 16:06:40,055][__main__][INFO] - item_feats: 260927 items × 9 features
+[2026-04-24 16:06:40,129][__main__][INFO] - uids: train=8815 val=7687 test=8428 union=8815
+[2026-04-24 16:06:40,130][__main__][INFO] - Computing user features
+[2026-04-24 16:06:40,552][__main__][INFO] - user_feats: 8815 users × 9 features
+[2026-04-24 16:06:40,560][__main__][INFO] - codes: kind=rqvae variant=real D=4 shape=(8815, 4)
+[2026-04-24 16:06:40,561][__main__][INFO] - Building training frame: 5000 positives × 4 negatives
+[2026-04-24 16:06:44,214][__main__][INFO] - train rows: 25000 (pos=5000, neg=20000)
+[2026-04-24 16:06:44,214][__main__][INFO] - Building val frame
+[2026-04-24 16:06:44,466][__main__][INFO] - val rows: 2500
+[2026-04-24 16:06:44,471][__main__][INFO] - X_tr shape=(25000, 22) X_va shape=(2500, 22)
+[2026-04-24 16:06:44,471][__main__][INFO] - cat_feature_indices=[18, 19, 20, 21]

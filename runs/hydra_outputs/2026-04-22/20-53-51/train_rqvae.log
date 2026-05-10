@@ -1,0 +1,115 @@
+[2026-04-22 20:53:51,450][__main__][INFO] - D=4 K=[1024, 64, 64, 64] (28 bits) seed=44 source_run=sasrec_content_seed42_mean device=mps run_name=rqvae_D4_K1024-64-64-64_seed44
+[2026-04-22 20:53:51,451][__main__][INFO] - loaded vectors: train=(8815, 64), val=(7687, 64), d=64
+[2026-04-22 20:54:01,442][src.rqvae.trainer][INFO] - k-means init done on first batch (size=2048)
+[2026-04-22 20:54:01,884][src.rqvae.trainer][INFO] - [epoch 1] new best val_recon=0.02719
+[2026-04-22 20:54:02,167][src.rqvae.trainer][INFO] - [epoch 2] new best val_recon=0.02607
+[2026-04-22 20:54:02,298][src.rqvae.trainer][INFO] - [epoch 3] new best val_recon=0.02522
+[2026-04-22 20:54:02,386][src.rqvae.trainer][INFO] - [epoch 4] new best val_recon=0.02452
+[2026-04-22 20:54:02,466][src.rqvae.trainer][INFO] - [epoch 5] new best val_recon=0.02398
+[2026-04-22 20:54:02,566][src.rqvae.trainer][INFO] - [epoch 6] new best val_recon=0.02351
+[2026-04-22 20:54:02,683][src.rqvae.trainer][INFO] - [epoch 7] new best val_recon=0.02312
+[2026-04-22 20:54:02,778][src.rqvae.trainer][INFO] - [epoch 8] new best val_recon=0.02279
+[2026-04-22 20:54:02,854][src.rqvae.trainer][INFO] - [epoch 9] new best val_recon=0.02246
+[2026-04-22 20:54:02,920][src.rqvae.trainer][INFO] - [epoch 10/100 step 50] recon=0.0224 commit=0.1315 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-22 20:54:02,963][src.rqvae.trainer][INFO] - [epoch 10] new best val_recon=0.02217
+[2026-04-22 20:54:03,058][src.rqvae.trainer][INFO] - [epoch 11] new best val_recon=0.02191
+[2026-04-22 20:54:03,136][src.rqvae.trainer][INFO] - [epoch 12] new best val_recon=0.02169
+[2026-04-22 20:54:03,235][src.rqvae.trainer][INFO] - [epoch 13] new best val_recon=0.02147
+[2026-04-22 20:54:03,325][src.rqvae.trainer][INFO] - [epoch 14] new best val_recon=0.02128
+[2026-04-22 20:54:03,410][src.rqvae.trainer][INFO] - [epoch 15] new best val_recon=0.02108
+[2026-04-22 20:54:03,523][src.rqvae.trainer][INFO] - [epoch 16] new best val_recon=0.02092
+[2026-04-22 20:54:03,633][src.rqvae.trainer][INFO] - [epoch 17] new best val_recon=0.02081
+[2026-04-22 20:54:03,716][src.rqvae.trainer][INFO] - [epoch 18] new best val_recon=0.02066
+[2026-04-22 20:54:03,818][src.rqvae.trainer][INFO] - [epoch 19] new best val_recon=0.02052
+[2026-04-22 20:54:03,892][src.rqvae.trainer][INFO] - [epoch 20/100 step 100] recon=0.0232 commit=0.1370 util=['1.00', '1.00', '1.00', '1.00'] n_reset=18
+[2026-04-22 20:54:03,921][src.rqvae.trainer][INFO] - [epoch 20] val_recon=0.02062 (best=0.02052, no_improve=1)
+[2026-04-22 20:54:04,016][src.rqvae.trainer][INFO] - [epoch 21] new best val_recon=0.02050
+[2026-04-22 20:54:04,110][src.rqvae.trainer][INFO] - [epoch 22] new best val_recon=0.02038
+[2026-04-22 20:54:04,201][src.rqvae.trainer][INFO] - [epoch 23] new best val_recon=0.02028
+[2026-04-22 20:54:04,314][src.rqvae.trainer][INFO] - [epoch 24] new best val_recon=0.02017
+[2026-04-22 20:54:04,438][src.rqvae.trainer][INFO] - [epoch 25] new best val_recon=0.02017
+[2026-04-22 20:54:04,568][src.rqvae.trainer][INFO] - [epoch 26] new best val_recon=0.02016
+[2026-04-22 20:54:04,657][src.rqvae.trainer][INFO] - [epoch 27] new best val_recon=0.02007
+[2026-04-22 20:54:04,743][src.rqvae.trainer][INFO] - [epoch 28] new best val_recon=0.01998
+[2026-04-22 20:54:04,846][src.rqvae.trainer][INFO] - [epoch 29] new best val_recon=0.01993
+[2026-04-22 20:54:04,898][src.rqvae.trainer][INFO] - [epoch 30/100 step 150] recon=0.0207 commit=0.1244 util=['1.00', '1.00', '1.00', '1.00'] n_reset=2
+[2026-04-22 20:54:04,932][src.rqvae.trainer][INFO] - [epoch 30] new best val_recon=0.01988
+[2026-04-22 20:54:05,039][src.rqvae.trainer][INFO] - [epoch 31] new best val_recon=0.01978
+[2026-04-22 20:54:05,156][src.rqvae.trainer][INFO] - [epoch 32] new best val_recon=0.01970
+[2026-04-22 20:54:05,266][src.rqvae.trainer][INFO] - [epoch 33] new best val_recon=0.01966
+[2026-04-22 20:54:05,352][src.rqvae.trainer][INFO] - [epoch 34] new best val_recon=0.01959
+[2026-04-22 20:54:05,465][src.rqvae.trainer][INFO] - [epoch 35] new best val_recon=0.01952
+[2026-04-22 20:54:05,592][src.rqvae.trainer][INFO] - [epoch 36] val_recon=0.01962 (best=0.01952, no_improve=1)
+[2026-04-22 20:54:05,711][src.rqvae.trainer][INFO] - [epoch 37] val_recon=0.01959 (best=0.01952, no_improve=2)
+[2026-04-22 20:54:05,817][src.rqvae.trainer][INFO] - [epoch 38] new best val_recon=0.01951
+[2026-04-22 20:54:05,900][src.rqvae.trainer][INFO] - [epoch 39] new best val_recon=0.01942
+[2026-04-22 20:54:05,967][src.rqvae.trainer][INFO] - [epoch 40/100 step 200] recon=0.0205 commit=0.1215 util=['1.00', '1.00', '1.00', '1.00'] n_reset=2
+[2026-04-22 20:54:06,004][src.rqvae.trainer][INFO] - [epoch 40] new best val_recon=0.01937
+[2026-04-22 20:54:06,098][src.rqvae.trainer][INFO] - [epoch 41] new best val_recon=0.01932
+[2026-04-22 20:54:06,185][src.rqvae.trainer][INFO] - [epoch 42] new best val_recon=0.01924
+[2026-04-22 20:54:06,286][src.rqvae.trainer][INFO] - [epoch 43] new best val_recon=0.01918
+[2026-04-22 20:54:06,390][src.rqvae.trainer][INFO] - [epoch 44] new best val_recon=0.01914
+[2026-04-22 20:54:06,506][src.rqvae.trainer][INFO] - [epoch 45] new best val_recon=0.01913
+[2026-04-22 20:54:06,596][src.rqvae.trainer][INFO] - [epoch 46] new best val_recon=0.01906
+[2026-04-22 20:54:06,679][src.rqvae.trainer][INFO] - [epoch 47] new best val_recon=0.01902
+[2026-04-22 20:54:06,781][src.rqvae.trainer][INFO] - [epoch 48] val_recon=0.01903 (best=0.01902, no_improve=1)
+[2026-04-22 20:54:06,893][src.rqvae.trainer][INFO] - [epoch 49] new best val_recon=0.01898
+[2026-04-22 20:54:06,942][src.rqvae.trainer][INFO] - [epoch 50/100 step 250] recon=0.0194 commit=0.1182 util=['1.00', '1.00', '1.00', '1.00'] n_reset=1
+[2026-04-22 20:54:06,973][src.rqvae.trainer][INFO] - [epoch 50] new best val_recon=0.01893
+[2026-04-22 20:54:07,065][src.rqvae.trainer][INFO] - [epoch 51] new best val_recon=0.01892
+[2026-04-22 20:54:07,187][src.rqvae.trainer][INFO] - [epoch 52] new best val_recon=0.01888
+[2026-04-22 20:54:07,310][src.rqvae.trainer][INFO] - [epoch 53] new best val_recon=0.01886
+[2026-04-22 20:54:07,430][src.rqvae.trainer][INFO] - [epoch 54] new best val_recon=0.01884
+[2026-04-22 20:54:07,538][src.rqvae.trainer][INFO] - [epoch 55] new best val_recon=0.01881
+[2026-04-22 20:54:07,624][src.rqvae.trainer][INFO] - [epoch 56] val_recon=0.01883 (best=0.01881, no_improve=1)
+[2026-04-22 20:54:07,716][src.rqvae.trainer][INFO] - [epoch 57] new best val_recon=0.01879
+[2026-04-22 20:54:07,813][src.rqvae.trainer][INFO] - [epoch 58] new best val_recon=0.01877
+[2026-04-22 20:54:07,894][src.rqvae.trainer][INFO] - [epoch 59] val_recon=0.01877 (best=0.01877, no_improve=1)
+[2026-04-22 20:54:07,958][src.rqvae.trainer][INFO] - [epoch 60/100 step 300] recon=0.0213 commit=0.1269 util=['1.00', '1.00', '1.00', '1.00'] n_reset=3
+[2026-04-22 20:54:07,999][src.rqvae.trainer][INFO] - [epoch 60] new best val_recon=0.01876
+[2026-04-22 20:54:08,091][src.rqvae.trainer][INFO] - [epoch 61] new best val_recon=0.01869
+[2026-04-22 20:54:08,177][src.rqvae.trainer][INFO] - [epoch 62] new best val_recon=0.01869
+[2026-04-22 20:54:08,275][src.rqvae.trainer][INFO] - [epoch 63] val_recon=0.01874 (best=0.01869, no_improve=1)
+[2026-04-22 20:54:08,378][src.rqvae.trainer][INFO] - [epoch 64] val_recon=0.01870 (best=0.01869, no_improve=2)
+[2026-04-22 20:54:08,484][src.rqvae.trainer][INFO] - [epoch 65] new best val_recon=0.01866
+[2026-04-22 20:54:08,565][src.rqvae.trainer][INFO] - [epoch 66] new best val_recon=0.01862
+[2026-04-22 20:54:08,671][src.rqvae.trainer][INFO] - [epoch 67] new best val_recon=0.01858
+[2026-04-22 20:54:08,796][src.rqvae.trainer][INFO] - [epoch 68] new best val_recon=0.01858
+[2026-04-22 20:54:08,914][src.rqvae.trainer][INFO] - [epoch 69] val_recon=0.01862 (best=0.01858, no_improve=1)
+[2026-04-22 20:54:08,998][src.rqvae.trainer][INFO] - [epoch 70/100 step 350] recon=0.0189 commit=0.1139 util=['1.00', '1.00', '1.00', '1.00'] n_reset=1
+[2026-04-22 20:54:09,038][src.rqvae.trainer][INFO] - [epoch 70] new best val_recon=0.01858
+[2026-04-22 20:54:09,157][src.rqvae.trainer][INFO] - [epoch 71] val_recon=0.01862 (best=0.01858, no_improve=1)
+[2026-04-22 20:54:09,278][src.rqvae.trainer][INFO] - [epoch 72] val_recon=0.01859 (best=0.01858, no_improve=2)
+[2026-04-22 20:54:09,398][src.rqvae.trainer][INFO] - [epoch 73] new best val_recon=0.01855
+[2026-04-22 20:54:09,521][src.rqvae.trainer][INFO] - [epoch 74] new best val_recon=0.01853
+[2026-04-22 20:54:09,616][src.rqvae.trainer][INFO] - [epoch 75] val_recon=0.01857 (best=0.01853, no_improve=1)
+[2026-04-22 20:54:09,699][src.rqvae.trainer][INFO] - [epoch 76] val_recon=0.01859 (best=0.01853, no_improve=2)
+[2026-04-22 20:54:09,810][src.rqvae.trainer][INFO] - [epoch 77] val_recon=0.01855 (best=0.01853, no_improve=3)
+[2026-04-22 20:54:09,929][src.rqvae.trainer][INFO] - [epoch 78] val_recon=0.01859 (best=0.01853, no_improve=4)
+[2026-04-22 20:54:10,030][src.rqvae.trainer][INFO] - [epoch 79] val_recon=0.01857 (best=0.01853, no_improve=5)
+[2026-04-22 20:54:10,080][src.rqvae.trainer][INFO] - [epoch 80/100 step 400] recon=0.0197 commit=0.1204 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-22 20:54:10,111][src.rqvae.trainer][INFO] - [epoch 80] val_recon=0.01855 (best=0.01853, no_improve=6)
+[2026-04-22 20:54:10,223][src.rqvae.trainer][INFO] - [epoch 81] new best val_recon=0.01851
+[2026-04-22 20:54:10,343][src.rqvae.trainer][INFO] - [epoch 82] new best val_recon=0.01850
+[2026-04-22 20:54:10,460][src.rqvae.trainer][INFO] - [epoch 83] val_recon=0.01851 (best=0.01850, no_improve=1)
+[2026-04-22 20:54:10,581][src.rqvae.trainer][INFO] - [epoch 84] new best val_recon=0.01847
+[2026-04-22 20:54:10,703][src.rqvae.trainer][INFO] - [epoch 85] new best val_recon=0.01845
+[2026-04-22 20:54:10,802][src.rqvae.trainer][INFO] - [epoch 86] new best val_recon=0.01843
+[2026-04-22 20:54:10,887][src.rqvae.trainer][INFO] - [epoch 87] new best val_recon=0.01842
+[2026-04-22 20:54:10,999][src.rqvae.trainer][INFO] - [epoch 88] new best val_recon=0.01840
+[2026-04-22 20:54:11,120][src.rqvae.trainer][INFO] - [epoch 89] new best val_recon=0.01835
+[2026-04-22 20:54:11,202][src.rqvae.trainer][INFO] - [epoch 90/100 step 450] recon=0.0202 commit=0.1242 util=['1.00', '1.00', '1.00', '1.00'] n_reset=1
+[2026-04-22 20:54:11,238][src.rqvae.trainer][INFO] - [epoch 90] val_recon=0.01835 (best=0.01835, no_improve=1)
+[2026-04-22 20:54:11,363][src.rqvae.trainer][INFO] - [epoch 91] new best val_recon=0.01834
+[2026-04-22 20:54:11,483][src.rqvae.trainer][INFO] - [epoch 92] new best val_recon=0.01833
+[2026-04-22 20:54:11,605][src.rqvae.trainer][INFO] - [epoch 93] new best val_recon=0.01828
+[2026-04-22 20:54:11,698][src.rqvae.trainer][INFO] - [epoch 94] new best val_recon=0.01827
+[2026-04-22 20:54:11,785][src.rqvae.trainer][INFO] - [epoch 95] new best val_recon=0.01825
+[2026-04-22 20:54:11,894][src.rqvae.trainer][INFO] - [epoch 96] val_recon=0.01830 (best=0.01825, no_improve=1)
+[2026-04-22 20:54:12,014][src.rqvae.trainer][INFO] - [epoch 97] val_recon=0.01831 (best=0.01825, no_improve=2)
+[2026-04-22 20:54:12,120][src.rqvae.trainer][INFO] - [epoch 98] val_recon=0.01843 (best=0.01825, no_improve=3)
+[2026-04-22 20:54:12,202][src.rqvae.trainer][INFO] - [epoch 99] val_recon=0.01842 (best=0.01825, no_improve=4)
+[2026-04-22 20:54:12,264][src.rqvae.trainer][INFO] - [epoch 100/100 step 500] recon=0.0204 commit=0.1231 util=['1.00', '1.00', '1.00', '1.00'] n_reset=3
+[2026-04-22 20:54:12,301][src.rqvae.trainer][INFO] - [epoch 100] val_recon=0.01843 (best=0.01825, no_improve=5)
+[2026-04-22 20:54:12,414][__main__][INFO] - final: train_recon=0.01926 val_recon=0.01825 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-22 20:54:12,455][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/rqvae_D4_K1024-64-64-64_seed44 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_codes/rqvae_D4_K1024-64-64-64_seed44

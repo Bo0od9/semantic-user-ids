@@ -1,0 +1,5 @@
+- data.split_set=subsample_1pct
+- trainer.epochs=1
+- trainer.eval_every=0
+- wandb.enabled=false
+- run_name=smoke_cap_1pct

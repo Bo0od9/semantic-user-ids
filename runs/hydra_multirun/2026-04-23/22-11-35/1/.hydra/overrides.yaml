@@ -1,0 +1,4 @@
+- model.D=3
+- model.K=256
+- trainer.seed=43
+- wandb.enabled=False

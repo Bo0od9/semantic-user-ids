@@ -1,0 +1,5 @@
+- codes_run_name=flat_kmeans_K128_seed44
+- model.D=1
+- model.K=128
+- trainer.seed=44
+- run_name=codemf_flat_kmeans_K128_seed44

@@ -1,0 +1,43 @@
+source_run: sasrec_content_seed42_mean
+model:
+  input_dim: 64
+  hidden_dims:
+  - 48
+  embed_dim: 32
+  n_layers: 3
+  codebook_size: 256
+  commitment_weight: 0.25
+  do_kmeans_init: true
+  kmeans_n_iters: 25
+  codebook_normalize: false
+  sim_vq: false
+  forward_mode: ste
+  encoder_dropout: 0.0
+  encoder_normalize_out: false
+trainer:
+  device: cpu
+  seed: 43
+  cudnn_deterministic: true
+  epochs: 200
+  batch_size: 1024
+  eval_batch_size: 4096
+  num_workers: 0
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  log_every: 50
+  eval_every_epochs: 5
+  early_stopping_patience: 10
+  gumbel_temperature: 1.0
+  grad_clip: 1.0
+extract:
+  with_dedup: false
+  max_dedup: 1024
+wandb:
+  enabled: false
+  project: semantic-user-ids
+  entity: bod9-hse-university
+  mode: online
+  tags:
+  - tiger
+  - users
+run_name: tiger_user_K${model.codebook_size}_D${model.n_layers}_seed${trainer.seed}

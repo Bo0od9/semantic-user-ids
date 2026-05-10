@@ -1,0 +1,11 @@
+- feature_preset=hsk_int
+- features_variant=real
+- loss_mode=logloss
+- trainer.seed=42
+- trainer.test_user_subsample=200
+- trainer.n_positives_train=20000
+- trainer.n_positives_val=5000
+- model.iterations=30
+- trainer.eval_batch_size=50
+- run_name=catboost_p5_smoke_hsk_real_42
+- out_dir=saved/catboost_p5_smoke_hsk_real_42

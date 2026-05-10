@@ -1,0 +1,9 @@
+- model.arch=bprmf
+- model.code_kind=learnable
+- model.code_D=2
+- model.code_K=256
+- code_variant=real
+- trainer.seed=42
+- codes_dir=artifacts/user_codes
+- codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\}
+- run_name=weak_rqvae_$\{model.arch\}_lvl2_$\{code_variant\}_seed$\{trainer.seed\}

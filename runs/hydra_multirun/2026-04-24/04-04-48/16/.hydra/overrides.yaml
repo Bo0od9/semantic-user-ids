@@ -1,0 +1,4 @@
+- model.arch=twotower
+- model.code_kind=learnable
+- code_variant=permuted
+- trainer.seed=43

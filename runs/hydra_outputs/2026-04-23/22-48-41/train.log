@@ -1,0 +1,13 @@
+[2026-04-23 22:48:41,490][__main__][INFO] - run_name=tiger_user_smoke run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/tiger/saved/tiger_user_smoke device=cpu source=sasrec_content_seed42_mean
+[2026-04-23 22:48:41,492][__main__][INFO] - users: train=(8815, 64), val=(7687, 64), test=(8428, 64)
+[2026-04-23 22:48:41,493][__main__][INFO] - model: input_dim=64, embed_dim=32, hidden=[48], D=3, K=[256, 256, 256], params=33,792, mode=ste
+[2026-04-23 22:48:41,902][research.tiger.trainer][INFO] - k-means init prepared on first batch (size=1024)
+[2026-04-23 22:48:41,955][research.tiger.trainer][INFO] - [epoch 1] new best val_recon=1.08668 util_full=['0.918', '0.965', '0.961']
+[2026-04-23 22:48:41,996][research.tiger.trainer][INFO] - [epoch 2] new best val_recon=1.01901 util_full=['0.672', '0.895', '0.945']
+[2026-04-23 22:48:42,003][research.tiger.trainer][INFO] - [epoch 3/5 step 20] loss=1.28314 recon=1.01180 qz=0.27134 util=l0=0.355, l1=0.578, l2=0.746
+[2026-04-23 22:48:42,037][research.tiger.trainer][INFO] - [epoch 3] new best val_recon=0.91413 util_full=['0.461', '0.824', '0.949']
+[2026-04-23 22:48:42,080][research.tiger.trainer][INFO] - [epoch 4] new best val_recon=0.77565 util_full=['0.316', '0.727', '0.898']
+[2026-04-23 22:48:42,096][research.tiger.trainer][INFO] - [epoch 5/5 step 40] loss=1.07327 recon=0.72420 qz=0.34908 util=l0=0.137, l1=0.375, l2=0.656
+[2026-04-23 22:48:42,125][research.tiger.trainer][INFO] - [epoch 5] new best val_recon=0.62222 util_full=['0.219', '0.703', '0.926']
+[2026-04-23 22:48:42,147][__main__][INFO] - final: train_recon_in=0.62054 val_recon_in=0.62222
+[2026-04-23 22:48:42,147][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/tiger/saved/tiger_user_smoke

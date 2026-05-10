@@ -1,0 +1,24 @@
+[2026-05-09 18:47:47,929][__main__][INFO] - model=fusion_3_1 run=fusion_3_1_gated_real_seed44 split_set=full seed=44 device=mps
+[2026-05-09 18:47:48,173][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed44/model_best.pth
+[2026-05-09 18:47:48,180][__main__][INFO] - codes kind=learnable d_code=64 variant=real
+[2026-05-09 18:47:48,184][__main__][INFO] - fusion_mode=gated
+[2026-05-09 18:47:48,184][__main__][INFO] - fusion trainable params: 77952
+[2026-05-09 18:47:52,120][__main__][INFO] - train users: 8793 (dropped 22 without codes or too-short history)
+[2026-05-09 18:48:00,212][src.fusion.trainer][INFO] - FusionTrainer: 2 param-groups — code (n=8, wd=0.0), other (n=1, wd=0.0); cfg.weight_decay=0.01
+[2026-05-09 18:48:06,623][src.fusion.trainer][INFO] - [epoch 2/20 step 50] loss=13.9913 tau=0.0483 grad_norm=0.085 code_proj_grad=7.183e-02 code_source_grad=1.372e-02 code_proj_w_norm=8.907e-01 contrib_mean=4.280e-01
+[2026-05-09 18:48:12,891][src.fusion.trainer][INFO] - [epoch 3/20 step 100] loss=13.5401 tau=0.0480 grad_norm=0.145 code_proj_grad=6.817e-02 code_source_grad=1.999e-02 code_proj_w_norm=1.162e+00 contrib_mean=5.065e-01
+[2026-05-09 18:48:19,179][src.fusion.trainer][INFO] - [epoch 5/20 step 150] loss=13.5532 tau=0.0478 grad_norm=0.078 code_proj_grad=6.582e-02 code_source_grad=2.071e-02 code_proj_w_norm=1.452e+00 contrib_mean=5.654e-01
+[2026-05-09 18:48:25,459][src.fusion.trainer][INFO] - [epoch 6/20 step 200] loss=13.8256 tau=0.0475 grad_norm=0.090 code_proj_grad=8.019e-02 code_source_grad=2.768e-02 code_proj_w_norm=1.789e+00 contrib_mean=6.664e-01
+[2026-05-09 18:48:31,672][src.fusion.trainer][INFO] - [epoch 8/20 step 250] loss=13.5732 tau=0.0473 grad_norm=0.181 code_proj_grad=7.627e-02 code_source_grad=3.085e-02 code_proj_w_norm=2.095e+00 contrib_mean=7.533e-01
+[2026-05-09 18:48:37,717][src.fusion.trainer][INFO] - [epoch 9/20 step 300] loss=13.7018 tau=0.0473 grad_norm=0.073 code_proj_grad=6.422e-02 code_source_grad=2.702e-02 code_proj_w_norm=2.394e+00 contrib_mean=8.998e-01
+[2026-05-09 18:48:43,883][src.fusion.trainer][INFO] - [epoch 10/20 step 350] loss=13.2430 tau=0.0472 grad_norm=0.131 code_proj_grad=1.174e-01 code_source_grad=4.713e-02 code_proj_w_norm=2.654e+00 contrib_mean=9.623e-01
+[2026-05-09 18:48:50,116][src.fusion.trainer][INFO] - [epoch 12/20 step 400] loss=13.8819 tau=0.0473 grad_norm=0.075 code_proj_grad=6.446e-02 code_source_grad=3.255e-02 code_proj_w_norm=2.893e+00 contrib_mean=1.092e+00
+[2026-05-09 18:48:56,393][src.fusion.trainer][INFO] - [epoch 13/20 step 450] loss=13.4004 tau=0.0469 grad_norm=0.159 code_proj_grad=6.031e-02 code_source_grad=3.430e-02 code_proj_w_norm=3.133e+00 contrib_mean=1.223e+00
+[2026-05-09 18:49:02,626][src.fusion.trainer][INFO] - [epoch 15/20 step 500] loss=13.4178 tau=0.0466 grad_norm=0.072 code_proj_grad=6.000e-02 code_source_grad=3.425e-02 code_proj_w_norm=3.335e+00 contrib_mean=1.303e+00
+[2026-05-09 18:49:23,506][src.fusion.trainer][INFO] - [step 500] new best ndcg@10=0.25906
+[2026-05-09 18:49:29,839][src.fusion.trainer][INFO] - [epoch 16/20 step 550] loss=13.9801 tau=0.0465 grad_norm=0.070 code_proj_grad=5.787e-02 code_source_grad=3.616e-02 code_proj_w_norm=3.560e+00 contrib_mean=1.466e+00
+[2026-05-09 18:49:35,971][src.fusion.trainer][INFO] - [epoch 18/20 step 600] loss=13.3563 tau=0.0466 grad_norm=0.098 code_proj_grad=5.840e-02 code_source_grad=3.856e-02 code_proj_w_norm=3.728e+00 contrib_mean=1.496e+00
+[2026-05-09 18:49:42,072][src.fusion.trainer][INFO] - [epoch 19/20 step 650] loss=13.8051 tau=0.0465 grad_norm=0.100 code_proj_grad=5.316e-02 code_source_grad=3.596e-02 code_proj_w_norm=3.932e+00 contrib_mean=1.673e+00
+[2026-05-09 18:49:47,999][src.fusion.trainer][INFO] - [epoch 20/20 step 700] loss=12.9907 tau=0.0463 grad_norm=0.259 code_proj_grad=8.871e-02 code_source_grad=4.606e-02 code_proj_w_norm=4.098e+00 contrib_mean=1.702e+00
+[2026-05-09 18:50:08,818][src.fusion.trainer][INFO] - [step 700] ndcg@10=0.25829 (best=0.25906 @ step 500, no_improve=1/3)
+[2026-05-09 18:50:56,719][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/fusion_3_1_gated_real_seed44 best val ndcg@10=0.25906

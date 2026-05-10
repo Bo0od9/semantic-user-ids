@@ -1,0 +1,7 @@
+id,block,mean_delta,p_raw,p_adj_holm8,n_paired,sign_consistent,decision,eval_protocol,eval_users,seen_policy,candidate_M,code_budget_type,uses_sasrec_score,note
+H_S7_1_compat_hsk_vs_flat,H4,6.472424334949936e-05,0.5797099675412742,0.5797099675412742,1500.0,False,NEGATIVE,P2,1500,n/a,full_catalog,leaf_cardinality_HSK_B16_8_8_vs_flat_K1024_matched_nominal,false,
+H_S7_2_compat_pq_vs_random,H4,0.0364273489697112,1.9249997619796864e-38,7.699999047918746e-38,1500.0,True,PASS,P2,1500,n/a,full_catalog,leaf_cardinality_PQ_M3K256_vs_random_hash_K4096,false,
+H_S7_4_codemf_hsk_vs_flat,H4,0.10524777198978578,0.0,0.0,8428.0,True,PASS,P5_within_P1_codemf_full_catalog,8428,n/a,full_catalog,trainable_params_plus_leaf_cardinality_HSK_B16_8_8_vs_flat_K4096,false,
+H_S7_6_compat_level2_carries,H2,,,,,,INCONCLUSIVE,P2,1500,n/a,full_catalog,level_mask_within_HSK_level2_vs_all_levels,false,missing artefacts (treatment or baseline)
+H_S7_7a_prefix2_vs_prefix1,H2,0.007203512640752156,2.2201179970139574e-19,6.660353991041872e-19,8428.0,True,PASS,P1_short_prefix_retrieval,8428,exclude_seen,prefix_retrieval_n50,prefix_depth_within_HSK_prefix2_vs_prefix1,false,
+H_S7_7b_prefix3_vs_prefix2_saturates,H2,-0.00795116543851167,3.2724659390543226e-18,6.544931878108645e-18,8428.0,True,NEGATIVE,P1_short_prefix_retrieval,8428,exclude_seen,prefix_retrieval_n50,prefix_depth_within_HSK_prefix3_vs_prefix2,false,

@@ -1,0 +1,6 @@
+[2026-04-23 17:24:18,164][__main__][INFO] - run=rqvae_joint_unfrozen_seed43 seed=43 split_set=full lambda_rec=1.0 d_latent=64 D=4 K=256 device=mps
+[2026-04-23 17:24:18,414][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed43/model_best.pth
+[2026-04-23 17:24:18,423][__main__][INFO] - z_u^content users: train=8815 val=7687 test=8428
+[2026-04-23 17:24:18,429][__main__][INFO] - joint trainable params: head=12480 backbone=16812288 (freeze_sasrec=False)
+[2026-04-23 17:24:22,527][__main__][INFO] - train users: 8793 (dropped 22 without z_u^content or too-short)
+[2026-04-23 17:24:27,764][src.rqvae.joint_trainer][INFO] - k-means init done in latent space on first batch (size=256)

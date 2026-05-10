@@ -1,0 +1,4 @@
+[2026-04-21 16:18:42,657][__main__][INFO] - model=sasrec_id split_set=subsample_1pct seed=42 device=mps
+[2026-04-21 16:18:44,590][src.sasrec.trainer][INFO] - [step 1] new best recall@10=0.02651
+[2026-04-21 16:18:44,899][src.sasrec.trainer][INFO] - [step 1] recall@10=0.02651 (best=0.02651 @ step 1, no_improve=1/3)
+[2026-04-21 16:18:45,958][__main__][INFO] - DONE. best val recall@10=0.02651. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/smoke_cap_1pct vectors_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_vectors/smoke_cap_1pct

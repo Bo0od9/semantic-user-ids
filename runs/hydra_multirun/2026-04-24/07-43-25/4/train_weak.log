@@ -1,0 +1,11 @@
+[2026-04-24 09:00:35,765][__main__][INFO] - model=weak run=weak_neumf_learnable_permuted_seed43 arch=neumf code_kind=learnable variant=permuted seed=43 device=mps
+[2026-04-24 09:00:39,769][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-04-24 09:00:40,135][__main__][INFO] - trainable params: 34818561
+[2026-04-24 09:00:40,136][__main__][INFO] - train users: 8793
+[2026-04-24 09:03:51,233][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00032
+[2026-04-24 09:03:53,625][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-04-24 09:07:02,563][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00061
+[2026-04-24 09:07:07,437][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-04-24 09:10:12,511][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00057 (best=0.00061 @ step 70, no_improve=1/99)
+[2026-04-24 09:13:15,322][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00057 (best=0.00061 @ step 70, no_improve=2/99)
+[2026-04-24 09:19:43,818][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_permuted_seed43 best val ndcg@10=0.00061

@@ -1,0 +1,12 @@
+- trainer.n_positives_train=5000
+- trainer.n_positives_val=500
+- model.iterations=20
+- model.verbose=10
+- code_kind=rqvae
+- code_variant=real
+- codes_dir=artifacts/user_codes
+- codes_run_name=rqvae_D4_K256_seed42
+- run_name=smoke_rqvae
+- out_dir=saved/smoke_rqvae
+- trainer.eval_batch_size=50
+- trainer.K_for_ranking=100

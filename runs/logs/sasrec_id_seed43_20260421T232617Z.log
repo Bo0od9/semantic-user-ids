@@ -1,0 +1,17 @@
+[2026-04-21 23:36:45,542][__main__][INFO] - model=sasrec_id split_set=full seed=43 device=cuda
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from WANDB_API_KEY.
+wandb: Currently logged in as: bod9 (bod9-hse-university) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run up1dxrtl
+wandb: Tracking run with wandb version 0.25.1
+wandb: Run data is saved locally in /root/exp/wandb/run-20260421_233652-up1dxrtl
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run sasrec_id_seed43
+wandb: ⭐️ View project at https://wandb.ai/bod9-hse-university/semantic-user-ids
+wandb: 🚀 View run at https://wandb.ai/bod9-hse-university/semantic-user-ids/runs/up1dxrtl
+[2026-04-21 23:37:04,154][src.sasrec.trainer][INFO] - [epoch 1/100 step 50] loss=21.1458 tau=0.1024 grad_norm=1.238
+[2026-04-21 23:37:29,740][src.sasrec.trainer][INFO] - [step 69] new best ndcg@10=0.07048
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+[2026-04-21 23:37:31,227][src.sasrec.trainer][INFO] - [epoch 2/100 step 100] loss=20.8328 tau=0.0995 grad_norm=1.363
+[2026-04-21 23:37:58,732][src.sasrec.trainer][INFO] - [step 138] new best ndcg@10=0.11311
+[2026-04-21 23:37:59,310][src.sasrec.trainer][INFO] - [epoch 3/100 step 150] loss=20.6092 tau=0.0947 grad_norm=1.293
+[2026-04-21 23:38:01,620][src.sasrec.trainer][INFO] - [epoch 3/100 step 200] loss=20.3721 tau=0.0894 grad_norm=1.521

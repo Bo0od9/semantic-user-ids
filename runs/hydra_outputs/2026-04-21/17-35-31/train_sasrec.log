@@ -1,0 +1,9 @@
+[2026-04-21 17:35:31,340][__main__][INFO] - model=sasrec_id split_set=full seed=42 device=mps
+[2026-04-21 17:35:51,040][src.sasrec.trainer][INFO] - [epoch 1/20 step 50] loss=20.9796 tau=0.1042 grad_norm=2.583
+[2026-04-21 17:35:57,717][src.sasrec.trainer][INFO] - [epoch 1/20 step 100] loss=20.4409 tau=0.1080 grad_norm=2.120
+[2026-04-21 17:36:04,899][src.sasrec.trainer][INFO] - [epoch 2/20 step 150] loss=20.1595 tau=0.1114 grad_norm=1.916
+[2026-04-21 17:36:11,996][src.sasrec.trainer][INFO] - [epoch 2/20 step 200] loss=19.7183 tau=0.1121 grad_norm=1.724
+[2026-04-21 17:36:18,765][src.sasrec.trainer][INFO] - [epoch 2/20 step 250] loss=19.1812 tau=0.1130 grad_norm=1.394
+[2026-04-21 17:36:25,661][src.sasrec.trainer][INFO] - [epoch 3/20 step 300] loss=18.4025 tau=0.1117 grad_norm=1.312
+[2026-04-21 17:36:32,617][src.sasrec.trainer][INFO] - [epoch 3/20 step 350] loss=18.2452 tau=0.1095 grad_norm=1.504
+[2026-04-21 17:36:39,389][src.sasrec.trainer][INFO] - [epoch 3/20 step 400] loss=18.2007 tau=0.1094 grad_norm=1.488

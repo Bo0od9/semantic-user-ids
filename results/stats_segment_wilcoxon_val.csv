@@ -1,0 +1,25 @@
+pair,description,alternative,split,segment,metric,n_pairs,n_nonzero,mean_delta,W,p_value,p_bonferroni,reject_at_0.05_raw,reject_at_0.05_bonf,n_tests
+S1,Fusion-3.1 init05 real > SASRec-ID,greater,val,mid,recall@10,12201,2065,-0.0008356392660812025,1020473.5,0.9565953745008259,1.0,False,False,24
+S1,Fusion-3.1 init05 real > SASRec-ID,greater,val,mid,ndcg@10,12201,8394,-0.000444344676705562,14920551.5,1.0,1.0,False,False,24
+S1,Fusion-3.1 init05 real > SASRec-ID,greater,val,low,recall@10,5031,639,-0.0008413708590887764,94776.5,0.9461552268039936,1.0,False,False,24
+S1,Fusion-3.1 init05 real > SASRec-ID,greater,val,low,ndcg@10,5031,2597,-0.0005743116246992872,1403804.0,0.999999999999935,1.0,False,False,24
+S1,Fusion-3.1 init05 real > SASRec-ID,greater,val,high,recall@10,5829,1342,-0.0010464915915937647,438607.0,0.8015844076377616,1.0,False,False,24
+S1,Fusion-3.1 init05 real > SASRec-ID,greater,val,high,ndcg@10,5829,4659,-0.0010609786339496581,4680628.0,0.9999999999999998,1.0,False,False,24
+S2,Fusion-3.2 z_q > SASRec-ID,greater,val,mid,recall@10,12201,2752,-0.001208006654173788,1799509.5,0.9887579774736331,1.0,False,False,24
+S2,Fusion-3.2 z_q > SASRec-ID,greater,val,mid,ndcg@10,12201,8526,-0.0005550624239533644,16467043.5,0.9999999999999719,1.0,False,False,24
+S2,Fusion-3.2 z_q > SASRec-ID,greater,val,low,recall@10,5031,836,-0.00016603417897456636,167761.5,0.8493246712245798,1.0,False,False,24
+S2,Fusion-3.2 z_q > SASRec-ID,greater,val,low,ndcg@10,5031,2649,-0.0003432700193158155,1574029.0,0.9999978523192362,1.0,False,False,24
+S2,Fusion-3.2 z_q > SASRec-ID,greater,val,high,recall@10,5829,1630,-0.00034311201712917066,659191.5,0.6132053216073846,1.0,False,False,24
+S2,Fusion-3.2 z_q > SASRec-ID,greater,val,high,ndcg@10,5829,4686,-0.0002031765097225279,5163605.0,0.9997948761433082,1.0,False,False,24
+S3,Fusion-3.1 PCA k=12 > SASRec-ID,greater,val,mid,recall@10,12201,2505,-0.0008715133432843296,1485639.0,0.9900057473658239,1.0,False,False,24
+S3,Fusion-3.1 PCA k=12 > SASRec-ID,greater,val,mid,ndcg@10,12201,8485,-0.00044339526474900876,15937701.0,1.0,1.0,False,False,24
+S3,Fusion-3.1 PCA k=12 > SASRec-ID,greater,val,low,recall@10,5031,756,-0.00020846945317500962,138175.5,0.7940677267730305,1.0,False,False,24
+S3,Fusion-3.1 PCA k=12 > SASRec-ID,greater,val,low,ndcg@10,5031,2641,-0.0002683666550456779,1549300.5,0.9999996800543784,1.0,False,False,24
+S3,Fusion-3.1 PCA k=12 > SASRec-ID,greater,val,high,recall@10,5829,1519,-0.0003088008791980295,567719.0,0.7117484552448492,1.0,False,False,24
+S3,Fusion-3.1 PCA k=12 > SASRec-ID,greater,val,high,ndcg@10,5829,4683,-0.00028152437265505407,5040713.5,0.9999991629874634,1.0,False,False,24
+S4,Fusion-3.1 init05 real > permuted,greater,val,mid,recall@10,12201,1305,0.0007372867346845605,458454.0,0.008343102977932714,0.20023447147038514,True,False,24
+S4,Fusion-3.1 init05 real > permuted,greater,val,mid,ndcg@10,12201,4295,0.0006102107281460545,4798323.5,0.011229400962195372,0.26950562309268894,True,False,24
+S4,Fusion-3.1 init05 real > permuted,greater,val,low,recall@10,5031,392,0.0006317971442712986,41289.0,0.10631190019634784,1.0,False,False,24
+S4,Fusion-3.1 init05 real > permuted,greater,val,low,ndcg@10,5031,1268,0.00043007767128200373,422246.0,0.06282307519943207,1.0,False,False,24
+S4,Fusion-3.1 init05 real > permuted,greater,val,high,recall@10,5829,839,0.00024017843205803233,177886.0,0.4039514655586972,1.0,False,False,24
+S4,Fusion-3.1 init05 real > permuted,greater,val,high,ndcg@10,5829,2601,-0.00016163033525128575,1676788.5,0.653891062453894,1.0,False,False,24

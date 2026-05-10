@@ -1,0 +1,8 @@
+[2026-04-24 00:11:44,451][__main__][INFO] - D=4 K=[256, 256, 256, 256] decorrelate=False bits=32 seed=43 source_run=sasrec_content_seed42_mean run_name=rkmeans_D4_K256_seed43 device=mps
+[2026-04-24 00:11:44,451][__main__][INFO] - loaded vectors: train=(8815, 64), val=(7687, 64), d=64
+[2026-04-24 00:11:44,810][research.rkmeans.trainer][INFO] - level 0: K=256 used=256 util=1.000 inertia=32426.9191 residual_energy=72.5724
+[2026-04-24 00:11:45,261][research.rkmeans.trainer][INFO] - level 1: K=256 used=256 util=1.000 inertia=18116.8580 residual_energy=3.6786
+[2026-04-24 00:11:45,594][research.rkmeans.trainer][INFO] - level 2: K=256 used=256 util=1.000 inertia=11801.8424 residual_energy=2.0552
+[2026-04-24 00:11:45,890][research.rkmeans.trainer][INFO] - level 3: K=256 used=256 util=1.000 inertia=8170.9423 residual_energy=1.3388
+[2026-04-24 00:11:45,995][__main__][INFO] - final: train_recon=0.01448 val_recon=0.01409 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-24 00:11:46,040][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/rkmeans/saved/rkmeans_D4_K256_seed43 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/rkmeans/artifacts/user_codes/rkmeans_D4_K256_seed43

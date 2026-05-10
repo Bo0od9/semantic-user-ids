@@ -1,0 +1,4 @@
+- trainer.seed=44
+- trainer.lambda_rec=0.1
+- run_name=rqvae_joint_unfrozen_lr0_1_seed44
+- wandb.enabled=false

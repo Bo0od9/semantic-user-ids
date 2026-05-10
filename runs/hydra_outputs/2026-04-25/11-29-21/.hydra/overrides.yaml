@@ -1,0 +1,7 @@
+- model.arch=bprmf
+- model.code_kind=learnable
+- model.code_D=2
+- code_variant=real
+- trainer.seed=42
+- trainer.epochs=2
+- run_name=weak_smoke_lvl2_real_seed42

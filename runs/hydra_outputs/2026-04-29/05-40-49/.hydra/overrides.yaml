@@ -1,0 +1,6 @@
+- feature_preset=hsk_int
+- features_variant=real
+- loss_mode=logloss
+- trainer.seed=43
+- run_name=catboost_p5_hsk_int_real_logloss_43
+- out_dir=saved/catboost_p5_hsk_int_real_logloss_43

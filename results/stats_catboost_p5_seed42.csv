@@ -1,0 +1,11 @@
+comparison,mean_delta_ndcg10,p_value,n_users
+content_int real vs stats_only,0.06960883736610413,0.0,1500
+content_int real vs permuted,0.06819715350866318,0.0,1500
+zq_int real vs stats_only,0.05692676827311516,0.0,1500
+zq_int real vs permuted,0.0558619499206543,0.0,1500
+hsk_int real vs stats_only,0.044080279767513275,1.3410104004941705e-39,1500
+hsk_int real vs permuted,0.04242962971329689,3.1786492948527403e-36,1500
+codemf_int real vs stats_only,0.018598847091197968,1.8268642620802161e-13,1500
+codemf_int real vs permuted,0.016894543543457985,1.5876534028430589e-12,1500
+all_semantic real vs stats_only,0.07944599539041519,0.0,1500
+all_semantic real vs permuted,0.07934636622667313,0.0,1500

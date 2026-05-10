@@ -1,0 +1,4 @@
+- trainer.seed=44
+- model.arch=bprmf
+- model.code_kind=prefix_tokens
+- code_variant=real

@@ -1,0 +1,3 @@
+- model.K=[4096,64,64,64]
+- trainer.seed=44
+- wandb.enabled=false

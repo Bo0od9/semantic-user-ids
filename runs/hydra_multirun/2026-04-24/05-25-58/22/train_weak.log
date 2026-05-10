@@ -1,0 +1,21 @@
+[2026-04-24 06:25:24,539][__main__][INFO] - model=weak run=weak_rqvae_mlpranker_learnable_permuted_seed43 arch=mlpranker code_kind=learnable variant=permuted seed=43 device=mps
+[2026-04-24 06:25:28,512][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-04-24 06:25:28,715][__main__][INFO] - trainable params: 17444672
+[2026-04-24 06:25:28,717][__main__][INFO] - train users: 8793
+[2026-04-24 06:25:37,850][src.weakmodels.trainer][INFO] - [epoch 2/20 step 50] loss=20.7857 grad_norm=4.742
+[2026-04-24 06:25:42,510][src.weakmodels.trainer][INFO] - [epoch 3/20 step 100] loss=20.5485 grad_norm=1.348
+[2026-04-24 06:25:47,178][src.weakmodels.trainer][INFO] - [epoch 5/20 step 150] loss=20.4704 grad_norm=1.370
+[2026-04-24 06:25:51,848][src.weakmodels.trainer][INFO] - [epoch 6/20 step 200] loss=20.4964 grad_norm=1.325
+[2026-04-24 06:25:56,521][src.weakmodels.trainer][INFO] - [epoch 8/20 step 250] loss=20.3576 grad_norm=3.862
+[2026-04-24 06:26:01,187][src.weakmodels.trainer][INFO] - [epoch 9/20 step 300] loss=20.4300 grad_norm=1.955
+[2026-04-24 06:26:05,853][src.weakmodels.trainer][INFO] - [epoch 10/20 step 350] loss=20.3633 grad_norm=3.543
+[2026-04-24 06:26:10,514][src.weakmodels.trainer][INFO] - [epoch 12/20 step 400] loss=20.5364 grad_norm=2.338
+[2026-04-24 06:26:15,173][src.weakmodels.trainer][INFO] - [epoch 13/20 step 450] loss=20.4286 grad_norm=2.856
+[2026-04-24 06:26:19,842][src.weakmodels.trainer][INFO] - [epoch 15/20 step 500] loss=20.2907 grad_norm=3.228
+[2026-04-24 06:26:39,124][src.weakmodels.trainer][INFO] - [step 500] new best ndcg@10=0.09253
+[2026-04-24 06:26:43,855][src.weakmodels.trainer][INFO] - [epoch 16/20 step 550] loss=20.2873 grad_norm=2.697
+[2026-04-24 06:26:48,538][src.weakmodels.trainer][INFO] - [epoch 18/20 step 600] loss=20.4134 grad_norm=2.002
+[2026-04-24 06:26:53,201][src.weakmodels.trainer][INFO] - [epoch 19/20 step 650] loss=20.4501 grad_norm=1.953
+[2026-04-24 06:26:57,865][src.weakmodels.trainer][INFO] - [epoch 20/20 step 700] loss=20.5806 grad_norm=2.198
+[2026-04-24 06:27:17,219][src.weakmodels.trainer][INFO] - [step 700] ndcg@10=0.08719 (best=0.09253 @ step 500, no_improve=1/3)
+[2026-04-24 06:28:02,599][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_mlpranker_learnable_permuted_seed43 best val ndcg@10=0.09253

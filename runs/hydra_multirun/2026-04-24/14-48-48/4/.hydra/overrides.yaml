@@ -1,0 +1,9 @@
+- model.arch=fpmc
+- model.code_kind=learnable
+- code_variant=permuted_uidstable
+- trainer.seed=43
+- codes_dir=artifacts/user_codes
+- codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\}
+- model.code_D=4
+- model.code_K=256
+- run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}

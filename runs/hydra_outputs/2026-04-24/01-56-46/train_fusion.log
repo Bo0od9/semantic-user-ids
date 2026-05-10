@@ -1,0 +1,7 @@
+[2026-04-24 01:56:46,303][__main__][INFO] - model=fusion_3_1_hskmeans run=smoke_hskmeans_3_1 split_set=full seed=42 device=mps
+[2026-04-24 01:56:46,601][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-04-24 01:56:46,606][__main__][INFO] - codes kind=learnable d_code=64 variant=real
+[2026-04-24 01:56:46,611][__main__][INFO] - fusion trainable params: 200768
+[2026-04-24 01:56:50,328][__main__][INFO] - train users: 8793 (dropped 22 without codes or too-short history)
+[2026-04-24 01:57:20,604][src.fusion.trainer][INFO] - [step 35] new best ndcg@10=0.26273
+[2026-04-24 01:58:10,512][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/smoke_hskmeans_3_1 best val ndcg@10=0.26273

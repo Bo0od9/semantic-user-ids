@@ -1,0 +1,448 @@
+=== NeuMF resweep (clean restart) Sat May  2 17:20:50 MSK 2026 ===
+
+
+==== Phase 1: NeuMF no_codes baseline (3 runs) ====
+==== Phase 1: NeuMF no_codes baseline (3 runs) ====
+Sat May  2 17:20:50 MSK 2026
+Sat May  2 17:20:50 MSK 2026
+[2026-05-02 17:20:51,843][HYDRA] Launching 3 jobs locally
+[2026-05-02 17:20:51,843][HYDRA] Launching 3 jobs locally
+[2026-05-02 17:20:51,843][HYDRA] 	#0 : model.arch=neumf model.code_kind=none code_variant=none trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42
+[2026-05-02 17:20:51,843][HYDRA] 	#0 : model.arch=neumf model.code_kind=none code_variant=none trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42
+[2026-05-02 17:20:51,895][__main__][INFO] - model=weak run=weak_neumf_none_none_seed42 arch=neumf code_kind=none variant=none seed=42 device=mps
+[2026-05-02 17:20:51,895][__main__][INFO] - model=weak run=weak_neumf_none_none_seed42 arch=neumf code_kind=none variant=none seed=42 device=mps
+[2026-05-02 17:20:55,758][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 17:20:55,758][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 17:20:56,134][__main__][INFO] - trainable params: 34621953
+[2026-05-02 17:20:56,134][__main__][INFO] - trainable params: 34621953
+[2026-05-02 17:20:56,135][__main__][INFO] - train users: 8793
+[2026-05-02 17:20:56,135][__main__][INFO] - train users: 8793
+
+==== Post-sweep watcher started Sat May  2 17:21:42 MSK 2026 ====
+[2026-05-02 17:24:32,185][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00051
+[2026-05-02 17:24:32,185][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00051
+[2026-05-02 17:24:44,674][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:24:44,674][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:27:49,608][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00058
+[2026-05-02 17:27:49,608][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00058
+[2026-05-02 17:28:14,283][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:28:14,283][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:31:09,080][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00054 (best=0.00058 @ step 70, no_improve=1/99)
+[2026-05-02 17:31:09,080][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00054 (best=0.00058 @ step 70, no_improve=1/99)
+[2026-05-02 17:34:03,841][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00054 (best=0.00058 @ step 70, no_improve=2/99)
+[2026-05-02 17:34:03,841][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00054 (best=0.00058 @ step 70, no_improve=2/99)
+[2026-05-02 17:40:17,491][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_none_none_seed42 best val ndcg@10=0.00058
+[2026-05-02 17:40:17,491][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_none_none_seed42 best val ndcg@10=0.00058
+[2026-05-02 17:40:17,507][HYDRA] 	#1 : model.arch=neumf model.code_kind=none code_variant=none trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43
+[2026-05-02 17:40:17,507][HYDRA] 	#1 : model.arch=neumf model.code_kind=none code_variant=none trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43
+[2026-05-02 17:40:17,548][__main__][INFO] - model=weak run=weak_neumf_none_none_seed43 arch=neumf code_kind=none variant=none seed=43 device=mps
+[2026-05-02 17:40:17,548][__main__][INFO] - model=weak run=weak_neumf_none_none_seed43 arch=neumf code_kind=none variant=none seed=43 device=mps
+[2026-05-02 17:40:21,540][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 17:40:21,540][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 17:40:21,902][__main__][INFO] - trainable params: 34621953
+[2026-05-02 17:40:21,902][__main__][INFO] - trainable params: 34621953
+[2026-05-02 17:40:21,903][__main__][INFO] - train users: 8793
+[2026-05-02 17:40:21,903][__main__][INFO] - train users: 8793
+[2026-05-02 17:43:57,437][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00052
+[2026-05-02 17:43:57,437][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00052
+[2026-05-02 17:44:10,531][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:44:10,531][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:47:23,964][src.weakmodels.trainer][INFO] - [step 70] ndcg@10=0.00039 (best=0.00052 @ step 35, no_improve=1/99)
+[2026-05-02 17:47:23,964][src.weakmodels.trainer][INFO] - [step 70] ndcg@10=0.00039 (best=0.00052 @ step 35, no_improve=1/99)
+[2026-05-02 17:47:49,241][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:47:49,241][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 17:50:55,502][src.weakmodels.trainer][INFO] - [step 105] new best ndcg@10=0.00056
+[2026-05-02 17:50:55,502][src.weakmodels.trainer][INFO] - [step 105] new best ndcg@10=0.00056
+[2026-05-02 17:53:58,737][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00056 (best=0.00056 @ step 105, no_improve=1/99)
+[2026-05-02 17:53:58,737][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00056 (best=0.00056 @ step 105, no_improve=1/99)
+[2026-05-02 18:00:08,681][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_none_none_seed43 best val ndcg@10=0.00056
+[2026-05-02 18:00:08,681][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_none_none_seed43 best val ndcg@10=0.00056
+[2026-05-02 18:00:08,750][HYDRA] 	#2 : model.arch=neumf model.code_kind=none code_variant=none trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44
+[2026-05-02 18:00:08,750][HYDRA] 	#2 : model.arch=neumf model.code_kind=none code_variant=none trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44
+[2026-05-02 18:00:08,792][__main__][INFO] - model=weak run=weak_neumf_none_none_seed44 arch=neumf code_kind=none variant=none seed=44 device=mps
+[2026-05-02 18:00:08,792][__main__][INFO] - model=weak run=weak_neumf_none_none_seed44 arch=neumf code_kind=none variant=none seed=44 device=mps
+[2026-05-02 18:00:12,914][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 18:00:12,914][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 18:00:13,281][__main__][INFO] - trainable params: 34621953
+[2026-05-02 18:00:13,281][__main__][INFO] - trainable params: 34621953
+[2026-05-02 18:00:13,282][__main__][INFO] - train users: 8793
+[2026-05-02 18:00:13,282][__main__][INFO] - train users: 8793
+[2026-05-02 18:03:35,057][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00044
+[2026-05-02 18:03:35,057][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00044
+[2026-05-02 18:03:47,443][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:03:47,443][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:06:51,552][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00062
+[2026-05-02 18:06:51,552][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00062
+[2026-05-02 18:07:16,188][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:07:16,188][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:10:08,598][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00049 (best=0.00062 @ step 70, no_improve=1/99)
+[2026-05-02 18:10:08,598][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00049 (best=0.00062 @ step 70, no_improve=1/99)
+[2026-05-02 18:13:02,609][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00049 (best=0.00062 @ step 70, no_improve=2/99)
+[2026-05-02 18:13:02,609][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00049 (best=0.00062 @ step 70, no_improve=2/99)
+[2026-05-02 18:19:21,745][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_none_none_seed44 best val ndcg@10=0.00062
+[2026-05-02 18:19:21,745][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_none_none_seed44 best val ndcg@10=0.00062
+
+
+==== Phase 2: NeuMF hskmeans learnable (real,permuted_uidstable) × 3 seeds (6 runs) ====
+==== Phase 2: NeuMF hskmeans learnable (real,permuted_uidstable) × 3 seeds (6 runs) ====
+Sat May  2 18:19:22 MSK 2026
+Sat May  2 18:19:22 MSK 2026
+[2026-05-02 18:19:24,336][HYDRA] Launching 6 jobs locally
+[2026-05-02 18:19:24,336][HYDRA] Launching 6 jobs locally
+[2026-05-02 18:19:24,336][HYDRA] 	#0 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42
+[2026-05-02 18:19:24,336][HYDRA] 	#0 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42
+[2026-05-02 18:19:24,391][__main__][INFO] - model=weak run=weak_neumf_learnable_real_seed42 arch=neumf code_kind=learnable variant=real seed=42 device=mps
+[2026-05-02 18:19:24,391][__main__][INFO] - model=weak run=weak_neumf_learnable_real_seed42 arch=neumf code_kind=learnable variant=real seed=42 device=mps
+[2026-05-02 18:19:28,830][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 18:19:28,830][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 18:19:29,225][__main__][INFO] - trainable params: 34818561
+[2026-05-02 18:19:29,225][__main__][INFO] - trainable params: 34818561
+[2026-05-02 18:19:29,225][__main__][INFO] - train users: 8793
+[2026-05-02 18:19:29,225][__main__][INFO] - train users: 8793
+[2026-05-02 18:23:02,592][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00056
+[2026-05-02 18:23:02,592][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00056
+[2026-05-02 18:23:15,042][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:23:15,042][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:26:29,436][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00064
+[2026-05-02 18:26:29,436][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00064
+[2026-05-02 18:26:55,387][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:26:55,387][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:29:58,114][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00044 (best=0.00064 @ step 70, no_improve=1/99)
+[2026-05-02 18:29:58,114][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00044 (best=0.00064 @ step 70, no_improve=1/99)
+[2026-05-02 18:32:57,974][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00044 (best=0.00064 @ step 70, no_improve=2/99)
+[2026-05-02 18:32:57,974][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00044 (best=0.00064 @ step 70, no_improve=2/99)
+[2026-05-02 18:39:05,835][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_real_seed42 best val ndcg@10=0.00064
+[2026-05-02 18:39:05,835][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_real_seed42 best val ndcg@10=0.00064
+[2026-05-02 18:39:05,879][HYDRA] 	#1 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43
+[2026-05-02 18:39:05,879][HYDRA] 	#1 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43
+[2026-05-02 18:39:05,921][__main__][INFO] - model=weak run=weak_neumf_learnable_real_seed43 arch=neumf code_kind=learnable variant=real seed=43 device=mps
+[2026-05-02 18:39:05,921][__main__][INFO] - model=weak run=weak_neumf_learnable_real_seed43 arch=neumf code_kind=learnable variant=real seed=43 device=mps
+[2026-05-02 18:39:10,039][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 18:39:10,039][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 18:39:10,408][__main__][INFO] - trainable params: 34818561
+[2026-05-02 18:39:10,408][__main__][INFO] - trainable params: 34818561
+[2026-05-02 18:39:10,409][__main__][INFO] - train users: 8793
+[2026-05-02 18:39:10,409][__main__][INFO] - train users: 8793
+[2026-05-02 18:42:31,987][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00040
+[2026-05-02 18:42:31,987][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00040
+[2026-05-02 18:42:44,331][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:42:44,331][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:45:48,032][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00062
+[2026-05-02 18:45:48,032][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00062
+[2026-05-02 18:46:12,330][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:46:12,330][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 18:49:04,533][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00058 (best=0.00062 @ step 70, no_improve=1/99)
+[2026-05-02 18:49:04,533][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00058 (best=0.00062 @ step 70, no_improve=1/99)
+[2026-05-02 18:51:58,656][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00058 (best=0.00062 @ step 70, no_improve=2/99)
+[2026-05-02 18:51:58,656][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00058 (best=0.00062 @ step 70, no_improve=2/99)
+[2026-05-02 18:58:06,789][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_real_seed43 best val ndcg@10=0.00062
+[2026-05-02 18:58:06,789][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_real_seed43 best val ndcg@10=0.00062
+[2026-05-02 18:58:06,824][HYDRA] 	#2 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44
+[2026-05-02 18:58:06,824][HYDRA] 	#2 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44
+[2026-05-02 18:58:06,862][__main__][INFO] - model=weak run=weak_neumf_learnable_real_seed44 arch=neumf code_kind=learnable variant=real seed=44 device=mps
+[2026-05-02 18:58:06,862][__main__][INFO] - model=weak run=weak_neumf_learnable_real_seed44 arch=neumf code_kind=learnable variant=real seed=44 device=mps
+[2026-05-02 18:58:10,975][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 18:58:10,975][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 18:58:11,342][__main__][INFO] - trainable params: 34818561
+[2026-05-02 18:58:11,342][__main__][INFO] - trainable params: 34818561
+[2026-05-02 18:58:11,343][__main__][INFO] - train users: 8793
+[2026-05-02 18:58:11,343][__main__][INFO] - train users: 8793
+[2026-05-02 19:01:32,216][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00056
+[2026-05-02 19:01:32,216][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00056
+[2026-05-02 19:01:44,797][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:01:44,797][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:04:47,616][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00068
+[2026-05-02 19:04:47,616][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00068
+[2026-05-02 19:05:12,426][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:05:12,426][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:08:15,246][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00035 (best=0.00068 @ step 70, no_improve=1/99)
+[2026-05-02 19:08:15,246][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00035 (best=0.00068 @ step 70, no_improve=1/99)
+[2026-05-02 19:11:20,438][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00035 (best=0.00068 @ step 70, no_improve=2/99)
+[2026-05-02 19:11:20,438][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00035 (best=0.00068 @ step 70, no_improve=2/99)
+[2026-05-02 19:17:48,280][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_real_seed44 best val ndcg@10=0.00068
+[2026-05-02 19:17:48,280][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_real_seed44 best val ndcg@10=0.00068
+[2026-05-02 19:17:48,323][HYDRA] 	#3 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42
+[2026-05-02 19:17:48,323][HYDRA] 	#3 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42
+[2026-05-02 19:17:48,365][__main__][INFO] - model=weak run=weak_neumf_learnable_permuted_uidstable_seed42 arch=neumf code_kind=learnable variant=permuted_uidstable seed=42 device=mps
+[2026-05-02 19:17:48,365][__main__][INFO] - model=weak run=weak_neumf_learnable_permuted_uidstable_seed42 arch=neumf code_kind=learnable variant=permuted_uidstable seed=42 device=mps
+[2026-05-02 19:17:52,604][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 19:17:52,604][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 19:17:52,992][__main__][INFO] - trainable params: 34818561
+[2026-05-02 19:17:52,992][__main__][INFO] - trainable params: 34818561
+[2026-05-02 19:17:52,993][__main__][INFO] - train users: 8793
+[2026-05-02 19:17:52,993][__main__][INFO] - train users: 8793
+[2026-05-02 19:21:16,549][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00054
+[2026-05-02 19:21:16,549][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00054
+[2026-05-02 19:21:29,006][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:21:29,006][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:24:35,461][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00065
+[2026-05-02 19:24:35,461][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00065
+[2026-05-02 19:25:00,816][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:25:00,816][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:27:56,099][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00065 @ step 70, no_improve=1/99)
+[2026-05-02 19:27:56,099][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00065 @ step 70, no_improve=1/99)
+[2026-05-02 19:30:51,103][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00065 @ step 70, no_improve=2/99)
+[2026-05-02 19:30:51,103][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00065 @ step 70, no_improve=2/99)
+[2026-05-02 19:37:01,002][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_permuted_uidstable_seed42 best val ndcg@10=0.00065
+[2026-05-02 19:37:01,002][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_permuted_uidstable_seed42 best val ndcg@10=0.00065
+[2026-05-02 19:37:01,027][HYDRA] 	#4 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43
+[2026-05-02 19:37:01,027][HYDRA] 	#4 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43
+[2026-05-02 19:37:01,069][__main__][INFO] - model=weak run=weak_neumf_learnable_permuted_uidstable_seed43 arch=neumf code_kind=learnable variant=permuted_uidstable seed=43 device=mps
+[2026-05-02 19:37:01,069][__main__][INFO] - model=weak run=weak_neumf_learnable_permuted_uidstable_seed43 arch=neumf code_kind=learnable variant=permuted_uidstable seed=43 device=mps
+[2026-05-02 19:37:05,170][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 19:37:05,170][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 19:37:05,545][__main__][INFO] - trainable params: 34818561
+[2026-05-02 19:37:05,545][__main__][INFO] - trainable params: 34818561
+[2026-05-02 19:37:05,546][__main__][INFO] - train users: 8793
+[2026-05-02 19:37:05,546][__main__][INFO] - train users: 8793
+[2026-05-02 19:40:27,171][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00034
+[2026-05-02 19:40:27,171][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00034
+[2026-05-02 19:40:39,561][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:40:39,561][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:43:43,605][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00062
+[2026-05-02 19:43:43,605][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00062
+[2026-05-02 19:44:07,901][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:44:07,901][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:47:00,575][src.weakmodels.trainer][INFO] - [step 105] new best ndcg@10=0.00078
+[2026-05-02 19:47:00,575][src.weakmodels.trainer][INFO] - [step 105] new best ndcg@10=0.00078
+[2026-05-02 19:49:55,024][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00078 (best=0.00078 @ step 105, no_improve=1/99)
+[2026-05-02 19:49:55,024][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00078 (best=0.00078 @ step 105, no_improve=1/99)
+[2026-05-02 19:56:04,183][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_permuted_uidstable_seed43 best val ndcg@10=0.00078
+[2026-05-02 19:56:04,183][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_permuted_uidstable_seed43 best val ndcg@10=0.00078
+[2026-05-02 19:56:04,208][HYDRA] 	#5 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44
+[2026-05-02 19:56:04,208][HYDRA] 	#5 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44
+[2026-05-02 19:56:04,250][__main__][INFO] - model=weak run=weak_neumf_learnable_permuted_uidstable_seed44 arch=neumf code_kind=learnable variant=permuted_uidstable seed=44 device=mps
+[2026-05-02 19:56:04,250][__main__][INFO] - model=weak run=weak_neumf_learnable_permuted_uidstable_seed44 arch=neumf code_kind=learnable variant=permuted_uidstable seed=44 device=mps
+[2026-05-02 19:56:08,352][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 19:56:08,352][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-02 19:56:08,725][__main__][INFO] - trainable params: 34818561
+[2026-05-02 19:56:08,725][__main__][INFO] - trainable params: 34818561
+[2026-05-02 19:56:08,726][__main__][INFO] - train users: 8793
+[2026-05-02 19:56:08,726][__main__][INFO] - train users: 8793
+[2026-05-02 19:59:30,054][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00063
+[2026-05-02 19:59:30,054][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00063
+[2026-05-02 19:59:42,771][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 19:59:42,771][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:02:46,321][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00064
+[2026-05-02 20:02:46,321][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00064
+[2026-05-02 20:03:10,904][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:03:10,904][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:06:03,720][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00029 (best=0.00064 @ step 70, no_improve=1/99)
+[2026-05-02 20:06:03,720][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00029 (best=0.00064 @ step 70, no_improve=1/99)
+[2026-05-02 20:08:57,588][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00029 (best=0.00064 @ step 70, no_improve=2/99)
+[2026-05-02 20:08:57,588][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00029 (best=0.00064 @ step 70, no_improve=2/99)
+[2026-05-02 20:15:06,134][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_permuted_uidstable_seed44 best val ndcg@10=0.00064
+[2026-05-02 20:15:06,134][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_neumf_learnable_permuted_uidstable_seed44 best val ndcg@10=0.00064
+
+
+==== Phase 3: NeuMF RQ-VAE learnable (real,permuted_uidstable) × 3 seeds (6 runs) ====
+==== Phase 3: NeuMF RQ-VAE learnable (real,permuted_uidstable) × 3 seeds (6 runs) ====
+Sat May  2 20:15:06 MSK 2026
+Sat May  2 20:15:06 MSK 2026
+[2026-05-02 20:15:08,336][HYDRA] Launching 6 jobs locally
+[2026-05-02 20:15:08,336][HYDRA] Launching 6 jobs locally
+[2026-05-02 20:15:08,336][HYDRA] 	#0 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 20:15:08,336][HYDRA] 	#0 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 20:15:08,387][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_real_seed42 arch=neumf code_kind=learnable variant=real seed=42 device=mps
+[2026-05-02 20:15:08,387][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_real_seed42 arch=neumf code_kind=learnable variant=real seed=42 device=mps
+[2026-05-02 20:15:12,439][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 20:15:12,439][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 20:15:12,836][__main__][INFO] - trainable params: 34687489
+[2026-05-02 20:15:12,836][__main__][INFO] - trainable params: 34687489
+[2026-05-02 20:15:12,837][__main__][INFO] - train users: 8793
+[2026-05-02 20:15:12,837][__main__][INFO] - train users: 8793
+[2026-05-02 20:18:34,405][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00060
+[2026-05-02 20:18:34,405][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00060
+[2026-05-02 20:18:46,735][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:18:46,735][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:21:50,391][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00061
+[2026-05-02 20:21:50,391][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00061
+[2026-05-02 20:22:14,819][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:22:14,819][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:25:08,202][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00048 (best=0.00061 @ step 70, no_improve=1/99)
+[2026-05-02 20:25:08,202][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00048 (best=0.00061 @ step 70, no_improve=1/99)
+[2026-05-02 20:28:02,662][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00048 (best=0.00061 @ step 70, no_improve=2/99)
+[2026-05-02 20:28:02,662][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00048 (best=0.00061 @ step 70, no_improve=2/99)
+[2026-05-02 20:34:11,517][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_real_seed42 best val ndcg@10=0.00061
+[2026-05-02 20:34:11,517][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_real_seed42 best val ndcg@10=0.00061
+[2026-05-02 20:34:11,530][HYDRA] 	#1 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 20:34:11,530][HYDRA] 	#1 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 20:34:11,574][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_real_seed43 arch=neumf code_kind=learnable variant=real seed=43 device=mps
+[2026-05-02 20:34:11,574][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_real_seed43 arch=neumf code_kind=learnable variant=real seed=43 device=mps
+[2026-05-02 20:34:15,635][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 20:34:15,635][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 20:34:15,995][__main__][INFO] - trainable params: 34687489
+[2026-05-02 20:34:15,995][__main__][INFO] - trainable params: 34687489
+[2026-05-02 20:34:15,996][__main__][INFO] - train users: 8793
+[2026-05-02 20:34:15,996][__main__][INFO] - train users: 8793
+[2026-05-02 20:37:38,769][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00060
+[2026-05-02 20:37:38,769][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00060
+[2026-05-02 20:37:51,346][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:37:51,346][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:40:54,144][src.weakmodels.trainer][INFO] - [step 70] ndcg@10=0.00052 (best=0.00060 @ step 35, no_improve=1/99)
+[2026-05-02 20:40:54,144][src.weakmodels.trainer][INFO] - [step 70] ndcg@10=0.00052 (best=0.00060 @ step 35, no_improve=1/99)
+[2026-05-02 20:41:18,641][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:41:18,641][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:44:09,706][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00046 (best=0.00060 @ step 35, no_improve=2/99)
+[2026-05-02 20:44:09,706][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00046 (best=0.00060 @ step 35, no_improve=2/99)
+[2026-05-02 20:47:02,787][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00046 (best=0.00060 @ step 35, no_improve=3/99)
+[2026-05-02 20:47:02,787][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00046 (best=0.00060 @ step 35, no_improve=3/99)
+[2026-05-02 20:53:11,206][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_real_seed43 best val ndcg@10=0.00060
+[2026-05-02 20:53:11,206][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_real_seed43 best val ndcg@10=0.00060
+[2026-05-02 20:53:11,216][HYDRA] 	#2 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 20:53:11,216][HYDRA] 	#2 : model.arch=neumf model.code_kind=learnable code_variant=real trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 20:53:11,258][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_real_seed44 arch=neumf code_kind=learnable variant=real seed=44 device=mps
+[2026-05-02 20:53:11,258][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_real_seed44 arch=neumf code_kind=learnable variant=real seed=44 device=mps
+[2026-05-02 20:53:15,310][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 20:53:15,310][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 20:53:15,688][__main__][INFO] - trainable params: 34687489
+[2026-05-02 20:53:15,688][__main__][INFO] - trainable params: 34687489
+[2026-05-02 20:53:15,689][__main__][INFO] - train users: 8793
+[2026-05-02 20:53:15,689][__main__][INFO] - train users: 8793
+[2026-05-02 20:56:37,211][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00050
+[2026-05-02 20:56:37,211][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00050
+[2026-05-02 20:56:49,522][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:56:49,522][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 20:59:52,800][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00081
+[2026-05-02 20:59:52,800][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00081
+[2026-05-02 21:00:17,453][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:00:17,453][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:03:08,611][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00053 (best=0.00081 @ step 70, no_improve=1/99)
+[2026-05-02 21:03:08,611][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00053 (best=0.00081 @ step 70, no_improve=1/99)
+[2026-05-02 21:06:00,633][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00053 (best=0.00081 @ step 70, no_improve=2/99)
+[2026-05-02 21:06:00,633][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00053 (best=0.00081 @ step 70, no_improve=2/99)
+[2026-05-02 21:12:08,338][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_real_seed44 best val ndcg@10=0.00081
+[2026-05-02 21:12:08,338][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_real_seed44 best val ndcg@10=0.00081
+[2026-05-02 21:12:08,355][HYDRA] 	#3 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 21:12:08,355][HYDRA] 	#3 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=42 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 21:12:08,397][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_permuted_uidstable_seed42 arch=neumf code_kind=learnable variant=permuted_uidstable seed=42 device=mps
+[2026-05-02 21:12:08,397][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_permuted_uidstable_seed42 arch=neumf code_kind=learnable variant=permuted_uidstable seed=42 device=mps
+[2026-05-02 21:12:12,463][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 21:12:12,463][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 21:12:12,864][__main__][INFO] - trainable params: 34687489
+[2026-05-02 21:12:12,864][__main__][INFO] - trainable params: 34687489
+[2026-05-02 21:12:12,865][__main__][INFO] - train users: 8793
+[2026-05-02 21:12:12,865][__main__][INFO] - train users: 8793
+[2026-05-02 21:15:33,540][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00055
+[2026-05-02 21:15:33,540][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00055
+[2026-05-02 21:15:45,750][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:15:45,750][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:18:49,351][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00059
+[2026-05-02 21:18:49,351][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00059
+[2026-05-02 21:19:13,528][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:19:13,528][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:22:04,356][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00048 (best=0.00059 @ step 70, no_improve=1/99)
+[2026-05-02 21:22:04,356][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00048 (best=0.00059 @ step 70, no_improve=1/99)
+[2026-05-02 21:24:53,827][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00048 (best=0.00059 @ step 70, no_improve=2/99)
+[2026-05-02 21:24:53,827][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00048 (best=0.00059 @ step 70, no_improve=2/99)
+[2026-05-02 21:31:02,280][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_permuted_uidstable_seed42 best val ndcg@10=0.00059
+[2026-05-02 21:31:02,280][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_permuted_uidstable_seed42 best val ndcg@10=0.00059
+[2026-05-02 21:31:02,290][HYDRA] 	#4 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 21:31:02,290][HYDRA] 	#4 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=43 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 21:31:02,329][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_permuted_uidstable_seed43 arch=neumf code_kind=learnable variant=permuted_uidstable seed=43 device=mps
+[2026-05-02 21:31:02,329][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_permuted_uidstable_seed43 arch=neumf code_kind=learnable variant=permuted_uidstable seed=43 device=mps
+[2026-05-02 21:31:06,385][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 21:31:06,385][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 21:31:06,757][__main__][INFO] - trainable params: 34687489
+[2026-05-02 21:31:06,757][__main__][INFO] - trainable params: 34687489
+[2026-05-02 21:31:06,758][__main__][INFO] - train users: 8793
+[2026-05-02 21:31:06,758][__main__][INFO] - train users: 8793
+[2026-05-02 21:34:28,853][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00055
+[2026-05-02 21:34:28,853][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00055
+[2026-05-02 21:34:41,411][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:34:41,411][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:37:43,999][src.weakmodels.trainer][INFO] - [step 70] ndcg@10=0.00053 (best=0.00055 @ step 35, no_improve=1/99)
+[2026-05-02 21:37:43,999][src.weakmodels.trainer][INFO] - [step 70] ndcg@10=0.00053 (best=0.00055 @ step 35, no_improve=1/99)
+[2026-05-02 21:38:08,262][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:38:08,262][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:40:59,166][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00055 @ step 35, no_improve=2/99)
+[2026-05-02 21:40:59,166][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00055 @ step 35, no_improve=2/99)
+[2026-05-02 21:43:46,852][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00055 @ step 35, no_improve=3/99)
+[2026-05-02 21:43:46,852][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00051 (best=0.00055 @ step 35, no_improve=3/99)
+[2026-05-02 21:49:53,007][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_permuted_uidstable_seed43 best val ndcg@10=0.00055
+[2026-05-02 21:49:53,007][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_permuted_uidstable_seed43 best val ndcg@10=0.00055
+[2026-05-02 21:49:53,022][HYDRA] 	#5 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 21:49:53,022][HYDRA] 	#5 : model.arch=neumf model.code_kind=learnable code_variant=permuted_uidstable trainer.loss_kind=neumf_bce trainer.epochs=3 trainer.eval_every=0 trainer.early_stopping_patience=99 trainer.seed=44 codes_dir=artifacts/user_codes codes_run_name=rqvae_D4_K256_seed$\{trainer.seed\} model.code_D=4 model.code_K=256 run_name=weak_rqvae_$\{model.arch\}_$\{model.code_kind\}_$\{code_variant\}_seed$\{trainer.seed\}
+[2026-05-02 21:49:53,061][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_permuted_uidstable_seed44 arch=neumf code_kind=learnable variant=permuted_uidstable seed=44 device=mps
+[2026-05-02 21:49:53,061][__main__][INFO] - model=weak run=weak_rqvae_neumf_learnable_permuted_uidstable_seed44 arch=neumf code_kind=learnable variant=permuted_uidstable seed=44 device=mps
+[2026-05-02 21:49:57,132][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 21:49:57,132][__main__][INFO] - n_users=8815 n_items=260927 D_codes=4
+[2026-05-02 21:49:57,507][__main__][INFO] - trainable params: 34687489
+[2026-05-02 21:49:57,507][__main__][INFO] - trainable params: 34687489
+[2026-05-02 21:49:57,508][__main__][INFO] - train users: 8793
+[2026-05-02 21:49:57,508][__main__][INFO] - train users: 8793
+[2026-05-02 21:53:18,893][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00054
+[2026-05-02 21:53:18,893][src.weakmodels.trainer][INFO] - [step 35] new best ndcg@10=0.00054
+[2026-05-02 21:53:31,236][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:53:31,236][src.weakmodels.trainer][INFO] - [epoch 2/3 step 50] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:56:34,054][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00080
+[2026-05-02 21:56:34,054][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.00080
+[2026-05-02 21:56:58,346][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:56:58,346][src.weakmodels.trainer][INFO] - [epoch 3/3 step 100] loss=4.8598 grad_norm=0.000
+[2026-05-02 21:59:49,245][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00060 (best=0.00080 @ step 70, no_improve=1/99)
+[2026-05-02 21:59:49,245][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00060 (best=0.00080 @ step 70, no_improve=1/99)
+[2026-05-02 22:02:36,658][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00060 (best=0.00080 @ step 70, no_improve=2/99)
+[2026-05-02 22:02:36,658][src.weakmodels.trainer][INFO] - [step 105] ndcg@10=0.00060 (best=0.00080 @ step 70, no_improve=2/99)
+[2026-05-02 22:08:42,448][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_permuted_uidstable_seed44 best val ndcg@10=0.00080
+[2026-05-02 22:08:42,448][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_neumf_learnable_permuted_uidstable_seed44 best val ndcg@10=0.00080
+
+
+==== Resweep complete ====
+==== Resweep complete ====
+Sat May  2 22:08:42 MSK 2026
+Sat May  2 22:08:42 MSK 2026
+
+==== Aggregating weak models Sat May  2 22:08:46 MSK 2026 ====
+wrote /Users/ivanpleskov/Desktop/TermPaper/exp/results/exp_weak_models.csv
+                                           model  n_runs  test/ndcg/10_mean  test/ndcg/10_std  test/recall/10_mean  test/recall/10_std  test/hitrate/10_mean  test/recall/100_mean  test/ndcg/100_mean
+                               bprmf  (no codes)       3           0.002994          0.002165             0.003836            0.002757              0.034607              0.006157            0.004961
+                                fpmc  (no codes)       3           0.004361          0.002156             0.005942            0.003416              0.044099              0.017290            0.012189
+                            twotower  (no codes)       3           0.084342          0.004147             0.081361            0.004402              0.350103              0.067608            0.062866
+                           mlpranker  (no codes)       3           0.085529          0.001537             0.077305            0.002924              0.340097              0.067282            0.063849
+                               neumf  (no codes)       3           0.000518          0.000004             0.000510            0.000041              0.004667              0.000667            0.000571
+                  bprmf  hskmeans learnable/real       3           0.104197          0.003040             0.098282            0.003189              0.450878              0.091135            0.085063
+    bprmf  hskmeans learnable/permuted_uidstable       3           0.076717          0.001792             0.070008            0.004077              0.324553              0.062487            0.058536
+                   fpmc  hskmeans learnable/real       3           0.105737          0.001024             0.100928            0.001210              0.456138              0.093056            0.086234
+     fpmc  hskmeans learnable/permuted_uidstable       3           0.079526          0.000852             0.072599            0.002955              0.334164              0.063011            0.059714
+               twotower  hskmeans learnable/real       3           0.082832          0.004370             0.077217            0.006580              0.334006              0.067062            0.062547
+ twotower  hskmeans learnable/permuted_uidstable       3           0.084231          0.003216             0.079243            0.005329              0.342865              0.066936            0.062449
+              mlpranker  hskmeans learnable/real       3           0.087825          0.002150             0.083083            0.001745              0.350459              0.066404            0.062789
+mlpranker  hskmeans learnable/permuted_uidstable       3           0.082391          0.003703             0.078810            0.002110              0.344091              0.067743            0.062941
+                  neumf  hskmeans learnable/real       3           0.000567          0.000032             0.000527            0.000037              0.005062              0.000638            0.000583
+    neumf  hskmeans learnable/permuted_uidstable       3           0.000550          0.000022             0.000491            0.000006              0.004825              0.000664            0.000596
+                 mlpranker  hskmeans concat/real       3           0.084191          0.004789             0.078144            0.004678              0.340967              0.065732            0.062088
+   mlpranker  hskmeans concat/permuted_uidstable       3           0.085497          0.003734             0.078165            0.007600              0.336300              0.066896            0.063253
+                     bprmf  rqvae learnable/real       3           0.101848          0.003012             0.096768            0.002373              0.428255              0.084125            0.078940
+       bprmf  rqvae learnable/permuted_uidstable       3           0.079328          0.000780             0.075604            0.000611              0.332424              0.062695            0.059036
+                      fpmc  rqvae learnable/real       3           0.103528          0.003856             0.098514            0.002867              0.437114              0.085700            0.080586
+        fpmc  rqvae learnable/permuted_uidstable       3           0.081185          0.000859             0.077396            0.001655              0.334203              0.063531            0.059850
+                  twotower  rqvae learnable/real       3           0.083335          0.002712             0.077988            0.002232              0.337526              0.066920            0.062464
+    twotower  rqvae learnable/permuted_uidstable       3           0.084139          0.002480             0.078728            0.002761              0.343617              0.067732            0.063055
+                 mlpranker  rqvae learnable/real       3           0.084844          0.002338             0.077537            0.002865              0.336418              0.065412            0.062425
+   mlpranker  rqvae learnable/permuted_uidstable       3           0.087238          0.003020             0.081992            0.002636              0.349075              0.067923            0.064013
+                     neumf  rqvae learnable/real       3           0.000717          0.000170             0.000633            0.000095              0.006209              0.000639            0.000615
+       neumf  rqvae learnable/permuted_uidstable       3           0.000711          0.000140             0.000645            0.000086              0.006407              0.000619            0.000601
+                    mlpranker  rqvae concat/real       3           0.085803          0.001772             0.081014            0.003274              0.347413              0.066233            0.062471
+      mlpranker  rqvae concat/permuted_uidstable       3           0.084240          0.000900             0.078882            0.001714              0.350815              0.066445            0.062575
+
+==== Stats weak (test) Sat May  2 22:08:48 MSK 2026 ====
+wrote /Users/ivanpleskov/Desktop/TermPaper/exp/results/stats_weak_models.csv
+pair                                          description    metric  n_users  mean_delta       p_value  p_bonferroni  reject_at_0.05
+ #W1    BPRMF HSK real     > BPRMF HSK permuted_uidstable recall@10     8428    0.028274 7.707731e-153 1.233237e-151            True
+ #W1    BPRMF HSK real     > BPRMF HSK permuted_uidstable   ndcg@10     8428    0.027480 1.875122e-133 3.000196e-132            True
+ #W2    FPMC  HSK real     > FPMC  HSK permuted_uidstable recall@10     8428    0.028329 1.329996e-153 2.127993e-152            True
+ #W2    FPMC  HSK real     > FPMC  HSK permuted_uidstable   ndcg@10     8428    0.026211 1.454289e-127 2.326862e-126            True
+ #W3 BPRMF RQ-VAE real  > BPRMF RQ-VAE permuted_uidstable recall@10     8428    0.021164 1.013669e-174 1.621870e-173            True
+ #W3 BPRMF RQ-VAE real  > BPRMF RQ-VAE permuted_uidstable   ndcg@10     8428    0.022521 7.277931e-180 1.164469e-178            True
+ #W4 FPMC  RQ-VAE real  > FPMC  RQ-VAE permuted_uidstable recall@10     8428    0.021118 2.255994e-144 3.609590e-143            True
+ #W4 FPMC  RQ-VAE real  > FPMC  RQ-VAE permuted_uidstable   ndcg@10     8428    0.022343 1.102141e-151 1.763426e-150            True
+ #W5               BPRMF HSK real     > BPRMF RQ-VAE real recall@10     8428    0.001515  7.419898e-03  1.187184e-01           False
+ #W5               BPRMF HSK real     > BPRMF RQ-VAE real   ndcg@10     8428    0.002348  3.196167e-04  5.113867e-03            True
+ #W6               FPMC  HSK real     > FPMC  RQ-VAE real recall@10     8428    0.002414  4.139843e-03  6.623748e-02           False
+ #W6               FPMC  HSK real     > FPMC  RQ-VAE real   ndcg@10     8428    0.002208  1.128933e-02  1.806293e-01           False
+ #W7                BPRMF HSK real     > BPRMF (no codes) recall@10     8428    0.094447  0.000000e+00  0.000000e+00            True
+ #W7                BPRMF HSK real     > BPRMF (no codes)   ndcg@10     8428    0.101203  0.000000e+00  0.000000e+00            True
+ #W8                FPMC  HSK real     > FPMC  (no codes) recall@10     8428    0.094986  0.000000e+00  0.000000e+00            True
+ #W8                FPMC  HSK real     > FPMC  (no codes)   ndcg@10     8428    0.101376  0.000000e+00  0.000000e+00            True
+
+==== POST_PROCESS_COMPLETE Sat May  2 22:08:50 MSK 2026 ====

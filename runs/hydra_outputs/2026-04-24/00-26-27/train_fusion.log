@@ -1,0 +1,7 @@
+[2026-04-24 00:26:27,071][__main__][INFO] - model=fusion_3_1_rkmeans run=fusion_3_1_rkmeans_real_seed42 split_set=subsample_10pct seed=42 device=mps
+[2026-04-24 00:26:27,333][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-04-24 00:26:27,338][__main__][INFO] - codes kind=learnable d_code=64 variant=real
+[2026-04-24 00:26:27,342][__main__][INFO] - fusion trainable params: 69696
+[2026-04-24 00:26:27,706][__main__][INFO] - train users: 882 (dropped 0 without codes or too-short history)
+[2026-04-24 00:26:32,093][src.fusion.trainer][INFO] - [step 8] new best ndcg@10=0.26918
+[2026-04-24 00:26:36,977][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/rkmeans/saved/fusion_3_1_rkmeans_real_seed42 best val ndcg@10=0.26918

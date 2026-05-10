@@ -1,0 +1,6 @@
+[2026-04-23 18:52:29,958][__main__][INFO] - model=codemf_3_7 run=codemf_3_7_smoke_1pct split_set=subsample_1pct seed=42 device=mps
+[2026-04-23 18:52:29,998][__main__][INFO] - codes from rqvae_D4_K256_seed42: train=8815 val=7687 test=8428
+[2026-04-23 18:52:30,196][__main__][INFO] - codemf trainable params: 16764928
+[2026-04-23 18:52:30,240][__main__][INFO] - train users: 100 (dropped 0 without codes or too-short history)
+[2026-04-23 18:52:31,629][src.codemf.trainer][INFO] - [step 2] new best ndcg@10=0.00167
+[2026-04-23 18:52:32,292][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/codemf_3_7_smoke_1pct best val ndcg@10=0.00167

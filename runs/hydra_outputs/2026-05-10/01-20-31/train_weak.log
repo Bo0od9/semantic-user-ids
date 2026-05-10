@@ -1,0 +1,21 @@
+[2026-05-10 01:20:31,241][__main__][INFO] - model=weak run=d5_bprmf_none_d32_lr3em4_seed42 arch=bprmf code_kind=none variant=none seed=42 device=mps
+[2026-05-10 01:20:35,862][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-05-10 01:20:36,055][__main__][INFO] - trainable params: 8631776
+[2026-05-10 01:20:36,059][__main__][INFO] - train users: 8793
+[2026-05-10 01:20:50,035][src.weakmodels.trainer][INFO] - [epoch 2/20 step 50] loss=22.0535 grad_norm=0.017
+[2026-05-10 01:20:55,504][src.weakmodels.trainer][INFO] - [epoch 3/20 step 100] loss=22.1374 grad_norm=0.008
+[2026-05-10 01:21:01,133][src.weakmodels.trainer][INFO] - [epoch 5/20 step 150] loss=21.9791 grad_norm=0.003
+[2026-05-10 01:21:06,819][src.weakmodels.trainer][INFO] - [epoch 6/20 step 200] loss=21.9380 grad_norm=0.001
+[2026-05-10 01:21:12,926][src.weakmodels.trainer][INFO] - [epoch 8/20 step 250] loss=22.0147 grad_norm=0.000
+[2026-05-10 01:21:18,524][src.weakmodels.trainer][INFO] - [epoch 9/20 step 300] loss=21.9947 grad_norm=0.000
+[2026-05-10 01:21:24,016][src.weakmodels.trainer][INFO] - [epoch 10/20 step 350] loss=22.0600 grad_norm=0.000
+[2026-05-10 01:21:30,178][src.weakmodels.trainer][INFO] - [epoch 12/20 step 400] loss=22.1484 grad_norm=0.000
+[2026-05-10 01:21:35,501][src.weakmodels.trainer][INFO] - [epoch 13/20 step 450] loss=22.0125 grad_norm=0.000
+[2026-05-10 01:21:40,766][src.weakmodels.trainer][INFO] - [epoch 15/20 step 500] loss=22.0345 grad_norm=0.000
+[2026-05-10 01:22:04,779][src.weakmodels.trainer][INFO] - [step 500] new best ndcg@10=0.02198
+[2026-05-10 01:22:10,804][src.weakmodels.trainer][INFO] - [epoch 16/20 step 550] loss=22.0180 grad_norm=0.000
+[2026-05-10 01:22:16,332][src.weakmodels.trainer][INFO] - [epoch 18/20 step 600] loss=21.9617 grad_norm=0.000
+[2026-05-10 01:22:21,895][src.weakmodels.trainer][INFO] - [epoch 19/20 step 650] loss=21.9407 grad_norm=0.000
+[2026-05-10 01:22:27,591][src.weakmodels.trainer][INFO] - [epoch 20/20 step 700] loss=21.8774 grad_norm=0.000
+[2026-05-10 01:22:51,562][src.weakmodels.trainer][INFO] - [step 700] ndcg@10=0.01148 (best=0.02198 @ step 500, no_improve=1/3)
+[2026-05-10 01:23:47,346][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/d5_bprmf_none_d32_lr3em4_seed42 best val ndcg@10=0.02198

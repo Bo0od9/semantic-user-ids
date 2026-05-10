@@ -1,0 +1,6 @@
+- feature_preset=zq_int
+- features_variant=permuted
+- loss_mode=logloss
+- trainer.seed=44
+- run_name=catboost_p5_zq_int_permuted_logloss_44
+- out_dir=saved/catboost_p5_zq_int_permuted_logloss_44

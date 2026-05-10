@@ -1,0 +1,23 @@
+[2026-04-23 16:31:48,175][__main__][INFO] - run=rqvae_joint_seed42 seed=42 split_set=full lambda_rec=1.0 d_latent=64 D=4 K=256 device=mps
+[2026-04-23 16:31:48,425][__main__][INFO] - loaded frozen SASRec-ID from /Users/ivanpleskov/Desktop/TermPaper/exp/saved/sasrec_id_seed42/model_best.pth
+[2026-04-23 16:31:48,429][__main__][INFO] - z_u^content users: train=8815 val=7687 test=8428
+[2026-04-23 16:31:48,435][__main__][INFO] - joint trainable params: 12480
+[2026-04-23 16:31:52,141][__main__][INFO] - train users: 8793 (dropped 22 without z_u^content or too-short)
+[2026-04-23 16:31:58,931][src.rqvae.joint_trainer][INFO] - k-means init done in latent space on first batch (size=256)
+[2026-04-23 16:32:05,868][src.rqvae.joint_trainer][INFO] - [epoch 2/20 step 50] total=13.9186 recon=0.1798 commit=0.1012 recsys=13.7136 tau=0.0500 grad_norm=1.807 util=['1.00', '1.00', '1.00', '1.00'] n_reset=0
+[2026-04-23 16:32:12,516][src.rqvae.joint_trainer][INFO] - [epoch 3/20 step 100] total=14.0970 recon=0.1245 commit=0.0367 recsys=13.9634 tau=0.0499 grad_norm=1.954 util=['1.00', '1.00', '1.00', '1.00'] n_reset=2
+[2026-04-23 16:32:19,339][src.rqvae.joint_trainer][INFO] - [epoch 5/20 step 150] total=14.0142 recon=0.1098 commit=0.0420 recsys=13.8939 tau=0.0502 grad_norm=1.135 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 16:32:26,138][src.rqvae.joint_trainer][INFO] - [epoch 6/20 step 200] total=13.8945 recon=0.0955 commit=0.0348 recsys=13.7903 tau=0.0499 grad_norm=4.622 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-23 16:32:32,971][src.rqvae.joint_trainer][INFO] - [epoch 8/20 step 250] total=13.9164 recon=0.0889 commit=0.0285 recsys=13.8203 tau=0.0497 grad_norm=1.185 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-23 16:32:39,496][src.rqvae.joint_trainer][INFO] - [epoch 9/20 step 300] total=13.8127 recon=0.0847 commit=0.0244 recsys=13.7219 tau=0.0496 grad_norm=1.550 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-23 16:32:46,057][src.rqvae.joint_trainer][INFO] - [epoch 10/20 step 350] total=14.5987 recon=0.0804 commit=0.0267 recsys=14.5116 tau=0.0495 grad_norm=2.091 util=['1.00', '1.00', '1.00', '1.00'] n_reset=2
+[2026-04-23 16:32:52,831][src.rqvae.joint_trainer][INFO] - [epoch 12/20 step 400] total=14.0982 recon=0.0861 commit=0.0243 recsys=14.0060 tau=0.0496 grad_norm=1.135 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-23 16:32:59,472][src.rqvae.joint_trainer][INFO] - [epoch 13/20 step 450] total=13.5861 recon=0.0844 commit=0.0264 recsys=13.4951 tau=0.0495 grad_norm=7.757 util=['1.00', '1.00', '1.00', '1.00'] n_reset=7
+[2026-04-23 16:33:06,375][src.rqvae.joint_trainer][INFO] - [epoch 15/20 step 500] total=14.0052 recon=0.0857 commit=0.0252 recsys=13.9132 tau=0.0494 grad_norm=1.207 util=['1.00', '1.00', '1.00', '1.00'] n_reset=2
+[2026-04-23 16:33:27,709][src.rqvae.joint_trainer][INFO] - [step 500] new best ndcg@10=0.26278 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 16:33:34,529][src.rqvae.joint_trainer][INFO] - [epoch 16/20 step 550] total=14.2729 recon=0.0735 commit=0.0236 recsys=14.1935 tau=0.0489 grad_norm=1.223 util=['1.00', '1.00', '1.00', '1.00'] n_reset=2
+[2026-04-23 16:33:41,413][src.rqvae.joint_trainer][INFO] - [epoch 18/20 step 600] total=14.7040 recon=0.0684 commit=0.0226 recsys=14.6300 tau=0.0493 grad_norm=1.725 util=['1.00', '1.00', '1.00', '1.00'] n_reset=4
+[2026-04-23 16:33:48,403][src.rqvae.joint_trainer][INFO] - [epoch 19/20 step 650] total=13.6724 recon=0.0783 commit=0.0237 recsys=13.5881 tau=0.0497 grad_norm=1.026 util=['1.00', '1.00', '1.00', '1.00'] n_reset=7
+[2026-04-23 16:33:55,156][src.rqvae.joint_trainer][INFO] - [epoch 20/20 step 700] total=13.7594 recon=0.0785 commit=0.0282 recsys=13.6738 tau=0.0497 grad_norm=1.532 util=['1.00', '1.00', '1.00', '1.00'] n_reset=9
+[2026-04-23 16:34:17,031][src.rqvae.joint_trainer][INFO] - [step 700] new best ndcg@10=0.26430 util=['1.00', '1.00', '1.00', '1.00']
+[2026-04-23 16:35:06,510][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/rqvae_joint_seed42 codes_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/artifacts/user_codes/rqvae_joint_seed42 best val/ndcg@10=0.26430 utilization=['1.00', '1.00', '1.00', '1.00']

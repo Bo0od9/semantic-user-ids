@@ -1,0 +1,10 @@
+[2026-04-23 22:37:28,323][__main__][INFO] - run_name=tiger_smoke_K256_D3 run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/tiger/saved/tiger_smoke_K256_D3 device=cpu
+[2026-04-23 22:37:29,957][__main__][INFO] - items: train=(234834, 128), val=(26093, 128), d=128
+[2026-04-23 22:37:29,960][__main__][INFO] - model: input_dim=128, embed_dim=32, hidden=[256, 128, 64], D=3, K=[256, 256, 256], params=176,128, mode=ste
+[2026-04-23 22:37:30,488][research.tiger.trainer][INFO] - k-means init prepared on first batch (size=2048)
+[2026-04-23 22:37:31,542][research.tiger.trainer][INFO] - [epoch 1] new best val_recon=5.79080 util_full=['0.074', '0.340', '0.453']
+[2026-04-23 22:37:32,294][research.tiger.trainer][INFO] - [epoch 2/3 step 200] loss=5.54862 recon=5.26405 qz=0.28457 util=l0=0.078, l1=0.395, l2=0.410
+[2026-04-23 22:37:32,582][research.tiger.trainer][INFO] - [epoch 2] new best val_recon=4.86577 util_full=['0.125', '0.672', '0.805']
+[2026-04-23 22:37:33,559][research.tiger.trainer][INFO] - [epoch 3] new best val_recon=3.81274 util_full=['0.141', '0.746', '0.871']
+[2026-04-23 22:37:33,799][__main__][INFO] - final: train_recon=3.79747 val_recon=3.81274
+[2026-04-23 22:37:33,799][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/research/tiger/saved/tiger_smoke_K256_D3

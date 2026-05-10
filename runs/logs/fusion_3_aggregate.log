@@ -1,0 +1,7 @@
+wrote /Users/ivanpleskov/Desktop/TermPaper/exp/results/exp_3_1.csv
+                          model  n_runs  test/recall/10_mean  test/recall/10_std  test/ndcg/10_mean  test/ndcg/10_std  test/hitrate/10_mean  test/recall/100_mean  test/coverage/100_mean
+           SASRec-ID (baseline)       3             0.168917            0.003833           0.188792          0.003145              0.587921              0.147316                0.333926
+    Fusion-3.1 learnable (real)       3             0.167256            0.004887           0.187432          0.004350              0.584915              0.146005                0.338332
+Fusion-3.1 learnable (permuted)       3             0.167293            0.004698           0.187445          0.004188              0.585311              0.145884                0.338471
+  Fusion-3.1 PCA k=12 (control)       3             0.168299            0.004958           0.188284          0.004226              0.588159              0.146326                0.337585
+   Fusion-3.2 frozen RQ-VAE z_q       3             0.168151            0.006031           0.187916          0.005240              0.586260              0.146626                0.336624

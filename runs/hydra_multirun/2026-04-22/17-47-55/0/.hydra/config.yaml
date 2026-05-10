@@ -1,0 +1,5 @@
+source_run: sasrec_content_seed42_mean
+run_name: pca_on_${source_run}
+center: true
+n_components: null
+seed: 42

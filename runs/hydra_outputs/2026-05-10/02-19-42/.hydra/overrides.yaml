@@ -1,0 +1,7 @@
+- model.arch=bprmf
+- model.code_kind=none
+- code_variant=none
+- model.d_model=64
+- trainer.lr=1e-3
+- trainer.seed=44
+- run_name=d5_bprmf_none_d64_lr1e3_seed44

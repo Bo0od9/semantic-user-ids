@@ -1,0 +1,8 @@
+[2026-04-25 11:29:21,438][__main__][INFO] - model=weak run=weak_smoke_lvl2_real_seed42 arch=bprmf code_kind=learnable variant=real seed=42 device=mps
+[2026-04-25 11:29:26,068][__main__][INFO] - truncating codes to first 2 levels (artifact D=3)
+[2026-04-25 11:29:26,074][__main__][INFO] - n_users=8815 n_items=260927 D_codes=2
+[2026-04-25 11:29:26,319][__main__][INFO] - trainable params: 17394624
+[2026-04-25 11:29:26,323][__main__][INFO] - train users: 8793
+[2026-04-25 11:29:38,551][src.weakmodels.trainer][INFO] - [epoch 2/2 step 50] loss=21.4333 grad_norm=0.729
+[2026-04-25 11:30:06,150][src.weakmodels.trainer][INFO] - [step 70] new best ndcg@10=0.09155
+[2026-04-25 11:31:05,204][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_smoke_lvl2_real_seed42 best val ndcg@10=0.09155

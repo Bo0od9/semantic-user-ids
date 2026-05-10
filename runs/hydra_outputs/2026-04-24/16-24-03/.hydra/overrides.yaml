@@ -1,0 +1,6 @@
+- code_kind=rqvae
+- code_variant=real
+- codes_dir=artifacts/user_codes
+- codes_run_name=rqvae_D4_K256_seed42
+- run_name=catboost_4_5_rqvae_real_42
+- out_dir=saved/catboost_4_5_rqvae_real_42

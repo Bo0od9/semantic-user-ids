@@ -1,0 +1,653 @@
+sprint start: 2026-05-09 19:40:35
+=== 19:40:35 seed=42 loss=YetiRank preset=sasrec_only ===
+[19:40:36] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_only_excl_all_pos_seed42 seed=42 baseline_only=False preset=sasrec_only loss=YetiRank
+[19:40:36] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[19:40:36] INFO: Loading SASRec-ID artefacts: sasrec_id_seed42
+[19:41:03] INFO: candidate_recall@1000 = 0.9413
+[19:41:03] INFO: preset_id=sasrec_only preset_name=sasrec_only compat_control=compat_real active=['sasrec_score']
+[19:41:03] INFO: Computing item features (no audio)
+[19:41:04] INFO: InteractionBuilder | preset=sasrec_only active=['sasrec_score']
+[19:41:04] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[19:44:37] INFO: Building listwise val frame: n_pos=10000
+[19:47:01] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[19:47:02] INFO: X_tr shape=(1000000, 19) X_va shape=(200000, 19)
+[19:47:12] INFO: Training done. best_iteration=119
+python3(77915) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+0:	test: 0.5442372	best: 0.5442372 (0)	total: 165ms	remaining: 19.7s
+30:	test: 0.6609192	best: 0.6609192 (30)	total: 2.74s	remaining: 7.88s
+60:	test: 0.6771639	best: 0.6771639 (60)	total: 5.31s	remaining: 5.13s
+90:	test: 0.6845662	best: 0.6845662 (90)	total: 7.83s	remaining: 2.5s
+119:	test: 0.6895604	best: 0.6895604 (119)	total: 10.3s	remaining: 0us
+
+bestTest = 0.6895604039
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  20%|██        | 6/30 [00:00<00:00, 57.52it/s]Listwise rerank:  50%|█████     | 15/30 [00:00<00:00, 76.07it/s]Listwise rerank:  80%|████████  | 24/30 [00:00<00:00, 79.77it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 78.82it/s]
+[19:47:13] INFO: metrics: {'recall': {10: 0.08039338886737823, 100: 0.08784787356853485}, 'ndcg': {10: 0.08164868503808975, 100: 0.0761428028345108}, 'hitrate': {10: 0.3786666691303253, 100: 0.7760000228881836}, 'coverage': {10: 0.017859401288482984, 100: 0.109448236479935}, 'candidate_recall': {1000: 0.9413333333333334}}
+[19:47:13] INFO: Done → saved/hardneg_YetiRank_sasrec_only_excl_all_pos_seed42
+=== 19:47:14 seed=42 loss=YetiRank preset=sasrec_stats ===
+[19:47:16] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_excl_all_pos_seed42 seed=42 baseline_only=False preset=sasrec_stats loss=YetiRank
+[19:47:16] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[19:47:16] INFO: Loading SASRec-ID artefacts: sasrec_id_seed42
+[19:47:44] INFO: candidate_recall@1000 = 0.9413
+[19:47:44] INFO: preset_id=sasrec_stats preset_name=stats_only compat_control=None active=[]
+[19:47:44] INFO: Computing item features (no audio)
+[19:47:44] INFO: InteractionBuilder | preset=stats_only active=[]
+[19:47:44] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[19:50:57] INFO: Building listwise val frame: n_pos=10000
+[19:53:18] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[19:53:19] INFO: X_tr shape=(1000000, 18) X_va shape=(200000, 18)
+[19:53:26] INFO: Training done. best_iteration=45
+0:	test: 0.1882047	best: 0.1882047 (0)	total: 159ms	remaining: 19s
+30:	test: 0.2967731	best: 0.2968893 (28)	total: 2.75s	remaining: 7.88s
+60:	test: 0.2965905	best: 0.2974400 (45)	total: 5.32s	remaining: 5.14s
+Stopped by overfitting detector  (30 iterations wait)
+
+bestTest = 0.2974400054
+bestIteration = 45
+
+Shrink model to first 46 iterations.
+Listwise rerank (stats_only):   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank (stats_only):  50%|█████     | 15/30 [00:00<00:00, 145.74it/s]Listwise rerank (stats_only): 100%|██████████| 30/30 [00:00<00:00, 153.53it/s]
+[19:53:26] INFO: metrics: {'recall': {10: 0.0938875749707222, 100: 0.09977459907531738}, 'ndcg': {10: 0.09480973333120346, 100: 0.08834192156791687}, 'hitrate': {10: 0.4259999990463257, 100: 0.7926666736602783}, 'coverage': {10: 0.007733963905613447, 100: 0.08771035577000463}, 'candidate_recall': {1000: 0.9413333333333334}}
+[19:53:26] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_excl_all_pos_seed42
+=== 19:53:27 seed=42 loss=YetiRank preset=sasrec_stats_semantic_real ===
+[19:53:29] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_semantic_real_excl_all_pos_seed42 seed=42 baseline_only=False preset=sasrec_stats_semantic_real loss=YetiRank
+[19:53:29] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[19:53:29] INFO: Loading SASRec-ID artefacts: sasrec_id_seed42
+[19:53:57] INFO: candidate_recall@1000 = 0.9413
+[19:53:57] INFO: preset_id=sasrec_stats_semantic_real preset_name=sasrec_strong compat_control=compat_real active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[19:53:57] INFO: Computing item features (no audio)
+[19:54:02] INFO: compat (3, 3): n_user_groups=575 n_item_groups=1016 compat range [-0.693, 7.709] LOO-listens-mean=2.71
+[19:54:02] INFO: compat (2, 3): n_user_groups=125 n_item_groups=1016 compat range [-0.693, 7.709] LOO-listens-mean=2.71
+[19:54:02] INFO: compat (3, 2): n_user_groups=575 n_item_groups=127 compat range [-0.693, 6.609] LOO-listens-mean=21.66
+[19:54:02] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[19:54:02] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[19:57:11] INFO: Building listwise val frame: n_pos=10000
+[19:59:23] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[19:59:24] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[19:59:35] INFO: Training done. best_iteration=119
+python3(78649) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+0:	test: 0.5655922	best: 0.5655922 (0)	total: 161ms	remaining: 19.1s
+30:	test: 0.6777022	best: 0.6777022 (30)	total: 2.8s	remaining: 8.04s
+60:	test: 0.6951607	best: 0.6952098 (59)	total: 5.39s	remaining: 5.21s
+90:	test: 0.7039094	best: 0.7039094 (90)	total: 7.9s	remaining: 2.52s
+119:	test: 0.7080251	best: 0.7080251 (119)	total: 10.4s	remaining: 0us
+
+bestTest = 0.708025102
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 65.16it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 67.78it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 67.28it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 67.56it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 67.40it/s]
+[19:59:36] INFO: metrics: {'recall': {10: 0.09067036956548691, 100: 0.09911560267210007}, 'ndcg': {10: 0.09389102458953857, 100: 0.08765227347612381}, 'hitrate': {10: 0.4166666567325592, 100: 0.7993333339691162}, 'coverage': {10: 0.01987529079014437, 100: 0.11900263292031871}, 'candidate_recall': {1000: 0.9413333333333334}}
+[19:59:36] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_semantic_real_excl_all_pos_seed42
+=== 19:59:37 seed=42 loss=YetiRank preset=sasrec_stats_semantic_permuted ===
+[19:59:38] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_semantic_permuted_excl_all_pos_seed42 seed=42 baseline_only=False preset=sasrec_stats_semantic_permuted loss=YetiRank
+[19:59:39] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[19:59:39] INFO: Loading SASRec-ID artefacts: sasrec_id_seed42
+[20:00:07] INFO: candidate_recall@1000 = 0.9413
+[20:00:07] INFO: preset_id=sasrec_stats_semantic_permuted preset_name=sasrec_strong compat_control=compat_permuted_user active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:00:07] INFO: Computing item features (no audio)
+[20:00:11] INFO: compat (3, 3): n_user_groups=575 n_item_groups=1016 compat range [-0.693, 7.709] LOO-listens-mean=2.71
+[20:00:12] INFO: compat (2, 3): n_user_groups=125 n_item_groups=1016 compat range [-0.693, 7.709] LOO-listens-mean=2.71
+[20:00:12] INFO: compat (3, 2): n_user_groups=575 n_item_groups=127 compat range [-0.693, 6.609] LOO-listens-mean=21.66
+[20:00:12] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:00:12] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:03:42] INFO: Building listwise val frame: n_pos=10000
+[20:05:51] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:05:52] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[20:06:03] INFO: Training done. best_iteration=119
+0:	test: 0.5266714	best: 0.5266714 (0)	total: 162ms	remaining: 19.3s
+30:	test: 0.6612148	best: 0.6612148 (30)	total: 2.89s	remaining: 8.3s
+60:	test: 0.6768455	best: 0.6768455 (60)	total: 5.59s	remaining: 5.41s
+90:	test: 0.6851788	best: 0.6851788 (90)	total: 8.17s	remaining: 2.6s
+119:	test: 0.6895233	best: 0.6895233 (119)	total: 10.6s	remaining: 0us
+
+bestTest = 0.6895233186
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 63.04it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 62.45it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 64.13it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 65.95it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 65.26it/s]
+[20:06:04] INFO: metrics: {'recall': {10: 0.07902936637401581, 100: 0.08740376681089401}, 'ndcg': {10: 0.08037226647138596, 100: 0.07557361572980881}, 'hitrate': {10: 0.38066667318344116, 100: 0.7733333110809326}, 'coverage': {10: 0.017924553610780027, 100: 0.10927577445032519}, 'candidate_recall': {1000: 0.9413333333333334}}
+[20:06:04] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_semantic_permuted_excl_all_pos_seed42
+=== 20:06:05 seed=42 loss=PairLogit preset=sasrec_only ===
+[20:06:07] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_only_excl_all_pos_seed42 seed=42 baseline_only=False preset=sasrec_only loss=PairLogit
+[20:06:07] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:06:07] INFO: Loading SASRec-ID artefacts: sasrec_id_seed42
+[20:06:35] INFO: candidate_recall@1000 = 0.9413
+[20:06:35] INFO: preset_id=sasrec_only preset_name=sasrec_only compat_control=compat_real active=['sasrec_score']
+[20:06:36] INFO: Computing item features (no audio)
+[20:06:36] INFO: InteractionBuilder | preset=sasrec_only active=['sasrec_score']
+[20:06:36] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:09:58] INFO: Building listwise val frame: n_pos=10000
+[20:12:18] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:12:19] INFO: X_tr shape=(1000000, 19) X_va shape=(200000, 19)
+[20:12:23] INFO: Training done. best_iteration=118
+0:	test: 0.4751922	best: 0.4751922 (0)	total: 116ms	remaining: 13.8s
+30:	test: 0.6556115	best: 0.6556115 (30)	total: 1.24s	remaining: 3.55s
+60:	test: 0.6689734	best: 0.6689734 (60)	total: 2.39s	remaining: 2.32s
+90:	test: 0.6747683	best: 0.6748053 (89)	total: 3.56s	remaining: 1.13s
+119:	test: 0.6788692	best: 0.6789028 (118)	total: 4.65s	remaining: 0us
+
+bestTest = 0.6789028326
+bestIteration = 118
+
+Shrink model to first 119 iterations.
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  27%|██▋       | 8/30 [00:00<00:00, 74.31it/s]Listwise rerank:  57%|█████▋    | 17/30 [00:00<00:00, 80.78it/s]Listwise rerank:  87%|████████▋ | 26/30 [00:00<00:00, 84.51it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 83.87it/s]
+[20:12:24] INFO: metrics: {'recall': {10: 0.08592486381530762, 100: 0.09260620176792145}, 'ndcg': {10: 0.08623892068862915, 100: 0.08066915720701218}, 'hitrate': {10: 0.3986666798591614, 100: 0.7799999713897705}, 'coverage': {10: 0.016843791558558523, 100: 0.10975483564368578}, 'candidate_recall': {1000: 0.9413333333333334}}
+[20:12:24] INFO: Done → saved/hardneg_PairLogit_sasrec_only_excl_all_pos_seed42
+=== 20:12:25 seed=42 loss=PairLogit preset=sasrec_stats ===
+[20:12:27] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_excl_all_pos_seed42 seed=42 baseline_only=False preset=sasrec_stats loss=PairLogit
+[20:12:27] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:12:27] INFO: Loading SASRec-ID artefacts: sasrec_id_seed42
+[20:12:55] INFO: candidate_recall@1000 = 0.9413
+[20:12:55] INFO: preset_id=sasrec_stats preset_name=stats_only compat_control=None active=[]
+[20:12:55] INFO: Computing item features (no audio)
+[20:12:56] INFO: InteractionBuilder | preset=stats_only active=[]
+[20:12:56] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:16:37] INFO: Building listwise val frame: n_pos=10000
+[20:18:42] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:18:43] INFO: X_tr shape=(1000000, 18) X_va shape=(200000, 18)
+[20:18:47] INFO: Training done. best_iteration=119
+0:	test: 0.1575261	best: 0.1575261 (0)	total: 115ms	remaining: 13.7s
+30:	test: 0.2954913	best: 0.2966882 (27)	total: 1.23s	remaining: 3.54s
+60:	test: 0.2971398	best: 0.2974365 (59)	total: 2.35s	remaining: 2.27s
+90:	test: 0.3000768	best: 0.3000768 (90)	total: 3.48s	remaining: 1.11s
+119:	test: 0.3014103	best: 0.3014103 (119)	total: 4.56s	remaining: 0us
+
+bestTest = 0.3014103491
+bestIteration = 119
+
+Listwise rerank (stats_only):   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank (stats_only):  47%|████▋     | 14/30 [00:00<00:00, 130.92it/s]Listwise rerank (stats_only):  93%|█████████▎| 28/30 [00:00<00:00, 133.18it/s]Listwise rerank (stats_only): 100%|██████████| 30/30 [00:00<00:00, 133.28it/s]
+[20:18:48] INFO: metrics: {'recall': {10: 0.09102725237607956, 100: 0.09904512763023376}, 'ndcg': {10: 0.0889170840382576, 100: 0.08584762364625931}, 'hitrate': {10: 0.40933331847190857, 100: 0.7979999780654907}, 'coverage': {10: 0.011654600712076559, 100: 0.1119623496226914}, 'candidate_recall': {1000: 0.9413333333333334}}
+[20:18:48] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_excl_all_pos_seed42
+=== 20:18:49 seed=42 loss=PairLogit preset=sasrec_stats_semantic_real ===
+[20:18:51] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_semantic_real_excl_all_pos_seed42 seed=42 baseline_only=False preset=sasrec_stats_semantic_real loss=PairLogit
+[20:18:51] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:18:51] INFO: Loading SASRec-ID artefacts: sasrec_id_seed42
+[20:19:19] INFO: candidate_recall@1000 = 0.9413
+[20:19:19] INFO: preset_id=sasrec_stats_semantic_real preset_name=sasrec_strong compat_control=compat_real active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:19:19] INFO: Computing item features (no audio)
+[20:19:24] INFO: compat (3, 3): n_user_groups=575 n_item_groups=1016 compat range [-0.693, 7.709] LOO-listens-mean=2.71
+[20:19:24] INFO: compat (2, 3): n_user_groups=125 n_item_groups=1016 compat range [-0.693, 7.709] LOO-listens-mean=2.71
+[20:19:24] INFO: compat (3, 2): n_user_groups=575 n_item_groups=127 compat range [-0.693, 6.609] LOO-listens-mean=21.66
+[20:19:24] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:19:24] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:23:12] INFO: Building listwise val frame: n_pos=10000
+[20:25:14] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:25:15] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[20:25:25] INFO: Training done. best_iteration=118
+0:	test: 0.5623805	best: 0.5623805 (0)	total: 159ms	remaining: 18.9s
+30:	test: 0.6914495	best: 0.6914495 (30)	total: 2.57s	remaining: 7.37s
+60:	test: 0.6993894	best: 0.6993894 (60)	total: 4.99s	remaining: 4.82s
+90:	test: 0.7018113	best: 0.7018113 (90)	total: 7.39s	remaining: 2.35s
+119:	test: 0.7039135	best: 0.7039912 (118)	total: 9.7s	remaining: 0us
+
+bestTest = 0.7039912261
+bestIteration = 118
+
+Shrink model to first 119 iterations.
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 63.39it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 65.43it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 64.68it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 65.65it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 65.47it/s]
+[20:25:26] INFO: metrics: {'recall': {10: 0.10328889638185501, 100: 0.10872071981430054}, 'ndcg': {10: 0.10659658163785934, 100: 0.09607820957899094}, 'hitrate': {10: 0.4580000042915344, 100: 0.8220000267028809}, 'coverage': {10: 0.016372395344291697, 100: 0.11219613148505138}, 'candidate_recall': {1000: 0.9413333333333334}}
+[20:25:26] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_semantic_real_excl_all_pos_seed42
+=== 20:25:27 seed=42 loss=PairLogit preset=sasrec_stats_semantic_permuted ===
+[20:25:29] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_semantic_permuted_excl_all_pos_seed42 seed=42 baseline_only=False preset=sasrec_stats_semantic_permuted loss=PairLogit
+[20:25:29] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:25:29] INFO: Loading SASRec-ID artefacts: sasrec_id_seed42
+[20:25:57] INFO: candidate_recall@1000 = 0.9413
+[20:25:57] INFO: preset_id=sasrec_stats_semantic_permuted preset_name=sasrec_strong compat_control=compat_permuted_user active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:25:57] INFO: Computing item features (no audio)
+[20:26:02] INFO: compat (3, 3): n_user_groups=575 n_item_groups=1016 compat range [-0.693, 7.709] LOO-listens-mean=2.71
+[20:26:02] INFO: compat (2, 3): n_user_groups=125 n_item_groups=1016 compat range [-0.693, 7.709] LOO-listens-mean=2.71
+[20:26:02] INFO: compat (3, 2): n_user_groups=575 n_item_groups=127 compat range [-0.693, 6.609] LOO-listens-mean=21.66
+[20:26:02] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:26:02] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:29:22] INFO: Building listwise val frame: n_pos=10000
+[20:31:42] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:31:43] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[20:31:53] INFO: Training done. best_iteration=115
+0:	test: 0.5423624	best: 0.5423624 (0)	total: 143ms	remaining: 17s
+30:	test: 0.6721860	best: 0.6723195 (28)	total: 2.57s	remaining: 7.38s
+60:	test: 0.6787824	best: 0.6787824 (60)	total: 4.97s	remaining: 4.81s
+90:	test: 0.6831554	best: 0.6832581 (88)	total: 7.37s	remaining: 2.35s
+119:	test: 0.6843041	best: 0.6847312 (115)	total: 9.69s	remaining: 0us
+
+bestTest = 0.68473117
+bestIteration = 115
+
+Shrink model to first 116 iterations.
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 63.77it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 66.64it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 66.82it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 66.92it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 66.74it/s]
+[20:31:54] INFO: metrics: {'recall': {10: 0.08446191251277924, 100: 0.09431213140487671}, 'ndcg': {10: 0.08588946610689163, 100: 0.08186482638120651}, 'hitrate': {10: 0.3973333239555359, 100: 0.7940000295639038}, 'coverage': {10: 0.014574957746802746, 100: 0.10108191179908557}, 'candidate_recall': {1000: 0.9413333333333334}}
+[20:31:54] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_semantic_permuted_excl_all_pos_seed42
+=== 20:31:55 seed=43 loss=YetiRank preset=sasrec_only ===
+[20:31:57] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_only_excl_all_pos_seed43 seed=43 baseline_only=False preset=sasrec_only loss=YetiRank
+[20:31:57] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:31:57] INFO: Loading SASRec-ID artefacts: sasrec_id_seed43
+[20:32:25] INFO: candidate_recall@1000 = 0.9473
+[20:32:25] INFO: preset_id=sasrec_only preset_name=sasrec_only compat_control=compat_real active=['sasrec_score']
+[20:32:25] INFO: Computing item features (no audio)
+[20:32:26] INFO: InteractionBuilder | preset=sasrec_only active=['sasrec_score']
+[20:32:26] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:35:51] INFO: Building listwise val frame: n_pos=10000
+[20:37:42] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:37:43] INFO: X_tr shape=(1000000, 19) X_va shape=(200000, 19)
+[20:37:53] INFO: Training done. best_iteration=119
+0:	test: 0.5395732	best: 0.5395732 (0)	total: 164ms	remaining: 19.5s
+30:	test: 0.6550073	best: 0.6550073 (30)	total: 2.87s	remaining: 8.24s
+60:	test: 0.6720020	best: 0.6720020 (60)	total: 5.52s	remaining: 5.34s
+90:	test: 0.6805171	best: 0.6805171 (90)	total: 8.11s	remaining: 2.58s
+119:	test: 0.6847923	best: 0.6847923 (119)	total: 10.6s	remaining: 0us
+
+bestTest = 0.6847922501
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 64.18it/s]Listwise rerank:  57%|█████▋    | 17/30 [00:00<00:00, 79.49it/s]Listwise rerank:  87%|████████▋ | 26/30 [00:00<00:00, 82.45it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 80.68it/s]
+[20:37:54] INFO: metrics: {'recall': {10: 0.07354629784822464, 100: 0.08972536027431488}, 'ndcg': {10: 0.07556372880935669, 100: 0.0764840766787529}, 'hitrate': {10: 0.3633333444595337, 100: 0.7833333611488342}, 'coverage': {10: 0.015272470844335771, 100: 0.10057985566844367}, 'candidate_recall': {1000: 0.9473333333333334}}
+[20:37:54] INFO: Done → saved/hardneg_YetiRank_sasrec_only_excl_all_pos_seed43
+=== 20:37:55 seed=43 loss=YetiRank preset=sasrec_stats ===
+[20:37:57] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_excl_all_pos_seed43 seed=43 baseline_only=False preset=sasrec_stats loss=YetiRank
+[20:37:57] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:37:57] INFO: Loading SASRec-ID artefacts: sasrec_id_seed43
+[20:38:25] INFO: candidate_recall@1000 = 0.9473
+[20:38:25] INFO: preset_id=sasrec_stats preset_name=stats_only compat_control=None active=[]
+[20:38:25] INFO: Computing item features (no audio)
+[20:38:26] INFO: InteractionBuilder | preset=stats_only active=[]
+[20:38:26] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:42:04] INFO: Building listwise val frame: n_pos=10000
+[20:44:14] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:44:14] INFO: X_tr shape=(1000000, 18) X_va shape=(200000, 18)
+[20:44:25] INFO: Training done. best_iteration=115
+0:	test: 0.1686808	best: 0.1686808 (0)	total: 164ms	remaining: 19.5s
+30:	test: 0.3012658	best: 0.3019140 (22)	total: 2.89s	remaining: 8.3s
+60:	test: 0.3051022	best: 0.3051022 (60)	total: 5.5s	remaining: 5.32s
+90:	test: 0.3072778	best: 0.3074467 (87)	total: 8.08s	remaining: 2.57s
+119:	test: 0.3083146	best: 0.3085788 (115)	total: 10.5s	remaining: 0us
+
+bestTest = 0.3085788337
+bestIteration = 115
+
+Shrink model to first 116 iterations.
+Listwise rerank (stats_only):   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank (stats_only):  43%|████▎     | 13/30 [00:00<00:00, 129.78it/s]Listwise rerank (stats_only):  93%|█████████▎| 28/30 [00:00<00:00, 140.11it/s]Listwise rerank (stats_only): 100%|██████████| 30/30 [00:00<00:00, 139.02it/s]
+[20:44:26] INFO: metrics: {'recall': {10: 0.08917990326881409, 100: 0.09630505740642548}, 'ndcg': {10: 0.08937766402959824, 100: 0.08559667319059372}, 'hitrate': {10: 0.40799999237060547, 100: 0.7866666913032532}, 'coverage': {10: 0.010374549203417047, 100: 0.10184074472936876}, 'candidate_recall': {1000: 0.9473333333333334}}
+[20:44:26] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_excl_all_pos_seed43
+=== 20:44:27 seed=43 loss=YetiRank preset=sasrec_stats_semantic_real ===
+[20:44:29] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_semantic_real_excl_all_pos_seed43 seed=43 baseline_only=False preset=sasrec_stats_semantic_real loss=YetiRank
+[20:44:29] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:44:29] INFO: Loading SASRec-ID artefacts: sasrec_id_seed43
+[20:44:57] INFO: candidate_recall@1000 = 0.9473
+[20:44:57] INFO: preset_id=sasrec_stats_semantic_real preset_name=sasrec_strong compat_control=compat_real active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:44:57] INFO: Computing item features (no audio)
+[20:45:02] INFO: compat (3, 3): n_user_groups=575 n_item_groups=1014 compat range [-0.693, 7.536] LOO-listens-mean=2.71
+[20:45:02] INFO: compat (2, 3): n_user_groups=126 n_item_groups=1014 compat range [-0.693, 7.536] LOO-listens-mean=2.71
+[20:45:02] INFO: compat (3, 2): n_user_groups=575 n_item_groups=127 compat range [-0.693, 6.179] LOO-listens-mean=21.66
+[20:45:02] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:45:02] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:48:34] INFO: Building listwise val frame: n_pos=10000
+[20:50:49] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:50:50] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[20:51:01] INFO: Training done. best_iteration=119
+python3(81945) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+0:	test: 0.5555555	best: 0.5555555 (0)	total: 151ms	remaining: 17.9s
+30:	test: 0.6783355	best: 0.6783355 (30)	total: 2.82s	remaining: 8.09s
+60:	test: 0.6940930	best: 0.6940930 (60)	total: 5.49s	remaining: 5.3s
+90:	test: 0.7006922	best: 0.7006922 (90)	total: 8.07s	remaining: 2.57s
+119:	test: 0.7049648	best: 0.7049648 (119)	total: 10.6s	remaining: 0us
+
+bestTest = 0.7049648178
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 63.47it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 66.89it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 66.82it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 67.58it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 67.30it/s]
+[20:51:02] INFO: metrics: {'recall': {10: 0.0889960303902626, 100: 0.09977931529283524}, 'ndcg': {10: 0.09239521622657776, 100: 0.08802864700555801}, 'hitrate': {10: 0.4273333251476288, 100: 0.8040000200271606}, 'coverage': {10: 0.018269477669999656, 100: 0.11187803485265994}, 'candidate_recall': {1000: 0.9473333333333334}}
+[20:51:02] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_semantic_real_excl_all_pos_seed43
+=== 20:51:03 seed=43 loss=YetiRank preset=sasrec_stats_semantic_permuted ===
+[20:51:04] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_semantic_permuted_excl_all_pos_seed43 seed=43 baseline_only=False preset=sasrec_stats_semantic_permuted loss=YetiRank
+[20:51:05] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:51:05] INFO: Loading SASRec-ID artefacts: sasrec_id_seed43
+[20:51:33] INFO: candidate_recall@1000 = 0.9473
+[20:51:33] INFO: preset_id=sasrec_stats_semantic_permuted preset_name=sasrec_strong compat_control=compat_permuted_user active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:51:33] INFO: Computing item features (no audio)
+[20:51:38] INFO: compat (3, 3): n_user_groups=575 n_item_groups=1014 compat range [-0.693, 7.536] LOO-listens-mean=2.71
+[20:51:38] INFO: compat (2, 3): n_user_groups=126 n_item_groups=1014 compat range [-0.693, 7.536] LOO-listens-mean=2.71
+[20:51:38] INFO: compat (3, 2): n_user_groups=575 n_item_groups=127 compat range [-0.693, 6.179] LOO-listens-mean=21.66
+[20:51:38] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[20:51:38] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[20:55:42] INFO: Building listwise val frame: n_pos=10000
+[20:58:51] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[20:58:53] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[20:59:04] INFO: Training done. best_iteration=119
+python3(83783) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+0:	test: 0.5382230	best: 0.5382230 (0)	total: 158ms	remaining: 18.9s
+30:	test: 0.6554516	best: 0.6554516 (30)	total: 2.89s	remaining: 8.31s
+60:	test: 0.6729035	best: 0.6729035 (60)	total: 5.76s	remaining: 5.57s
+90:	test: 0.6806752	best: 0.6806752 (90)	total: 8.46s	remaining: 2.7s
+119:	test: 0.6851805	best: 0.6851805 (119)	total: 11s	remaining: 0us
+
+bestTest = 0.6851805263
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  20%|██        | 6/30 [00:00<00:00, 58.90it/s]Listwise rerank:  43%|████▎     | 13/30 [00:00<00:00, 63.35it/s]Listwise rerank:  67%|██████▋   | 20/30 [00:00<00:00, 64.47it/s]Listwise rerank:  90%|█████████ | 27/30 [00:00<00:00, 64.88it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 64.57it/s]
+[20:59:05] INFO: metrics: {'recall': {10: 0.07346745580434799, 100: 0.08928579837083817}, 'ndcg': {10: 0.07466080039739609, 100: 0.07588105648756027}, 'hitrate': {10: 0.3580000102519989, 100: 0.7826666831970215}, 'coverage': {10: 0.015191988563851191, 100: 0.09948759614758151}, 'candidate_recall': {1000: 0.9473333333333334}}
+[20:59:05] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_semantic_permuted_excl_all_pos_seed43
+=== 20:59:06 seed=43 loss=PairLogit preset=sasrec_only ===
+[20:59:08] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_only_excl_all_pos_seed43 seed=43 baseline_only=False preset=sasrec_only loss=PairLogit
+[20:59:08] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[20:59:08] INFO: Loading SASRec-ID artefacts: sasrec_id_seed43
+[20:59:37] INFO: candidate_recall@1000 = 0.9473
+[20:59:37] INFO: preset_id=sasrec_only preset_name=sasrec_only compat_control=compat_real active=['sasrec_score']
+[20:59:37] INFO: Computing item features (no audio)
+[20:59:37] INFO: InteractionBuilder | preset=sasrec_only active=['sasrec_score']
+[20:59:37] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:03:36] INFO: Building listwise val frame: n_pos=10000
+[21:05:58] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:05:59] INFO: X_tr shape=(1000000, 19) X_va shape=(200000, 19)
+[21:06:04] INFO: Training done. best_iteration=119
+0:	test: 0.5041414	best: 0.5041414 (0)	total: 104ms	remaining: 12.3s
+30:	test: 0.6511248	best: 0.6511248 (30)	total: 1.27s	remaining: 3.65s
+60:	test: 0.6640906	best: 0.6641215 (59)	total: 2.44s	remaining: 2.36s
+90:	test: 0.6706874	best: 0.6706874 (90)	total: 3.63s	remaining: 1.16s
+119:	test: 0.6752394	best: 0.6752394 (119)	total: 4.75s	remaining: 0us
+
+bestTest = 0.6752394456
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  17%|█▋        | 5/30 [00:00<00:00, 44.45it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 67.70it/s]Listwise rerank:  77%|███████▋  | 23/30 [00:00<00:00, 73.74it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 72.55it/s]
+[21:06:05] INFO: metrics: {'recall': {10: 0.0780777782201767, 100: 0.09263575077056885}, 'ndcg': {10: 0.07992301136255264, 100: 0.07991611212491989}, 'hitrate': {10: 0.38600000739097595, 100: 0.7940000295639038}, 'coverage': {10: 0.014502140445411935, 100: 0.09940711386709693}, 'candidate_recall': {1000: 0.9473333333333334}}
+[21:06:05] INFO: Done → saved/hardneg_PairLogit_sasrec_only_excl_all_pos_seed43
+=== 21:06:06 seed=43 loss=PairLogit preset=sasrec_stats ===
+[21:06:09] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_excl_all_pos_seed43 seed=43 baseline_only=False preset=sasrec_stats loss=PairLogit
+[21:06:09] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:06:09] INFO: Loading SASRec-ID artefacts: sasrec_id_seed43
+[21:06:37] INFO: candidate_recall@1000 = 0.9473
+[21:06:37] INFO: preset_id=sasrec_stats preset_name=stats_only compat_control=None active=[]
+[21:06:37] INFO: Computing item features (no audio)
+[21:06:37] INFO: InteractionBuilder | preset=stats_only active=[]
+[21:06:37] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:10:20] INFO: Building listwise val frame: n_pos=10000
+[21:12:37] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:12:37] INFO: X_tr shape=(1000000, 18) X_va shape=(200000, 18)
+[21:12:42] INFO: Training done. best_iteration=111
+0:	test: 0.1640895	best: 0.1640895 (0)	total: 107ms	remaining: 12.7s
+30:	test: 0.2994704	best: 0.3001926 (24)	total: 1.23s	remaining: 3.52s
+60:	test: 0.3029023	best: 0.3029023 (60)	total: 2.35s	remaining: 2.27s
+90:	test: 0.3042768	best: 0.3046816 (89)	total: 3.51s	remaining: 1.12s
+119:	test: 0.3074035	best: 0.3076010 (111)	total: 4.59s	remaining: 0us
+
+bestTest = 0.3076010274
+bestIteration = 111
+
+Shrink model to first 112 iterations.
+Listwise rerank (stats_only):   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank (stats_only):  47%|████▋     | 14/30 [00:00<00:00, 136.85it/s]Listwise rerank (stats_only):  97%|█████████▋| 29/30 [00:00<00:00, 138.74it/s]Listwise rerank (stats_only): 100%|██████████| 30/30 [00:00<00:00, 137.62it/s]
+[21:12:42] INFO: metrics: {'recall': {10: 0.08911534398794174, 100: 0.09542889147996902}, 'ndcg': {10: 0.09151729196310043, 100: 0.08507760614156723}, 'hitrate': {10: 0.4113333225250244, 100: 0.7846666574478149}, 'coverage': {10: 0.010340056797495084, 100: 0.10673866637028748}, 'candidate_recall': {1000: 0.9473333333333334}}
+[21:12:43] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_excl_all_pos_seed43
+=== 21:12:43 seed=43 loss=PairLogit preset=sasrec_stats_semantic_real ===
+[21:12:45] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_semantic_real_excl_all_pos_seed43 seed=43 baseline_only=False preset=sasrec_stats_semantic_real loss=PairLogit
+[21:12:45] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:12:45] INFO: Loading SASRec-ID artefacts: sasrec_id_seed43
+[21:13:13] INFO: candidate_recall@1000 = 0.9473
+[21:13:13] INFO: preset_id=sasrec_stats_semantic_real preset_name=sasrec_strong compat_control=compat_real active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[21:13:13] INFO: Computing item features (no audio)
+[21:13:18] INFO: compat (3, 3): n_user_groups=575 n_item_groups=1014 compat range [-0.693, 7.536] LOO-listens-mean=2.71
+[21:13:18] INFO: compat (2, 3): n_user_groups=126 n_item_groups=1014 compat range [-0.693, 7.536] LOO-listens-mean=2.71
+[21:13:18] INFO: compat (3, 2): n_user_groups=575 n_item_groups=127 compat range [-0.693, 6.179] LOO-listens-mean=21.66
+[21:13:18] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[21:13:18] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:16:53] INFO: Building listwise val frame: n_pos=10000
+[21:18:41] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:18:43] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[21:18:53] INFO: Training done. best_iteration=109
+0:	test: 0.5644955	best: 0.5644955 (0)	total: 158ms	remaining: 18.8s
+30:	test: 0.6915745	best: 0.6915745 (30)	total: 2.58s	remaining: 7.42s
+60:	test: 0.6987334	best: 0.6989643 (59)	total: 5.08s	remaining: 4.91s
+90:	test: 0.7025432	best: 0.7027771 (85)	total: 7.49s	remaining: 2.39s
+119:	test: 0.7037315	best: 0.7040475 (109)	total: 9.83s	remaining: 0us
+
+bestTest = 0.7040475213
+bestIteration = 109
+
+Shrink model to first 110 iterations.
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 63.98it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 67.29it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 67.62it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 66.95it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 67.02it/s]
+[21:18:54] INFO: metrics: {'recall': {10: 0.10110899806022644, 100: 0.10948514938354492}, 'ndcg': {10: 0.10396130383014679, 100: 0.09678814560174942}, 'hitrate': {10: 0.468666672706604, 100: 0.8133333325386047}, 'coverage': {10: 0.014651607537740441, 100: 0.10529381781111193}, 'candidate_recall': {1000: 0.9473333333333334}}
+[21:18:54] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_semantic_real_excl_all_pos_seed43
+=== 21:18:54 seed=43 loss=PairLogit preset=sasrec_stats_semantic_permuted ===
+[21:18:56] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_semantic_permuted_excl_all_pos_seed43 seed=43 baseline_only=False preset=sasrec_stats_semantic_permuted loss=PairLogit
+[21:18:56] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:18:56] INFO: Loading SASRec-ID artefacts: sasrec_id_seed43
+[21:19:24] INFO: candidate_recall@1000 = 0.9473
+[21:19:24] INFO: preset_id=sasrec_stats_semantic_permuted preset_name=sasrec_strong compat_control=compat_permuted_user active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[21:19:24] INFO: Computing item features (no audio)
+[21:19:29] INFO: compat (3, 3): n_user_groups=575 n_item_groups=1014 compat range [-0.693, 7.536] LOO-listens-mean=2.71
+[21:19:29] INFO: compat (2, 3): n_user_groups=126 n_item_groups=1014 compat range [-0.693, 7.536] LOO-listens-mean=2.71
+[21:19:29] INFO: compat (3, 2): n_user_groups=575 n_item_groups=127 compat range [-0.693, 6.179] LOO-listens-mean=21.66
+[21:19:29] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[21:19:29] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:23:20] INFO: Building listwise val frame: n_pos=10000
+[21:25:23] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:25:24] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[21:25:34] INFO: Training done. best_iteration=119
+0:	test: 0.5634186	best: 0.5634186 (0)	total: 160ms	remaining: 19.1s
+30:	test: 0.6703261	best: 0.6703261 (30)	total: 2.55s	remaining: 7.32s
+60:	test: 0.6764479	best: 0.6766591 (59)	total: 4.97s	remaining: 4.81s
+90:	test: 0.6802512	best: 0.6802512 (90)	total: 7.37s	remaining: 2.35s
+119:	test: 0.6812976	best: 0.6812976 (119)	total: 9.69s	remaining: 0us
+
+bestTest = 0.6812976138
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 64.17it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 66.57it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 65.79it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 65.20it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 65.61it/s]
+[21:25:35] INFO: metrics: {'recall': {10: 0.08208703994750977, 100: 0.0964103564620018}, 'ndcg': {10: 0.08226227015256882, 100: 0.0821320191025734}, 'hitrate': {10: 0.390666663646698, 100: 0.8040000200271606}, 'coverage': {10: 0.012513078370578743, 100: 0.0934284301739567}, 'candidate_recall': {1000: 0.9473333333333334}}
+[21:25:35] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_semantic_permuted_excl_all_pos_seed43
+=== 21:25:36 seed=44 loss=YetiRank preset=sasrec_only ===
+[21:25:38] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_only_excl_all_pos_seed44 seed=44 baseline_only=False preset=sasrec_only loss=YetiRank
+[21:25:38] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:25:38] INFO: Loading SASRec-ID artefacts: sasrec_id_seed44
+[21:26:06] INFO: candidate_recall@1000 = 0.9427
+[21:26:06] INFO: preset_id=sasrec_only preset_name=sasrec_only compat_control=compat_real active=['sasrec_score']
+[21:26:06] INFO: Computing item features (no audio)
+[21:26:07] INFO: InteractionBuilder | preset=sasrec_only active=['sasrec_score']
+[21:26:07] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:29:28] INFO: Building listwise val frame: n_pos=10000
+[21:31:38] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:31:39] INFO: X_tr shape=(1000000, 19) X_va shape=(200000, 19)
+[21:31:49] INFO: Training done. best_iteration=114
+0:	test: 0.5352440	best: 0.5352440 (0)	total: 162ms	remaining: 19.3s
+30:	test: 0.6674825	best: 0.6674825 (30)	total: 2.73s	remaining: 7.83s
+60:	test: 0.6841210	best: 0.6841210 (60)	total: 5.38s	remaining: 5.21s
+90:	test: 0.6904612	best: 0.6905360 (89)	total: 7.91s	remaining: 2.52s
+119:	test: 0.6945980	best: 0.6947307 (114)	total: 10.3s	remaining: 0us
+
+bestTest = 0.6947307453
+bestIteration = 114
+
+Shrink model to first 115 iterations.
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  20%|██        | 6/30 [00:00<00:00, 55.85it/s]Listwise rerank:  50%|█████     | 15/30 [00:00<00:00, 73.49it/s]Listwise rerank:  80%|████████  | 24/30 [00:00<00:00, 77.92it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 76.30it/s]
+[21:31:50] INFO: metrics: {'recall': {10: 0.08041375875473022, 100: 0.08730185776948929}, 'ndcg': {10: 0.08395212143659592, 100: 0.07711680978536606}, 'hitrate': {10: 0.3733333349227905, 100: 0.7766666412353516}, 'coverage': {10: 0.016441380156135624, 100: 0.09986318012317622}, 'candidate_recall': {1000: 0.9426666666666667}}
+[21:31:50] INFO: Done → saved/hardneg_YetiRank_sasrec_only_excl_all_pos_seed44
+=== 21:31:51 seed=44 loss=YetiRank preset=sasrec_stats ===
+[21:31:53] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_excl_all_pos_seed44 seed=44 baseline_only=False preset=sasrec_stats loss=YetiRank
+[21:31:53] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:31:53] INFO: Loading SASRec-ID artefacts: sasrec_id_seed44
+[21:32:21] INFO: candidate_recall@1000 = 0.9427
+[21:32:21] INFO: preset_id=sasrec_stats preset_name=stats_only compat_control=None active=[]
+[21:32:21] INFO: Computing item features (no audio)
+[21:32:21] INFO: InteractionBuilder | preset=stats_only active=[]
+[21:32:21] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:36:05] INFO: Building listwise val frame: n_pos=10000
+[21:38:06] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:38:06] INFO: X_tr shape=(1000000, 18) X_va shape=(200000, 18)
+[21:38:17] INFO: Training done. best_iteration=119
+0:	test: 0.2004318	best: 0.2004318 (0)	total: 169ms	remaining: 20.1s
+30:	test: 0.3088189	best: 0.3094586 (26)	total: 2.84s	remaining: 8.16s
+60:	test: 0.3122102	best: 0.3122166 (39)	total: 5.49s	remaining: 5.31s
+90:	test: 0.3132967	best: 0.3134660 (89)	total: 8.07s	remaining: 2.57s
+119:	test: 0.3154366	best: 0.3154366 (119)	total: 10.5s	remaining: 0us
+
+bestTest = 0.3154366046
+bestIteration = 119
+
+Listwise rerank (stats_only):   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank (stats_only):  43%|████▎     | 13/30 [00:00<00:00, 124.02it/s]Listwise rerank (stats_only):  90%|█████████ | 27/30 [00:00<00:00, 131.69it/s]Listwise rerank (stats_only): 100%|██████████| 30/30 [00:00<00:00, 131.50it/s]
+[21:38:18] INFO: metrics: {'recall': {10: 0.09697645902633667, 100: 0.0974854975938797}, 'ndcg': {10: 0.09846138209104538, 100: 0.0870836153626442}, 'hitrate': {10: 0.42533332109451294, 100: 0.7820000052452087}, 'coverage': {10: 0.009316782088476853, 100: 0.09202957148934376}, 'candidate_recall': {1000: 0.9426666666666667}}
+[21:38:18] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_excl_all_pos_seed44
+=== 21:38:19 seed=44 loss=YetiRank preset=sasrec_stats_semantic_real ===
+[21:38:21] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_semantic_real_excl_all_pos_seed44 seed=44 baseline_only=False preset=sasrec_stats_semantic_real loss=YetiRank
+[21:38:21] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:38:21] INFO: Loading SASRec-ID artefacts: sasrec_id_seed44
+[21:38:49] INFO: candidate_recall@1000 = 0.9427
+[21:38:49] INFO: preset_id=sasrec_stats_semantic_real preset_name=sasrec_strong compat_control=compat_real active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[21:38:49] INFO: Computing item features (no audio)
+[21:38:54] INFO: compat (3, 3): n_user_groups=579 n_item_groups=1013 compat range [-0.693, 7.056] LOO-listens-mean=2.72
+[21:38:54] INFO: compat (2, 3): n_user_groups=124 n_item_groups=1013 compat range [-0.693, 7.056] LOO-listens-mean=2.72
+[21:38:54] INFO: compat (3, 2): n_user_groups=579 n_item_groups=127 compat range [-0.693, 5.461] LOO-listens-mean=21.66
+[21:38:54] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[21:38:54] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:42:12] INFO: Building listwise val frame: n_pos=10000
+[21:43:59] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:44:00] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[21:44:11] INFO: Training done. best_iteration=117
+0:	test: 0.5632969	best: 0.5632969 (0)	total: 168ms	remaining: 20s
+30:	test: 0.6843347	best: 0.6843347 (30)	total: 2.83s	remaining: 8.13s
+60:	test: 0.6990013	best: 0.6990013 (60)	total: 5.48s	remaining: 5.3s
+90:	test: 0.7061732	best: 0.7063520 (89)	total: 8.12s	remaining: 2.59s
+119:	test: 0.7102548	best: 0.7104254 (117)	total: 10.6s	remaining: 0us
+
+bestTest = 0.7104254098
+bestIteration = 117
+
+Shrink model to first 118 iterations.
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 63.84it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 66.88it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 65.74it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 65.67it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 65.86it/s]
+[21:44:12] INFO: metrics: {'recall': {10: 0.09242380410432816, 100: 0.09772578626871109}, 'ndcg': {10: 0.09675821661949158, 100: 0.08703538775444031}, 'hitrate': {10: 0.4233333468437195, 100: 0.8086666464805603}, 'coverage': {10: 0.01866805658287567, 100: 0.11134148631609607}, 'candidate_recall': {1000: 0.9426666666666667}}
+[21:44:12] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_semantic_real_excl_all_pos_seed44
+=== 21:44:13 seed=44 loss=YetiRank preset=sasrec_stats_semantic_permuted ===
+[21:44:15] INFO: Hard-negative listwise reranker | run=hardneg_YetiRank_sasrec_stats_semantic_permuted_excl_all_pos_seed44 seed=44 baseline_only=False preset=sasrec_stats_semantic_permuted loss=YetiRank
+[21:44:15] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:44:15] INFO: Loading SASRec-ID artefacts: sasrec_id_seed44
+[21:44:43] INFO: candidate_recall@1000 = 0.9427
+[21:44:43] INFO: preset_id=sasrec_stats_semantic_permuted preset_name=sasrec_strong compat_control=compat_permuted_user active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[21:44:43] INFO: Computing item features (no audio)
+[21:44:48] INFO: compat (3, 3): n_user_groups=579 n_item_groups=1013 compat range [-0.693, 7.056] LOO-listens-mean=2.72
+[21:44:48] INFO: compat (2, 3): n_user_groups=124 n_item_groups=1013 compat range [-0.693, 7.056] LOO-listens-mean=2.72
+[21:44:48] INFO: compat (3, 2): n_user_groups=579 n_item_groups=127 compat range [-0.693, 5.461] LOO-listens-mean=21.66
+[21:44:48] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[21:44:48] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:48:18] INFO: Building listwise val frame: n_pos=10000
+[21:50:27] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:50:28] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[21:50:39] INFO: Training done. best_iteration=119
+0:	test: 0.5401606	best: 0.5401606 (0)	total: 165ms	remaining: 19.7s
+30:	test: 0.6662531	best: 0.6662531 (30)	total: 2.82s	remaining: 8.1s
+60:	test: 0.6839942	best: 0.6839942 (60)	total: 5.51s	remaining: 5.33s
+90:	test: 0.6909932	best: 0.6910053 (89)	total: 8.11s	remaining: 2.58s
+119:	test: 0.6950360	best: 0.6950360 (119)	total: 10.6s	remaining: 0us
+
+bestTest = 0.6950360187
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 64.58it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 67.24it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 67.36it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 67.87it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 67.44it/s]
+[21:50:40] INFO: metrics: {'recall': {10: 0.0794137567281723, 100: 0.08740416169166565}, 'ndcg': {10: 0.08345567435026169, 100: 0.07677804678678513}, 'hitrate': {10: 0.3713333308696747, 100: 0.7746666669845581}, 'coverage': {10: 0.01656018733208905, 100: 0.09905069233923665}, 'candidate_recall': {1000: 0.9426666666666667}}
+[21:50:40] INFO: Done → saved/hardneg_YetiRank_sasrec_stats_semantic_permuted_excl_all_pos_seed44
+=== 21:50:41 seed=44 loss=PairLogit preset=sasrec_only ===
+[21:50:43] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_only_excl_all_pos_seed44 seed=44 baseline_only=False preset=sasrec_only loss=PairLogit
+[21:50:43] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:50:43] INFO: Loading SASRec-ID artefacts: sasrec_id_seed44
+[21:51:11] INFO: candidate_recall@1000 = 0.9427
+[21:51:11] INFO: preset_id=sasrec_only preset_name=sasrec_only compat_control=compat_real active=['sasrec_score']
+[21:51:11] INFO: Computing item features (no audio)
+[21:51:11] INFO: InteractionBuilder | preset=sasrec_only active=['sasrec_score']
+[21:51:11] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[21:54:32] INFO: Building listwise val frame: n_pos=10000
+[21:56:39] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[21:56:40] INFO: X_tr shape=(1000000, 19) X_va shape=(200000, 19)
+[21:56:45] INFO: Training done. best_iteration=119
+0:	test: 0.5129351	best: 0.5129351 (0)	total: 101ms	remaining: 12s
+30:	test: 0.6601807	best: 0.6601807 (30)	total: 1.22s	remaining: 3.49s
+60:	test: 0.6766811	best: 0.6766811 (60)	total: 2.36s	remaining: 2.29s
+90:	test: 0.6832678	best: 0.6832678 (90)	total: 3.53s	remaining: 1.13s
+119:	test: 0.6865168	best: 0.6865168 (119)	total: 4.63s	remaining: 0us
+
+bestTest = 0.6865167924
+bestIteration = 119
+
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  17%|█▋        | 5/30 [00:00<00:00, 46.14it/s]Listwise rerank:  43%|████▎     | 13/30 [00:00<00:00, 64.40it/s]Listwise rerank:  73%|███████▎  | 22/30 [00:00<00:00, 71.62it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 73.06it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 69.65it/s]
+[21:56:46] INFO: metrics: {'recall': {10: 0.08593783527612686, 100: 0.09080276638269424}, 'ndcg': {10: 0.0895201787352562, 100: 0.08137774467468262}, 'hitrate': {10: 0.3986666798591614, 100: 0.7900000214576721}, 'coverage': {10: 0.014912216826928604, 100: 0.09628363488638585}, 'candidate_recall': {1000: 0.9426666666666667}}
+[21:56:46] INFO: Done → saved/hardneg_PairLogit_sasrec_only_excl_all_pos_seed44
+=== 21:56:47 seed=44 loss=PairLogit preset=sasrec_stats ===
+[21:56:48] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_excl_all_pos_seed44 seed=44 baseline_only=False preset=sasrec_stats loss=PairLogit
+[21:56:49] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[21:56:49] INFO: Loading SASRec-ID artefacts: sasrec_id_seed44
+[21:57:16] INFO: candidate_recall@1000 = 0.9427
+[21:57:16] INFO: preset_id=sasrec_stats preset_name=stats_only compat_control=None active=[]
+[21:57:16] INFO: Computing item features (no audio)
+[21:57:17] INFO: InteractionBuilder | preset=stats_only active=[]
+[21:57:17] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[22:00:36] INFO: Building listwise val frame: n_pos=10000
+[22:02:56] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[22:02:57] INFO: X_tr shape=(1000000, 18) X_va shape=(200000, 18)
+[22:03:01] INFO: Training done. best_iteration=119
+0:	test: 0.1422399	best: 0.1422399 (0)	total: 114ms	remaining: 13.6s
+30:	test: 0.3109937	best: 0.3115239 (27)	total: 1.24s	remaining: 3.56s
+60:	test: 0.3127097	best: 0.3128495 (53)	total: 2.38s	remaining: 2.31s
+90:	test: 0.3140677	best: 0.3141800 (89)	total: 3.51s	remaining: 1.12s
+119:	test: 0.3168218	best: 0.3168218 (119)	total: 4.6s	remaining: 0us
+
+bestTest = 0.3168217611
+bestIteration = 119
+
+Listwise rerank (stats_only):   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank (stats_only):  47%|████▋     | 14/30 [00:00<00:00, 138.10it/s]Listwise rerank (stats_only):  93%|█████████▎| 28/30 [00:00<00:00, 132.99it/s]Listwise rerank (stats_only): 100%|██████████| 30/30 [00:00<00:00, 134.63it/s]
+[22:03:02] INFO: metrics: {'recall': {10: 0.09701693803071976, 100: 0.0980607196688652}, 'ndcg': {10: 0.09780572354793549, 100: 0.08703609555959702}, 'hitrate': {10: 0.42800000309944153, 100: 0.7919999957084656}, 'coverage': {10: 0.009638711210415174, 100: 0.10033074384789616}, 'candidate_recall': {1000: 0.9426666666666667}}
+[22:03:02] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_excl_all_pos_seed44
+=== 22:03:03 seed=44 loss=PairLogit preset=sasrec_stats_semantic_real ===
+[22:03:05] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_semantic_real_excl_all_pos_seed44 seed=44 baseline_only=False preset=sasrec_stats_semantic_real loss=PairLogit
+[22:03:05] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[22:03:05] INFO: Loading SASRec-ID artefacts: sasrec_id_seed44
+[22:03:33] INFO: candidate_recall@1000 = 0.9427
+[22:03:33] INFO: preset_id=sasrec_stats_semantic_real preset_name=sasrec_strong compat_control=compat_real active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[22:03:33] INFO: Computing item features (no audio)
+[22:03:37] INFO: compat (3, 3): n_user_groups=579 n_item_groups=1013 compat range [-0.693, 7.056] LOO-listens-mean=2.72
+[22:03:37] INFO: compat (2, 3): n_user_groups=124 n_item_groups=1013 compat range [-0.693, 7.056] LOO-listens-mean=2.72
+[22:03:37] INFO: compat (3, 2): n_user_groups=579 n_item_groups=127 compat range [-0.693, 5.461] LOO-listens-mean=21.66
+[22:03:37] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[22:03:37] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[22:07:09] INFO: Building listwise val frame: n_pos=10000
+[22:09:16] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[22:09:18] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[22:09:28] INFO: Training done. best_iteration=115
+python3(88789) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+0:	test: 0.5522256	best: 0.5522256 (0)	total: 148ms	remaining: 17.6s
+30:	test: 0.6932189	best: 0.6934746 (29)	total: 2.56s	remaining: 7.35s
+60:	test: 0.7010900	best: 0.7010900 (60)	total: 5s	remaining: 4.83s
+90:	test: 0.7053520	best: 0.7053520 (90)	total: 7.38s	remaining: 2.35s
+119:	test: 0.7068612	best: 0.7069727 (115)	total: 9.7s	remaining: 0us
+
+bestTest = 0.7069726869
+bestIteration = 115
+
+Shrink model to first 116 iterations.
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 61.49it/s]Listwise rerank:  50%|█████     | 15/30 [00:00<00:00, 66.57it/s]Listwise rerank:  73%|███████▎  | 22/30 [00:00<00:00, 65.85it/s]Listwise rerank:  97%|█████████▋| 29/30 [00:00<00:00, 65.14it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 65.08it/s]
+[22:09:29] INFO: metrics: {'recall': {10: 0.1050238162279129, 100: 0.10743584483861923}, 'ndcg': {10: 0.10997898131608963, 100: 0.09575290232896805}, 'hitrate': {10: 0.4699999988079071, 100: 0.8240000009536743}, 'coverage': {10: 0.01449830795586505, 100: 0.10346572029724789}, 'candidate_recall': {1000: 0.9426666666666667}}
+[22:09:29] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_semantic_real_excl_all_pos_seed44
+=== 22:09:30 seed=44 loss=PairLogit preset=sasrec_stats_semantic_permuted ===
+[22:09:32] INFO: Hard-negative listwise reranker | run=hardneg_PairLogit_sasrec_stats_semantic_permuted_excl_all_pos_seed44 seed=44 baseline_only=False preset=sasrec_stats_semantic_permuted loss=PairLogit
+[22:09:32] INFO: eval cohort=1500_diagnostic n_eval_users=1500
+[22:09:32] INFO: Loading SASRec-ID artefacts: sasrec_id_seed44
+[22:10:00] INFO: candidate_recall@1000 = 0.9427
+[22:10:00] INFO: preset_id=sasrec_stats_semantic_permuted preset_name=sasrec_strong compat_control=compat_permuted_user active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[22:10:00] INFO: Computing item features (no audio)
+[22:10:05] INFO: compat (3, 3): n_user_groups=579 n_item_groups=1013 compat range [-0.693, 7.056] LOO-listens-mean=2.72
+[22:10:05] INFO: compat (2, 3): n_user_groups=124 n_item_groups=1013 compat range [-0.693, 7.056] LOO-listens-mean=2.72
+[22:10:05] INFO: compat (3, 2): n_user_groups=579 n_item_groups=127 compat range [-0.693, 5.461] LOO-listens-mean=21.66
+[22:10:05] INFO: InteractionBuilder | preset=sasrec_strong active=['sasrec_score', 'compat_u3_i3', 'compat_u2_i3', 'compat_u3_i2']
+[22:10:05] INFO: Building listwise train frame: n_pos=50000 group_size=20 top_M=1000 excl_all=True
+[22:13:26] INFO: Building listwise val frame: n_pos=10000
+[22:15:34] INFO: Train rows=1000000 val rows=200000 (group_size=20)
+[22:15:35] INFO: X_tr shape=(1000000, 22) X_va shape=(200000, 22)
+[22:15:45] INFO: Training done. best_iteration=104
+0:	test: 0.5534756	best: 0.5534756 (0)	total: 160ms	remaining: 19.1s
+30:	test: 0.6801915	best: 0.6801915 (30)	total: 2.56s	remaining: 7.36s
+60:	test: 0.6863752	best: 0.6863752 (60)	total: 4.98s	remaining: 4.82s
+90:	test: 0.6896413	best: 0.6896413 (90)	total: 7.38s	remaining: 2.35s
+119:	test: 0.6900501	best: 0.6905201 (104)	total: 9.69s	remaining: 0us
+
+bestTest = 0.6905200691
+bestIteration = 104
+
+Shrink model to first 105 iterations.
+Listwise rerank:   0%|          | 0/30 [00:00<?, ?it/s]Listwise rerank:  23%|██▎       | 7/30 [00:00<00:00, 64.35it/s]Listwise rerank:  47%|████▋     | 14/30 [00:00<00:00, 67.21it/s]Listwise rerank:  70%|███████   | 21/30 [00:00<00:00, 66.50it/s]Listwise rerank:  93%|█████████▎| 28/30 [00:00<00:00, 66.61it/s]Listwise rerank: 100%|██████████| 30/30 [00:00<00:00, 66.75it/s]
+[22:15:46] INFO: metrics: {'recall': {10: 0.08852116763591766, 100: 0.09265990555286407}, 'ndcg': {10: 0.09107809513807297, 100: 0.08223160356283188}, 'hitrate': {10: 0.4126666784286499, 100: 0.79666668176651}, 'coverage': {10: 0.01288099736707968, 100: 0.09079934234479375}, 'candidate_recall': {1000: 0.9426666666666667}}
+[22:15:46] INFO: Done → saved/hardneg_PairLogit_sasrec_stats_semantic_permuted_excl_all_pos_seed44
+sprint end: 2026-05-09 22:15:47

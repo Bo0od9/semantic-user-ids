@@ -1,0 +1,8 @@
+- model.arch=neumf
+- model.code_kind=learnable
+- code_variant=permuted_uidstable
+- trainer.loss_kind=neumf_bce
+- trainer.epochs=3
+- trainer.eval_every=0
+- trainer.early_stopping_patience=99
+- trainer.seed=43

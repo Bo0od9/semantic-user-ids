@@ -1,0 +1,2 @@
+- trainer.seed=42
+- codes_variant=permuted

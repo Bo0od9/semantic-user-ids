@@ -1,0 +1,3 @@
+- trainer.epochs=5
+- wandb.enabled=false
+- run_name=sasrec_id_smoke_e5

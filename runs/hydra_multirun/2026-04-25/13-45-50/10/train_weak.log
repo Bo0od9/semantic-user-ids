@@ -1,0 +1,22 @@
+[2026-04-25 14:13:39,327][__main__][INFO] - model=weak run=weak_rqvae_fpmc_lvl3_permuted_uidstable_seed43 arch=fpmc code_kind=learnable variant=permuted_uidstable seed=43 device=mps
+[2026-04-25 14:13:43,484][__main__][INFO] - truncating codes to first 3 levels (artifact D=4)
+[2026-04-25 14:13:43,506][__main__][INFO] - n_users=8815 n_items=260927 D_codes=3
+[2026-04-25 14:13:44,000][__main__][INFO] - trainable params: 34012096
+[2026-04-25 14:13:44,002][__main__][INFO] - train users: 8793
+[2026-04-25 14:13:53,642][src.weakmodels.trainer][INFO] - [epoch 2/20 step 50] loss=21.8766 grad_norm=0.111
+[2026-04-25 14:13:58,619][src.weakmodels.trainer][INFO] - [epoch 3/20 step 100] loss=21.0517 grad_norm=0.730
+[2026-04-25 14:14:03,637][src.weakmodels.trainer][INFO] - [epoch 5/20 step 150] loss=20.8510 grad_norm=0.694
+[2026-04-25 14:14:08,640][src.weakmodels.trainer][INFO] - [epoch 6/20 step 200] loss=20.7447 grad_norm=0.842
+[2026-04-25 14:14:13,638][src.weakmodels.trainer][INFO] - [epoch 8/20 step 250] loss=20.7949 grad_norm=1.010
+[2026-04-25 14:14:18,629][src.weakmodels.trainer][INFO] - [epoch 9/20 step 300] loss=20.7987 grad_norm=0.846
+[2026-04-25 14:14:23,643][src.weakmodels.trainer][INFO] - [epoch 10/20 step 350] loss=20.8636 grad_norm=0.847
+[2026-04-25 14:14:28,629][src.weakmodels.trainer][INFO] - [epoch 12/20 step 400] loss=20.6835 grad_norm=0.813
+[2026-04-25 14:14:33,604][src.weakmodels.trainer][INFO] - [epoch 13/20 step 450] loss=20.6957 grad_norm=0.903
+[2026-04-25 14:14:38,614][src.weakmodels.trainer][INFO] - [epoch 15/20 step 500] loss=20.6794 grad_norm=0.898
+[2026-04-25 14:14:59,390][src.weakmodels.trainer][INFO] - [step 500] new best ndcg@10=0.08619
+[2026-04-25 14:15:04,403][src.weakmodels.trainer][INFO] - [epoch 16/20 step 550] loss=20.6410 grad_norm=0.771
+[2026-04-25 14:15:09,414][src.weakmodels.trainer][INFO] - [epoch 18/20 step 600] loss=20.7163 grad_norm=0.865
+[2026-04-25 14:15:14,379][src.weakmodels.trainer][INFO] - [epoch 19/20 step 650] loss=20.5837 grad_norm=0.875
+[2026-04-25 14:15:19,365][src.weakmodels.trainer][INFO] - [epoch 20/20 step 700] loss=20.3380 grad_norm=0.984
+[2026-04-25 14:15:40,336][src.weakmodels.trainer][INFO] - [step 700] new best ndcg@10=0.09033
+[2026-04-25 14:16:28,229][__main__][INFO] - DONE. run_dir=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/weak_rqvae_fpmc_lvl3_permuted_uidstable_seed43 best val ndcg@10=0.09033

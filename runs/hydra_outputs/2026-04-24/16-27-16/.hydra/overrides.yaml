@@ -1,0 +1,6 @@
+- code_kind=rkmeans
+- code_variant=real
+- codes_dir=research/rkmeans/artifacts/user_codes
+- codes_run_name=rkmeans_D4_K256_seed42
+- run_name=catboost_4_5_rkmeans_real_42
+- out_dir=saved/catboost_4_5_rkmeans_real_42

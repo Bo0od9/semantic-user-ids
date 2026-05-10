@@ -1,0 +1,6 @@
+- code_kind=hskmeans
+- code_variant=permuted
+- codes_dir=research/hskmeans/artifacts/user_codes
+- codes_run_name=hskmeans_B16-8-8_m5_seed42
+- run_name=catboost_4_5_hskmeans_permuted_42
+- out_dir=saved/catboost_4_5_hskmeans_permuted_42

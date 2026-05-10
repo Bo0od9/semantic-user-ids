@@ -1,0 +1,2 @@
+- trainer.seed=42
+- trainer.device=cpu

@@ -1,0 +1,82 @@
+[E1] Building segments (uses HSK codes seed=42)...
+  8815 users assigned.
+[E1] Loading 7 compat pairs (NPZ × 3 seeds)...
+  ✓ R1a_compat_real_vs_stats_only: 1500 users
+  ✓ R1b_compat_permuted_user_vs_stats_only: 1500 users
+  ✓ R1c_compat_permuted_item_vs_stats_only: 1500 users
+  ✓ R1d_compat_random_hash_user_vs_stats_only: 1500 users
+  ✓ R1e_compat_random_hash_item_vs_stats_only: 1500 users
+  ✓ R1f_compat_real_vs_permuted_user: 1500 users
+  ✓ R1g_compat_real_vs_random_hash_item: 1500 users
+
+[E1] === seen-policy=keep_seen (root=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/efficiency_frontier_keep_seen) ===
+[E1] Loading 4 candgen pairs (parquet × 3 seeds)...
+  ✓ R2_compat_real_vs_global_pop: 8428 users
+  ✓ R3_compat_real_vs_hsk_prefix3: 8428 users
+  ✓ R4_compat_real_vs_continuous_knn: 8428 users
+  ✓ R5_compat_real_vs_compat_permuted_user_candgen: 8428 users
+[E1] Wrote segment_semantic_methods_keep_seen.csv: 1122 rows.
+[E1] Wrote stats_segment_semantic_methods_keep_seen.csv: 187 rows.
+
+=== VERIFICATION (seen-policy=keep_seen; weighted-mean per pair) ===
+  R1a_compat_real_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.1016, base=0.0647, Δ=+0.0369
+  R1b_compat_permuted_user_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.0591, base=0.0647, Δ=-0.0056
+  R1c_compat_permuted_item_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.0653, base=0.0647, Δ=+0.0006
+  R1d_compat_random_hash_user_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.0604, base=0.0647, Δ=-0.0043
+  R1e_compat_random_hash_item_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.0644, base=0.0647, Δ=-0.0003
+  R1f_compat_real_vs_permuted_user: weighted_NDCG@10 (seed=42, history_length) — treat=0.1016, base=0.0591, Δ=+0.0426
+  R1g_compat_real_vs_random_hash_item: weighted_NDCG@10 (seed=42, history_length) — treat=0.1016, base=0.0644, Δ=+0.0372
+  R2_compat_real_vs_global_pop: weighted_NDCG@10 (seed=42, history_length) — treat=0.0815, base=0.1433, Δ=-0.0617
+  R3_compat_real_vs_hsk_prefix3: weighted_NDCG@10 (seed=42, history_length) — treat=0.0815, base=0.1628, Δ=-0.0813
+  R4_compat_real_vs_continuous_knn: weighted_NDCG@10 (seed=42, history_length) — treat=0.0815, base=0.1746, Δ=-0.0931
+  R5_compat_real_vs_compat_permuted_user_candgen: weighted_NDCG@10 (seed=42, history_length) — treat=0.0815, base=0.0143, Δ=+0.0672
+
+=== DECISIONS (seen-policy=keep_seen; Holm-local within method_pair) ===
+  R1a_compat_real_vs_stats_only: 17/17 PASS
+  R1b_compat_permuted_user_vs_stats_only: 0/17 PASS
+  R1c_compat_permuted_item_vs_stats_only: 0/17 PASS
+  R1d_compat_random_hash_user_vs_stats_only: 0/17 PASS
+  R1e_compat_random_hash_item_vs_stats_only: 0/17 PASS
+  R1f_compat_real_vs_permuted_user: 17/17 PASS
+  R1g_compat_real_vs_random_hash_item: 17/17 PASS
+  R2_compat_real_vs_global_pop: 0/17 PASS
+  R3_compat_real_vs_hsk_prefix3: 0/17 PASS
+  R4_compat_real_vs_continuous_knn: 0/17 PASS
+  R5_compat_real_vs_compat_permuted_user_candgen: 17/17 PASS
+
+[E1] === seen-policy=exclude_seen (root=/Users/ivanpleskov/Desktop/TermPaper/exp/saved/efficiency_frontier_exclude_seen) ===
+[E1] Loading 4 candgen pairs (parquet × 3 seeds)...
+  ✓ R2_compat_real_vs_global_pop: 8428 users
+  ✓ R3_compat_real_vs_hsk_prefix3: 8428 users
+  ✓ R4_compat_real_vs_continuous_knn: 8428 users
+  ✓ R5_compat_real_vs_compat_permuted_user_candgen: 8428 users
+[E1] Wrote segment_semantic_methods_exclude_seen.csv: 1122 rows.
+[E1] Wrote stats_segment_semantic_methods_exclude_seen.csv: 187 rows.
+
+=== VERIFICATION (seen-policy=exclude_seen; weighted-mean per pair) ===
+  R1a_compat_real_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.1016, base=0.0647, Δ=+0.0369
+  R1b_compat_permuted_user_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.0591, base=0.0647, Δ=-0.0056
+  R1c_compat_permuted_item_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.0653, base=0.0647, Δ=+0.0006
+  R1d_compat_random_hash_user_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.0604, base=0.0647, Δ=-0.0043
+  R1e_compat_random_hash_item_vs_stats_only: weighted_NDCG@10 (seed=42, history_length) — treat=0.0644, base=0.0647, Δ=-0.0003
+  R1f_compat_real_vs_permuted_user: weighted_NDCG@10 (seed=42, history_length) — treat=0.1016, base=0.0591, Δ=+0.0426
+  R1g_compat_real_vs_random_hash_item: weighted_NDCG@10 (seed=42, history_length) — treat=0.1016, base=0.0644, Δ=+0.0372
+  R2_compat_real_vs_global_pop: weighted_NDCG@10 (seed=42, history_length) — treat=0.0240, base=0.0480, Δ=-0.0240
+  R3_compat_real_vs_hsk_prefix3: weighted_NDCG@10 (seed=42, history_length) — treat=0.0240, base=0.0558, Δ=-0.0317
+  R4_compat_real_vs_continuous_knn: weighted_NDCG@10 (seed=42, history_length) — treat=0.0240, base=0.0600, Δ=-0.0359
+  R5_compat_real_vs_compat_permuted_user_candgen: weighted_NDCG@10 (seed=42, history_length) — treat=0.0240, base=0.0058, Δ=+0.0183
+
+=== DECISIONS (seen-policy=exclude_seen; Holm-local within method_pair) ===
+  R1a_compat_real_vs_stats_only: 17/17 PASS
+  R1b_compat_permuted_user_vs_stats_only: 0/17 PASS
+  R1c_compat_permuted_item_vs_stats_only: 0/17 PASS
+  R1d_compat_random_hash_user_vs_stats_only: 0/17 PASS
+  R1e_compat_random_hash_item_vs_stats_only: 0/17 PASS
+  R1f_compat_real_vs_permuted_user: 17/17 PASS
+  R1g_compat_real_vs_random_hash_item: 17/17 PASS
+  R2_compat_real_vs_global_pop: 0/17 PASS
+  R3_compat_real_vs_hsk_prefix3: 0/17 PASS
+  R4_compat_real_vs_continuous_knn: 0/17 PASS
+  R5_compat_real_vs_compat_permuted_user_candgen: 17/17 PASS
+
+[E1] Done.
