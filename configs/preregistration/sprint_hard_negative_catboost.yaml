@@ -1,0 +1,143 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-13"
+extends: "sprint_hybrid.yaml@1.0.0"
+
+sprint_id: "sprint_hard_negative_catboost"
+
+loss_functions: [YetiRank, PairLogit]
+
+feature_presets:
+  - id: sasrec_only
+    preset_name: "sasrec_only"
+    compat_control: none
+    description: "CatBoost(sasrec_score + auto user/item scalar stats)"
+  - id: sasrec_stats
+    preset_name: "stats_only"
+    compat_control: none
+    description: "CatBoost(user/item scalar stats only; no SASRec-score feature)"
+  - id: sasrec_stats_semantic_real
+    preset_name: "sasrec_strong"
+    compat_control: compat_real
+    description: "sasrec_score + Sprint 2 compat_strong (real)"
+  - id: sasrec_stats_semantic_permuted
+    preset_name: "sasrec_strong"
+    compat_control: compat_permuted_user
+    description: "sasrec_score + Sprint 2 compat_strong (uid-stable permuted)"
+
+
+candidate_pool:
+  source: SASRec_ID_full_catalog
+  top_M_per_user: 1000
+  state_per_split: split_aware
+
+group_structure:
+  group_size: 20
+  n_negatives_per_group: 19
+  positive_first_in_group: true
+  draw: uniform_without_replacement_from_pool_minus_positive
+
+seeds: [42, 43, 44]
+top_k: 10
+
+cohort:
+  type: diagnostic_1500
+  eval_user_selection: fixed_diagnostic_cohort
+  rationale: >
+    Diagnostic cohort is paired-Wilcoxon-ready and matches the cohort of the
+    primary P3 / Block D family, enabling direct comparison of the listwise
+    reranker against the closed pointwise reranker D1 results.
+
+hypotheses:
+  - id: HN1
+    text: >
+      The listwise CatBoost with sasrec_score + stats + semantic_compat (real)
+      beats the listwise CatBoost with sasrec_score + stats by NDCG@10
+      ≥ +0.003 on test, under local Holm-8.
+    direction: greater
+    threshold: 0.003
+  - id: HN2
+    text: >
+      The listwise CatBoost with sasrec_score + stats + semantic_compat (real)
+      beats the same reranker with permuted semantic compatibility by
+      NDCG@10 ≥ +0.003 on test. Isolates semantic signal from any
+      listwise / hard-negative setup effect.
+    direction: greater
+    threshold: 0.003
+  - id: HN3
+    text: >
+      The best listwise CatBoost preset beats the SASRec original top-K
+      ranking (no CatBoost) by NDCG@10 > 0 on test. This is the
+      "do we beat SASRec ordering at all" question — the qualitative
+      gap that the P3 pointwise reranker did not close.
+    direction: greater
+    threshold: 0.000
+  - id: HN4
+    text: >
+      The listwise CatBoost with sasrec_score + stats beats stats-only
+      by NDCG@10 ≥ +0.001 — feature-richness ablation showing the
+      SASRec-score feature pulls weight on its own under listwise loss.
+    direction: greater
+    threshold: 0.001
+
+metrics:
+  primary:
+    - NDCG@10
+  secondary:
+    - capped_Recall@10
+    - capped_Recall@100
+    - item_coverage@10
+    - candidate_recall@1000
+  k: 10
+
+statistics:
+  test: wilcoxon_signed_rank
+  per_user_aggregation: mean_across_seeds
+  alternative: greater
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+  bootstrap_seed: 0
+  family_size_local: 8
+
+decision_rule: |
+  PASS iff
+    mean_delta_test >= threshold
+    AND p_adj_holm_local8 < 0.05
+    AND sign_consistent_3_of_3
+    AND n_paired >= 1000
+
+multiple_comparisons:
+  local_family:
+    size: 8
+    correction: holm
+    column: p_adj_holm_local8
+  cumulative_family:
+    inherits_from: "sprint_hybrid.yaml@1.0.0"
+    rationale: >
+      No cumulative Holm pull-in. This sprint introduces a fresh family;
+      closed claims from prior sprints are preserved by their own local
+      Holm decisions.
+
+negative_definition: >
+  HN1 / HN2 / HN3 / HN4 NEGATIVE for a (loss_function) cell iff
+  (mean_delta_test < threshold) OR (p_adj_holm_local8 >= 0.05) OR
+  (sign inconsistent across 3 seeds).
+  Overall sprint claim is PASS (semantic features improve listwise reranker)
+  iff HN1 AND HN2 PASS on at least one of the two loss functions.
+  Otherwise sprint claim is NEGATIVE — useful as "semantic signal real but
+  effective exploitation requires better reranker design".
+
+delta_units: absolute_units_of_NDCG_at_10
+
+frozen_artifacts:
+  splits_metadata: TBD
+  sasrec_id_seed42: TBD
+  sasrec_id_seed43: TBD
+  sasrec_id_seed44: TBD
+  compat_tables_seed42: TBD
+  compat_tables_seed43: TBD
+  compat_tables_seed44: TBD
+  hsk_user_codes_seed42: TBD
+  hsk_user_codes_seed43: TBD
+  hsk_user_codes_seed44: TBD

@@ -1,0 +1,390 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-10"
+extends: "sprint7.yaml@1.0.0"
+
+hypotheses:
+  - id: D1_1_sasrec_compat_real_vs_stats_only
+    text: >
+      CatBoost SASRec-score reranker preset sasrec_strong с compat_real
+      даёт Δ NDCG@10 ≥ +0.005 vs sasrec_score_plus_stats (no compat) на
+      test @ M=1000, p_adj_holm11 < 0.05, sign 3/3, n=1500. Тестирует,
+      несут ли compat features добавочный сигнал поверх SASRec-score
+      reranker. Главный D-block test: positive ⇒ Sprint 2 PASS усиливается;
+      negative ⇒ Sprint 2 PASS revoked, claim переформулируется.
+  - id: D1_2_sasrec_compat_real_vs_sasrec_only_catboost
+    text: >
+      CatBoost SASRec-score reranker preset sasrec_strong с compat_real
+      даёт Δ NDCG@10 ≥ +0.005 vs sasrec_score_only_catboost (CatBoost
+      seeded только SASRec-score без stats и compat) на test @ M=1000,
+      p_adj_holm11 < 0.05, sign 3/3, n=1500. Тестирует, несут ли compat
+      features signal поверх минимального reranker над SASRec ordering.
+  - id: D1_3_sasrec_compat_real_vs_compat_permuted_user
+    text: >
+      sasrec_strong+compat_real даёт Δ NDCG@10 ≥ +0.005 vs sasrec_strong+
+      compat_permuted_user (uid-stable shuffle user→group) на test @
+      M=1000, p_adj_holm11 < 0.05, sign 3/3, n=1500. Sprint 2 H1
+      analogue под SASRec-score baseline.
+  - id: D1_4_sasrec_compat_real_vs_random_hash_item
+    text: >
+      sasrec_strong+compat_real даёт Δ NDCG@10 ≥ +0.003 vs sasrec_strong+
+      compat_random_hash_item (random uniform shuffle item→group at same
+      bit budget) на test @ M=1000, p_adj_holm11 < 0.05, sign 3/3,
+      n=1500. Sprint 2 H3 analogue под SASRec-score baseline.
+  - id: D2_1_a2_compat_content_within_train_only
+    text: >
+      A2-corrected compat_real (compat tables built из train ∪ val,
+      use_a2_listens=true) на content-HSK substrate имеет |Δ NDCG@10|
+      ≤ 0.001 vs train-only baseline (Sprint 2 catboost_compat_compat_strong_
+      compat_real_seed*) на test, sign 3/3 любой направленности, n=1500.
+      Тестирует robustness Sprint 2 PASS claim под corrected protocol
+      (within-criterion, descriptive p only).
+  - id: D2_2_a2_compat_louvain_within_train_only
+    text: >
+      A2-corrected compat_real на Louvain substrate имеет |Δ NDCG@10|
+      ≤ 0.001 vs train-only baseline (catboost_compat_compat_strong_
+      compat_real__substrate_louvain_seed*) на test, sign 3/3, n=1500.
+      Sprint 5 H6b robustness под A2.
+  - id: D2_3_a2_compat_n2v_within_train_only
+    text: >
+      A2-corrected compat_real на N2V substrate имеет |Δ NDCG@10| ≤ 0.001
+      vs train-only baseline (catboost_compat_compat_strong_compat_real__
+      substrate_n2v_seed*) на test, sign 3/3, n=1500.
+  - id: D2_4_a2_compat_flat_within_train_only
+    text: >
+      A2-corrected compat_flat_strong+compat_real на flat-K1024 substrate
+      имеет |Δ NDCG@10| ≤ 0.001 vs train-only baseline (Sprint 7 flat-K1024
+      reranker run) на test, sign 3/3, n=1500.
+  - id: D3_1_louvain_vs_content_hsk_matched_large
+    text: >
+      Louvain user×Louvain item compat_real reranker даёт Δ NDCG@10 ≥
+      +0.005 vs content-HSK B[32,8,8] (matched ≈1200 leaf groups) compat_real
+      reranker на test, p_adj_holm11 < 0.05, sign 3/3, n=1500. Тестирует,
+      несёт ли graph substrate signal сверх content при matched cardinality.
+  - id: D3_2_louvain_vs_content_hsk_matched_small
+    text: >
+      Louvain (resolution=0.5, ≈575 leaf groups) compat_real reranker
+      даёт Δ NDCG@10 ≥ +0.005 vs content-HSK B[16,8,8] (≈575 leaves)
+      compat_real reranker на test, p_adj_holm11 < 0.05, sign 3/3,
+      n=1500. Зеркальный matched-small контроль для D3_1.
+  - id: D5_2_semantic_codes_bprmf_vs_tuned_no_code
+    text: >
+      Sprint 6 H10c treatment (BPRMF + semantic codes) даёт Δ NDCG@10 ≥
+      +0.003 vs tuned_no_code_BPRMF (победитель sweep по
+      d_model ∈ {32, 64, 128} × lr ∈ {1e-3, 3e-4} по val NDCG@10) на test,
+      p_adj_holm11 < 0.05, sign 3/3, n=5000. Тестирует robustness Sprint 6
+      H10c PASS к tuning artefact в no-code baseline.
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+  note: >
+    Block D mirrors Sprint 5/6/7 paired protocol. For each primary test:
+    per-user metric averaged across seeds 42/43/44 (intersection of uid
+    cohorts), paired Wilcoxon signed-rank, Holm correction over the
+    family of 11 (local, p_adj_holm11) and cumulatively over 51 (extends
+    sprint7 family of 40, p_adj_holm_prereg51 for transparency view).
+    D2_* are within-criterion (descriptive, sign-only consistency check
+    + |Δ| within threshold; p_adj reported but not gating).
+    D5_1 (sanity) и D4_2 / D4_3 / D4_1 — exploratory family (separate
+    Holm), не входят в primary family of 11.
+
+decision_rules:
+  D1_1_sasrec_compat_real_vs_stats_only:
+    method_pair: D1_1_sasrec_compat_real_vs_stats_only
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  D1_2_sasrec_compat_real_vs_sasrec_only_catboost:
+    method_pair: D1_2_sasrec_compat_real_vs_sasrec_only_catboost
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  D1_3_sasrec_compat_real_vs_compat_permuted_user:
+    method_pair: D1_3_sasrec_compat_real_vs_compat_permuted_user
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  D1_4_sasrec_compat_real_vs_random_hash_item:
+    method_pair: D1_4_sasrec_compat_real_vs_random_hash_item
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  D2_1_a2_compat_content_within_train_only:
+    method_pair: D2_1_a2_compat_content_vs_train_only
+    primary_metric: NDCG@10
+    within_threshold_absolute: 0.001
+    sign_consistency_min_seeds: 3
+    descriptive_only: true
+    n_paired_min: 1500
+  D2_2_a2_compat_louvain_within_train_only:
+    method_pair: D2_2_a2_compat_louvain_vs_train_only
+    primary_metric: NDCG@10
+    within_threshold_absolute: 0.001
+    sign_consistency_min_seeds: 3
+    descriptive_only: true
+    n_paired_min: 1500
+  D2_3_a2_compat_n2v_within_train_only:
+    method_pair: D2_3_a2_compat_n2v_vs_train_only
+    primary_metric: NDCG@10
+    within_threshold_absolute: 0.001
+    sign_consistency_min_seeds: 3
+    descriptive_only: true
+    n_paired_min: 1500
+  D2_4_a2_compat_flat_within_train_only:
+    method_pair: D2_4_a2_compat_flat_vs_train_only
+    primary_metric: NDCG@10
+    within_threshold_absolute: 0.001
+    sign_consistency_min_seeds: 3
+    descriptive_only: true
+    n_paired_min: 1500
+  D3_1_louvain_vs_content_hsk_matched_large:
+    method_pair: D3_1_louvain_vs_content_hsk_matched_large
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  D3_2_louvain_vs_content_hsk_matched_small:
+    method_pair: D3_2_louvain_vs_content_hsk_matched_small
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  D5_2_semantic_codes_bprmf_vs_tuned_no_code:
+    method_pair: D5_2_semantic_codes_bprmf_vs_tuned_no_code
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+
+headline_decision:
+  compat_signal_above_sasrec:
+    condition: >
+      PASS D1_1 AND PASS D1_3 — compat real beats stats-only AND beats
+      uid-stable user-permuted control under the SASRec-score reranker.
+    consequence: >
+      Главный D-block positive: thesis main claim в §3.5 strengthens to
+      «compat features carry signal **above SASRec-score baseline**»
+      (closes Sprint 1 H1 pre-reg gap exactly).
+  compat_signal_revoked:
+    condition: >
+      NEGATIVE D1_1 OR NEGATIVE D1_3 — compat does not survive SASRec-score
+      baseline.
+    consequence: >
+      Sprint 2 PASS recharacterised: «compat features carry signal vs
+      pop-only / stats-only baseline, but не выше SASRec-score reranker».
+      Thesis §3.5 переформулируется в honest negative.
+  a2_compat_robust:
+    condition: >
+      PASS within-criterion D2_1 AND D2_2 AND D2_3 AND D2_4.
+    consequence: >
+      Sprint 2/5/7 PASS claims robust под A2-corrected protocol — closes
+      reviewer's «train-cutoff vs A2 mismatch» concern.
+  graph_substrate_at_matched_budget:
+    condition: >
+      PASS D3_1 AND PASS D3_2.
+    consequence: >
+      Sprint 5 graph claim survives capacity matching — strong claim
+      «graph substrate carries info beyond capacity» в §3.5.
+  graph_substrate_capacity_only:
+    condition: >
+      NEGATIVE D3_1 AND NEGATIVE D3_2.
+    consequence: >
+      Sprint 5 H6b PASS было capacity-driven; thesis §3.5 adds matched-
+      budget caveat «advantage of Louvain disappears at matched cardinality».
+  weak_codes_robust_to_tuning:
+    condition: >
+      PASS D5_2.
+    consequence: >
+      Sprint 6 H10c PASS robust к no-code tuning. Thesis §3.6 holds.
+  weak_codes_tuning_artefact:
+    condition: >
+      NEGATIVE D5_2.
+    consequence: >
+      Sprint 6 H10c PASS было tuning artefact; thesis §3.6 переформулируется.
+
+multiple_comparisons:
+  primary_family:
+    sprint7_carryover: &sprint7_carryover
+      - sprint1_carryover
+      - sprint3_added
+      - sprint4_added
+      - sprint5_added
+      - sprint6_added
+      - sprint7_added
+    block_d_added:
+      - D1_1_sasrec_compat_real_vs_stats_only
+      - D1_2_sasrec_compat_real_vs_sasrec_only_catboost
+      - D1_3_sasrec_compat_real_vs_compat_permuted_user
+      - D1_4_sasrec_compat_real_vs_random_hash_item
+      - D2_1_a2_compat_content_within_train_only
+      - D2_2_a2_compat_louvain_within_train_only
+      - D2_3_a2_compat_n2v_within_train_only
+      - D2_4_a2_compat_flat_within_train_only
+      - D3_1_louvain_vs_content_hsk_matched_large
+      - D3_2_louvain_vs_content_hsk_matched_small
+      - D5_2_semantic_codes_bprmf_vs_tuned_no_code
+  family_size: 51
+  family_size_local_block_d: 11
+  exploratory_analyses_separate_correction: true
+  note: >
+    Block D reports two Holm corrections per primary test:
+    `p_adj_holm11` (local Block D, family of 11) is the operative
+    go/no-go. `p_adj_holm_prereg51` (cumulative) — transparency view,
+    mirrors the Sprint 5/6/7 dual-correction convention.
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.115 - 0.110 = +0.005"
+
+negative_definition: >
+  D1_* / D3_* / D5_2 reported NEGATIVE iff (mean delta ≤ 0) OR
+  (p_adj_holm11 > 0.05) OR (sign inconsistent across 3 seeds) OR
+  (n_paired < n_min). D2_* NEGATIVE iff |mean delta| > within_threshold
+  OR sign inconsistent. INCONCLUSIVE iff bootstrap CI half-width covers
+  zero AND p_adj > 0.05 (D1_* / D3_* / D5_2 only).
+
+exploratory:
+  - name: D1_M_sweep
+    note: >
+      D1 hypotheses pre-registered at M=1000. Additional M ∈ {100, 500,
+      5000} reported as exploratory (separate Holm-3 correction within M).
+      Used for thesis figure (NDCG@10 by variant × M, candidate_recall@M
+      curve).
+  - name: D1_full_test_sasrec_only_order
+    note: >
+      Variant `sasrec_only_order` evaluated additionally on full test
+      cohort (8428 users) — exploratory reference baseline для thesis
+      chart "SASRec-ID upper bound". No Wilcoxon (different cohort
+      from CatBoost variants).
+  - name: D3_random_hash_controls
+    note: >
+      D3_3 (Louvain ~1200 vs random_hash K1200) and D3_4 (content_HSK
+      ~575 vs random_hash K575) reported as exploratory secondary
+      controls (separate Holm-2 correction).
+  - name: D4_capacity_sweep_descriptive
+    note: >
+      D4 capacity sweep (flat K ∈ {128, 256, 512, 1024, 2048, 4096} +
+      PQ M-K combinations + CodeOnlyMF) reported as descriptive
+      capacity-frontier; D4_2 (PQ vs random_hash @ matched observed
+      cardinality) tested as exploratory single hypothesis.
+  - name: D5_1_sanity_tuned_vs_default
+    note: >
+      D5_1 (tuned_no_code ≥ default_no_code) reported as sanity check
+      (validation-driven tuning is expected to improve test NDCG@10);
+      not in primary family.
+
+frozen_artifacts:
+  splits_metadata: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  catboost_compat_real_seed42: d6566fd3fcf6bcfadf094aaaecab7de7a1e52e49cba311d1467fded00b409350
+  catboost_compat_real_seed43: 1fff14ea949a33c639afb2ce46dd2379e2180571310aa35fede110a2674e571e
+  catboost_compat_real_seed44: e6d98d7ca6f072f6c0db6c105308af95b988cbf26eb3147f1554ab8032fdd6e3
+  sasrec_id_test_vecs_seed42: TBD
+  sasrec_id_test_vecs_seed43: TBD
+  sasrec_id_test_vecs_seed44: TBD
+  sasrec_id_item_matrix_seed42: TBD
+  sasrec_id_item_matrix_seed43: TBD
+  sasrec_id_item_matrix_seed44: TBD
+  a2_hsk_compat_seed42: TBD
+  a2_hsk_compat_seed43: TBD
+  a2_hsk_compat_seed44: TBD
+  a2_louvain_compat_seed42: TBD
+  a2_louvain_compat_seed43: TBD
+  a2_louvain_compat_seed44: TBD
+  a2_n2v_compat_seed42: TBD
+  a2_n2v_compat_seed43: TBD
+  a2_n2v_compat_seed44: TBD
+  a2_flat_K1024_compat_seed42: TBD
+  a2_flat_K1024_compat_seed43: TBD
+  a2_flat_K1024_compat_seed44: TBD
+  hsk_B32_8_8_user_codes_seed42: TBD
+  hsk_B32_8_8_user_codes_seed43: TBD
+  hsk_B32_8_8_user_codes_seed44: TBD
+  hsk_B16_16_8_user_codes_seed42: TBD
+  hsk_B16_16_8_user_codes_seed43: TBD
+  hsk_B16_16_8_user_codes_seed44: TBD
+  louvain_res05_user_codes_seed42: TBD
+  louvain_res05_user_codes_seed43: TBD
+  louvain_res05_user_codes_seed44: TBD
+  flat_kmeans_K128_user_codes_seed42: TBD
+  flat_kmeans_K128_user_codes_seed43: TBD
+  flat_kmeans_K128_user_codes_seed44: TBD
+  flat_kmeans_K512_user_codes_seed42: TBD
+  flat_kmeans_K512_user_codes_seed43: TBD
+  flat_kmeans_K512_user_codes_seed44: TBD
+  flat_kmeans_K2048_user_codes_seed42: TBD
+  flat_kmeans_K2048_user_codes_seed43: TBD
+  flat_kmeans_K2048_user_codes_seed44: TBD
+
+sanity_controls:
+  - name: negative_control_treatment_vs_self
+    expected_p_min: 0.99
+    expected_delta_abs_max: 0.0001
+    note: >
+      For each Block D treatment, paired test of array vs itself →
+      p > 0.99, |Δ| < 0.0001. Harness sanity check.
+  - name: sasrec_score_feature_smoke
+    rule: >
+      InteractionFeatureBuilder.compute_for_pairs с active="sasrec_score"
+      на 100 случайных пар возвращает np.einsum("bd,bd->b",
+      z_users[u], item_matrix[i]) с tolerance 1e-5.
+    note: Defends against SASRec-score branch implementation bug.
+  - name: candidates_per_user_back_compat
+    rule: >
+      evaluate_catboost_ranker(candidates_per_user=None) на любом Sprint 2
+      saved/ run воспроизводит metrics.json с tolerance 1e-6.
+    note: Defends against eval_loop refactor breaking Sprint 2/3/5/6/7.
+  - name: a2_compat_listens_consistency
+    rule: >
+      build_compatibility_tables.py --source-splits train val
+      даёт count_g[g] == M[users(g)] @ S_item_real.sum() (table-side
+      counts equal per-user listens summed) на seed 42.
+    note: Defends against train+val concat lifting only one side.
+  - name: matched_budget_branching_lower_bound
+    rule: >
+      hskmeans_B32-8-8 / B16-16-8 builds дают nodes_per_level[-1] ≥ 800
+      на 3/3 seeds (sanity на cluster collapse).
+    note: Iterates branching if violated.
+
+wallclock_budget:
+  phase_0_spec_freeze: "≤ 30 min"
+  phase_d2_build_a2_compat: "≤ 20 min (12 builds)"
+  phase_d2_reranker: "≤ 1.5 h (24 runs)"
+  phase_d1_code_extensions: "≤ 3 h"
+  phase_d1_reranker: "≤ 5 h (108 runs, parallel)"
+  phase_d3_build_codes: "≤ 1 h (matched-budget HSK + Louvain)"
+  phase_d3_reranker: "≤ 1.5 h (24 runs)"
+  phase_d4_build_codes: "≤ 1.5 h (9 flat + 18 PQ user codes)"
+  phase_d4_reranker_codemf: "≤ 4 h (54 + 27 runs)"
+  phase_d5_bprmf_sweep: "≤ 3 h (18 runs, parallel 3-seed)"
+  phase_omega_stats_writeup: "≤ 3 h"
+  total: "≤ 22 h"
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-05-10"
+    summary: >
+      Initial pre-registration. Block D family-size 11 added on top of
+      sprint7.yaml@1.0.0 (size 40) → cumulative size 51. Five sub-blocks:
+      D1 SASRec-score reranker (priority 1, D1_1..4), D2 A2-compatible
+      compatibility (priority 1, D2_1..4 within-criterion), D3 matched-
+      budget GraphSID (priority 2, D3_1..2), D4 capacity sweep + PQ
+      structure (priority 2, exploratory only), D5 tuned weak BPRMF
+      (priority 3, D5_2 primary, D5_1 sanity). Reranker uses RAW HSK
+      levels (Sprint 6 sanity_inversion lock — preserved). SASRec
+      retraining out of scope. Block D builds NEW artefacts: TBD freeze
+      in v1.0.1 after each phase build. Wallclock budget ≤ 22 h.

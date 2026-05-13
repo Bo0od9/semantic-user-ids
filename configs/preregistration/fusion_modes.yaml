@@ -1,0 +1,431 @@
+
+version: "1.0.1"
+created_at_utc: "2026-05-13"
+extends: "fusion_wd_fix.yaml@1.0.1"
+
+hypotheses:
+  - id: H_S3_film_1_real_vs_permuted
+    text: >
+      Fusion §3.1 (RQ-VAE D=4 K=256 learnable codes, SASRec-ID frozen
+      backbone, code_weight_decay=0.0) с fusion_mode=film даёт Δ NDCG@10
+      ≥ +0.003 vs Fusion §3.1 permuted (same backbone, same fusion_mode=
+      film, code_weight_decay=0.0) на test split, paired Wilcoxon
+      p_adj_holm4 < 0.05, sign 3/3, n_paired ≥ 8428. Тестирует, несёт ли
+      код substantive signal при FiLM-моделяции (h*(1+scale)+shift).
+  - id: H_S3_film_2_real_vs_sasrec_id
+    text: >
+      Fusion §3.1 real (fusion_mode=film, code_weight_decay=0.0) даёт
+      Δ NDCG@10 ≥ +0.003 vs SASRec-ID baseline (per-user paired, тот же
+      seed) на test, p_adj_holm4 < 0.05, sign 3/3, n_paired ≥ 8428.
+      Сильная версия §3.1 claim под FiLM-головой: коды действительно
+      добавляют качество поверх id-backbone.
+  - id: H_S3_gated_1_real_vs_permuted
+    text: >
+      Fusion §3.1 (substrate как выше) с fusion_mode=gated даёт
+      Δ NDCG@10 ≥ +0.003 vs Fusion §3.1 permuted (same backbone, same
+      fusion_mode=gated, code_weight_decay=0.0) на test, paired Wilcoxon
+      p_adj_holm4 < 0.05, sign 3/3, n_paired ≥ 8428. Тестирует код-сигнал
+      под per-position sigmoid-гейтом (h + gate(h, code_vec) *
+      code_proj(code_vec)).
+  - id: H_S3_gated_2_real_vs_sasrec_id
+    text: >
+      Fusion §3.1 real (fusion_mode=gated, code_weight_decay=0.0) даёт
+      Δ NDCG@10 ≥ +0.003 vs SASRec-ID baseline (per-user paired, тот же
+      seed) на test, p_adj_holm4 < 0.05, sign 3/3, n_paired ≥ 8428.
+  - id: H_S3_sanity_warm_start_invariance
+    family: sanity_descriptive
+    text: >
+      Для каждого new run в Sprint Fusion-Modes (12 runs всего) до первого
+      optimizer.step() fused output совпадает с SASRec-ID output до 1e-5
+      (per-user max |Δ| < 1e-5 на батче валидации). Descriptive only, no
+      Wilcoxon. Уже покрыто unit-тестом
+      `test_fusion_warm_start_equals_sasrec_all_modes` для film / gated;
+      runtime-проверка дублирует это на реальном substrate как защиту от
+      случайного config-override (например, warm_start=False через CLI).
+
+reference:
+  full_catalog_sasrec_id_ndcg10:
+    seed_42: 0.18957722187042236
+    seed_43: 0.19146941602230072
+    seed_44: 0.18532912433147430
+    mean: 0.18879
+    std: 0.00251
+    note: H_S3_film_2 / H_S3_gated_2 baseline (унаследовано из fusion_wd_fix).
+  sprint_wd_fix_codewd0_real_ndcg10_test:
+    seed_42: null
+    seed_43: null
+    seed_44: null
+    mean: 0.18824
+    cohort_size: 8428
+    note: >
+      Residual-add baseline под одинаковой Stage-2 substrate (code_wd=0.0).
+      Sprint Fusion-Modes НЕ paires против этого числа, но retro-comparison
+      в findings.md покажет, насколько film / gated отличаются от
+      residual-add при идентичном substrate (archi­tecture-only effect).
+  sprint_wd_fix_codewd0_permuted_ndcg10_test:
+    mean: 0.18686
+    cohort_size: 8428
+
+seeds: [42, 43, 44]
+
+splits:
+  primary: test
+  secondary_descriptive: val
+
+metrics:
+  primary:
+    - NDCG@10
+  secondary:
+    - Recall@10
+    - HitRate@10
+  k: 10
+
+substrate:
+  sasrec_backbone:
+    run: sasrec_id_seed{seed}
+    lock: true
+    note: Frozen Sprint 1 SASRec-ID checkpoint (SHA256 в fusion_wd_fix.yaml).
+  user_codes:
+    run: rqvae_D4_K256_seed{seed}
+    bits: 32
+    hierarchical: true
+    note: >
+      Identical to Sprint Fusion-WD-Fix substrate — RQ-VAE D=4 K=256
+      learnable codes через configs/fusion_3_1_film.yaml /
+      fusion_3_1_gated.yaml model.code_source.kind=learnable D=4 K=256.
+  item_codes_lock: true
+  permuted_codes:
+    permute_seed: ${trainer.seed}
+    convention: row_shuffle_per_split
+    note: Bit-identical permutation seeds → fair retro-comparison с Sprint 1 / wd_fix.
+
+trainer_setup:
+  framework: FusionTrainer
+  optimizer: adam_two_param_groups
+  cfg_weight_decay: 1.0e-2
+  code_weight_decay: 0.0
+  warm_start: true
+  epochs: 20
+  lr: 1.0e-3
+  batch_size: 256
+  early_stopping_patience: 3
+  tuning_metric: ndcg@10
+  init_temperature: 0.05
+
+method_pairs:
+  RS3_film_1_real_vs_permuted:
+    treatment: fusion_3_1_film_real_seed{42,43,44}
+    baseline: fusion_3_1_film_permuted_seed{42,43,44}
+    source: saved/fusion_3_1_film_*_seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+    pair_key: uid
+  RS3_film_2_real_vs_sasrec_id:
+    treatment: fusion_3_1_film_real_seed{42,43,44}
+    baseline: sasrec_id_seed{42,43,44}
+    source_treatment: saved/fusion_3_1_film_real_seed{42,43,44}/per_user.parquet
+    source_baseline: saved/sasrec_id_seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+    pair_key: uid
+  RS3_gated_1_real_vs_permuted:
+    treatment: fusion_3_1_gated_real_seed{42,43,44}
+    baseline: fusion_3_1_gated_permuted_seed{42,43,44}
+    source: saved/fusion_3_1_gated_*_seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+    pair_key: uid
+  RS3_gated_2_real_vs_sasrec_id:
+    treatment: fusion_3_1_gated_real_seed{42,43,44}
+    baseline: sasrec_id_seed{42,43,44}
+    source_treatment: saved/fusion_3_1_gated_real_seed{42,43,44}/per_user.parquet
+    source_baseline: saved/sasrec_id_seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+    pair_key: uid
+
+run_plan:
+  - name: fusion_3_1_film_real_seed42
+    config: fusion_3_1_film
+    overrides: { trainer.seed: 42, codes_variant: real }
+  - name: fusion_3_1_film_real_seed43
+    config: fusion_3_1_film
+    overrides: { trainer.seed: 43, codes_variant: real }
+  - name: fusion_3_1_film_real_seed44
+    config: fusion_3_1_film
+    overrides: { trainer.seed: 44, codes_variant: real }
+  - name: fusion_3_1_film_permuted_seed42
+    config: fusion_3_1_film
+    overrides: { trainer.seed: 42, codes_variant: permuted }
+  - name: fusion_3_1_film_permuted_seed43
+    config: fusion_3_1_film
+    overrides: { trainer.seed: 43, codes_variant: permuted }
+  - name: fusion_3_1_film_permuted_seed44
+    config: fusion_3_1_film
+    overrides: { trainer.seed: 44, codes_variant: permuted }
+  - name: fusion_3_1_gated_real_seed42
+    config: fusion_3_1_gated
+    overrides: { trainer.seed: 42, codes_variant: real }
+  - name: fusion_3_1_gated_real_seed43
+    config: fusion_3_1_gated
+    overrides: { trainer.seed: 43, codes_variant: real }
+  - name: fusion_3_1_gated_real_seed44
+    config: fusion_3_1_gated
+    overrides: { trainer.seed: 44, codes_variant: real }
+  - name: fusion_3_1_gated_permuted_seed42
+    config: fusion_3_1_gated
+    overrides: { trainer.seed: 42, codes_variant: permuted }
+  - name: fusion_3_1_gated_permuted_seed43
+    config: fusion_3_1_gated
+    overrides: { trainer.seed: 43, codes_variant: permuted }
+  - name: fusion_3_1_gated_permuted_seed44
+    config: fusion_3_1_gated
+    overrides: { trainer.seed: 44, codes_variant: permuted }
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+  note: >
+    Local Sprint Fusion-Modes family size = 4 (H_S3_film_1/2, H_S3_gated_1/2).
+    Cumulative Holm correction (Sprint 1-7 + Sprint Fusion-WD-Fix + Sprint
+    Fusion-Modes) — transparency view, family size 46 (`p_adj_holm_prereg46`).
+    Operative go/no-go decision использует local `p_adj_holm4`. Sanity
+    H_S3_sanity_warm_start_invariance — descriptive, без Holm.
+
+decision_rules:
+  H_S3_film_1_real_vs_permuted:
+    method_pair: RS3_film_1_real_vs_permuted
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S3_film_2_real_vs_sasrec_id:
+    method_pair: RS3_film_2_real_vs_sasrec_id
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S3_gated_1_real_vs_permuted:
+    method_pair: RS3_gated_1_real_vs_permuted
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S3_gated_2_real_vs_sasrec_id:
+    method_pair: RS3_gated_2_real_vs_sasrec_id
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S3_sanity_warm_start_invariance:
+    descriptive_only: true
+    rule: "max |fused − sasrec_hidden| < 1.0e-5 на batch валидации до первого optimizer.step() для всех 12 runs"
+
+headline_decision:
+  modes_winner_overturns_3_1:
+    condition: >
+      (PASS H_S3_film_1 AND PASS H_S3_film_2) OR
+      (PASS H_S3_gated_1 AND PASS H_S3_gated_2)
+    consequence: >
+      §3.1 negative-результат Sprint 1 признаётся архитектурным артефактом
+      residual-add головы. Обновить project_stage_3_1_findings + добавить
+      явный pointer на winning fusion_mode. В дипломе §3.1 переписать в
+      positive с caveat-историей (Sprint 1 residual_add negative → Sprint
+      Fusion-WD-Fix снял wd-аттрактор, но §3.1 negative persisted → Sprint
+      Fusion-Modes показал PASS на <film|gated>). Triggers §3.3 capacity
+      sweep (D, K) на winning fusion_mode.
+  modes_signal_no_uplift:
+    condition: >
+      (PASS H_S3_film_1 AND NEGATIVE H_S3_film_2) OR
+      (PASS H_S3_gated_1 AND NEGATIVE H_S3_gated_2)
+    consequence: >
+      На одном из новых режимов real > permuted, но real < SASRec-ID. Коды
+      несут больше информации, чем выбивает residual_add, но архитектура
+      всё равно не побеждает чистый id-backbone. §3.1 closure пересматри­
+      вается как «слабая positive»: добавить в дипломе caveat о
+      fusion-mode-dependent signal, но не менять headline на uplift.
+  modes_negative_confirms_3_1:
+    condition: >
+      NEGATIVE H_S3_film_1 AND NEGATIVE H_S3_film_2 AND
+      NEGATIVE H_S3_gated_1 AND NEGATIVE H_S3_gated_2
+    consequence: >
+      Все три головы (residual_add из Sprint Fusion-WD-Fix + film + gated)
+      дают negative результат на одинаковом substrate. §3.1 negative
+      закрепляется как architecture-agnostic substantive. project_stage_3
+      _1_findings обновляется: добавить cross-link на Sprint Fusion-Modes
+      как «independent architectural replication». Stage 3 fix_instruction
+      считается closed без дополнительных вариаций головы.
+  diagnostic_failure:
+    condition: NEGATIVE H_S3_sanity_warm_start_invariance
+    consequence: >
+      Хотя бы один run нарушает warm-start invariance (fused != sasrec_h
+      до первого optimizer.step()). Что-то в config / model construction
+      сломано — пересмотреть FusionModel.__init__ и unit-тесты
+      `test_fusion_warm_start_equals_sasrec_all_modes` ДО интерпретации
+      primary гипотез. Headline decision blocked.
+  inconclusive:
+    condition: >
+      bootstrap_ci_half_width_covers_zero(any of H_S3_film_1, H_S3_film_2,
+      H_S3_gated_1, H_S3_gated_2)
+    consequence: >
+      Запросить seed 45, 46 для соответствующего fusion_mode (расширение
+      до 5 seeds). Decision deferred.
+
+multiple_comparisons:
+  primary_family:
+    inherited_from_fusion_wd_fix: 42
+    fusion_modes_added:
+      - H_S3_film_1_real_vs_permuted
+      - H_S3_film_2_real_vs_sasrec_id
+      - H_S3_gated_1_real_vs_permuted
+      - H_S3_gated_2_real_vs_sasrec_id
+  family_size: 46
+  family_size_local_sprint_fusion_modes: 4
+  exploratory_analyses_separate_correction: true
+  note: >
+    Local family size 4 — operative go/no-go (`p_adj_holm4`). Cumulative
+    Holm-46 — transparency. Sanity H_S3_sanity_warm_start_invariance не
+    входит в family (descriptive).
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.192 - 0.189 = +0.003"
+
+negative_definition: >
+  H_S3_film_1 / H_S3_film_2 / H_S3_gated_1 / H_S3_gated_2 reported NEGATIVE
+  iff (mean delta ≤ 0) OR (p_adj_holm4 > 0.05) OR (sign inconsistent across
+  3 seeds) OR (n_paired < 5000). H_S3_sanity_warm_start_invariance NEGATIVE
+  iff хотя бы один из 12 runs нарушает |fused − sasrec_h| < 1e-5.
+  INCONCLUSIVE iff bootstrap CI half-width covers zero AND p_adj > 0.05.
+
+exploratory:
+  - name: fusion_modes_per_user_uplift_distribution
+    note: >
+      Per-user histogram Δ NDCG@10 (treatment − sasrec_id) на test, mean
+      ± std, decile breakdown, для каждого из film / gated. Descriptive,
+      для §3.1 plot в дипломе.
+  - name: fusion_modes_architecture_only_retro_comparison
+    note: >
+      Retro-сравнение film / gated mean NDCG@10 на test vs Sprint Fusion-
+      WD-Fix codewd0 residual-add mean. Один substrate (RQ-VAE D=4 K=256,
+      code_wd=0.0), три головы → чистый architecture-only effect. Не
+      входит в primary family (Sprint Fusion-WD-Fix runs frozen, не
+      paires формально в новых hypotheses), reports как descriptive
+      Δ ± std в findings.md.
+  - name: film_scale_shift_norm_traces
+    note: >
+      W&B `fusion/film_scale_w_norm`, `fusion/film_shift_w_norm` траектория
+      по шагам обучения для film runs. Подтверждает, что FiLM-параметры
+      действительно выходят из zero-init состояния (analog для Стадии 1
+      diagnostic'а). Опционально требует расширения trainer._fusion_
+      diagnostics на mode-specific нормы; descriptive only.
+  - name: gate_activation_distribution
+    note: >
+      Per-position распределение gate ∈ (0, 1) на eval-батче для gated
+      runs (mean, median, IQR). Показывает, насколько модель реально
+      открывает gate (вблизи 0.5 → нейтрально, скос к 0 → код игнорируется,
+      скос к 1 → код фактически как residual_add). Descriptive only.
+
+frozen_artifacts_inherited_from: "fusion_wd_fix.yaml@1.0.1"
+frozen_artifacts:
+  fusion_3_1_film_real_seed42:      ca003957d7229a90b263a557f0a2a7370e72cd28f479f2994d3408b791a319a4
+  fusion_3_1_film_real_seed43:      d80bd246bdb22949dfe47035ab742bb4ee62b7732cf96bd8668703aaa0cc1ee8
+  fusion_3_1_film_real_seed44:      ee94d8352efa53321f4cfc8895d36da981cbf66bcd328ed9de83f693ea496695
+  fusion_3_1_film_permuted_seed42:  e8c1336764aba22b00600ae2cf747c39d026e47d3f8fb824f590250624feb45c
+  fusion_3_1_film_permuted_seed43:  76ee02f723a45e286e27b7da63e34bd7e3b205262e14e18acb75898c0dfaeea2
+  fusion_3_1_film_permuted_seed44:  341caa46f03f8f37ccc4aee5db7371f4248ea12750e7251c9361b58b5c604a0c
+  fusion_3_1_gated_real_seed42:     a37b8f60ac810e444f0ae35c62ad6c790f12befc116a93e7874b0f9735fe1f2e
+  fusion_3_1_gated_real_seed43:     fa03df0b115c2fd3465ac87c6c94e1c1cc02999f77850649edd5269e80c82f4e
+  fusion_3_1_gated_real_seed44:     90d5d216a512183f85d909eff5a2fdafc224e15cf22996e73038f426645edf6c
+  fusion_3_1_gated_permuted_seed42: ae401331240541c3e87856c7c5ec37f90e0010aa4548c060cb7b44b090c2bfe2
+  fusion_3_1_gated_permuted_seed43: 16531ed794b04d8b516d2bdc20e1091d1bfe2e4d497a00901c4ed026bbd093c4
+  fusion_3_1_gated_permuted_seed44: 2550ffcc97fc6fc1a551cffb4fc22f857cd5d9c18cb5c26e082002e97c4d8a46
+
+sanity_controls:
+  - name: warm_start_invariant_all_modes
+    rule: >
+      Для fusion_mode ∈ {residual_add, film, gated} до первого
+      optimizer.step() (после FusionModel.__init__ с warm_start=True)
+      fused output совпадает с SASRec-ID output до 1e-5. Покрыто
+      tests/test_fusion.py::test_fusion_warm_start_equals_sasrec_all_modes.
+    note: Защита от регрессий в FusionModel.__init__ zero-init для film/gated.
+  - name: fusion_mode_dispatch_correctness
+    rule: >
+      Для каждого run в run_plan saved/<run>/config.yaml содержит
+      model.fusion_mode равный режиму из имени run (film / gated).
+      Защита от случайного дефолта residual_add при misconfig.
+  - name: param_groups_structure
+    rule: >
+      len(trainer.optimizer.param_groups) == 2;
+      groups[0].weight_decay == 0.0 (code group);
+      groups[1].weight_decay == 0.0 (other group, log_tau).
+      Унаследовано от Sprint Fusion-WD-Fix (Stage-2 fix).
+  - name: code_proj_frozen_in_film
+    rule: >
+      Для всех 6 film runs после fit ||code_proj.weight||_F < 1e-9
+      и code_proj.weight.requires_grad == False. FiLM-голова получает
+      signal только через film_scale / film_shift; code_proj в этом
+      режиме заморожен (см. FusionModel.__init__).
+  - name: head_state_dict_roundtrip_all_modes
+    rule: >
+      После _checkpoint("model_best.pth") + мутации параметров +
+      _load_checkpoint("model_best.pth") head_state_dict совпадает
+      побитово. Покрыто tests/test_fusion.py::
+      test_fusion_checkpoint_roundtrip_restores_head[fusion_mode].
+    note: Защита от early-stopping bug в film / gated (Стадия 3 fix).
+  - name: negative_control_treatment_vs_self
+    expected_p_min: 0.99
+    expected_delta_abs_max: 0.0001
+    note: Для каждого primary test paired self-comparison.
+  - name: cohort_n_paired_eq_8428
+    rule: >
+      Количество paired test users в каждой method_pair совпадает с
+      Sprint 1 / Sprint Fusion-WD-Fix (n_paired == 8428 ± 0). Защита от
+      silent drop по uid-mismatch.
+  - name: frozen_sasrec_backbone_unchanged
+    rule: >
+      После fusion fit SHA256 of model.sasrec.state_dict() bit-for-bit
+      идентичен SHA256 saved/sasrec_id_seed{seed}/model_best.pth.
+      Защита от случайной mutation frozen backbone.
+
+wallclock_budget:
+  phase_1_film_runs: "≤ 2.5 h (6 runs × ~25 min, film имеет 2× больше head params чем residual_add)"
+  phase_2_gated_runs: "≤ 2.5 h (6 runs × ~25 min, gated имеет gate_proj((d+d_code)→d))"
+  phase_3_stats_bootstrap: "≤ 30 min"
+  phase_4_writeup_findings_md: "≤ 30 min"
+  total: "≤ 6 h"
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-05-13"
+    summary: >
+      Initial pre-registration. Sprint Fusion-Modes — architecture-only
+      re-run §3.1 после Стадии 3 фикса (`docs/fix_instruction.md`). Local
+      family size 4 (H_S3_film_{1,2}, H_S3_gated_{1,2}) + descriptive
+      sanity H_S3_sanity_warm_start_invariance. Cumulative Holm-46 на top
+      of fusion_wd_fix.yaml@1.0.1. Substrate locked = identical to Sprint
+      Fusion-WD-Fix treatment (RQ-VAE D=4 K=256 learnable codes, frozen
+      SASRec-ID seeds 42/43/44, code_weight_decay=0.0). 12 new runs (2
+      modes × 2 variants × 3 seeds). Old Sprint 1 / Sprint Fusion-WD-Fix
+      runs не перезаписываются (derivative configs изолируют run_name
+      через явный `_film_` / `_gated_` префикс).
+  - version: "1.0.1"
+    date: "2026-05-13"
+    summary: >
+      Phase 1-4 complete. SHA256 заполнены для 12 новых runs (см. блок
+      frozen_artifacts). Empirical results (`results/stats_fusion_modes.csv`,
+      `results/fusion_modes_decisions.csv`):
+        - H_S3_film_1  (real vs permuted):   Δ=+0.000916, p_adj_holm4=1.97e-3, NEGATIVE (<thr)
+        - H_S3_film_2  (real vs SASRec-ID):  Δ=-0.003463, p_adj_holm4=3.93e-49, NEGATIVE
+        - H_S3_gated_1 (real vs permuted):   Δ=+0.001022, p_adj_holm4=1.30e-4, NEGATIVE (<thr)
+        - H_S3_gated_2 (real vs SASRec-ID):  Δ=-0.003047, p_adj_holm4=3.50e-31, NEGATIVE
+      Headline: `modes_negative_confirms_3_1` — все 4 NEG, §3.1 negative
+      закрепляется как architecture-agnostic substantive (residual_add из
+      Sprint Fusion-WD-Fix + film + gated дают однотипный результат:
+      signif. но малый positive vs permuted, signif. negative vs SASRec-ID;
+      film и gated slightly worse чем residual_add). Stage 3 fix_instruction
+      considered closed без дополнительных вариаций fusion-головы.
+      Findings doc: `docs/sprint_fusion_modes_findings.md`.

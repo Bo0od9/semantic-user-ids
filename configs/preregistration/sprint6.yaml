@@ -1,0 +1,547 @@
+
+version: "1.0.1"
+created_at_utc: "2026-05-06"
+extends: "sprint5.yaml@1.0.0"
+
+hypotheses:
+  - id: H9a_catboost_prefix_vs_raw
+    text: >
+      CatBoost compat reranker preset compat_strong_prefix (compat lookup
+      via prefix-tokens, content substrate) даёт Δ NDCG@10 ≥ +0.005 vs
+      Sprint 2 baseline compat_strong / compat_real (raw levels) на test,
+      p_adj_holm10 < 0.05, sign 3/3, n=1500.
+  - id: H9b_catboost_prefix_vs_permuted
+    text: >
+      CatBoost preset compat_strong_prefix_real > compat_strong_prefix
+      _permuted_user (uid-stable перестановка кодов перед prefix-encoding),
+      Δ NDCG@10 ≥ +0.005, p_adj_holm10 < 0.05, sign 3/3, n=1500.
+  - id: H10a_codemf_prefix_vs_raw
+    text: >
+      CodeOnlyMF (code_kind=prefix_tokens, content substrate) даёт
+      Δ NDCG@10 ≥ +0.003 vs Sprint 1 baseline codemf_3_7_seed{seed}
+      (code_kind=learnable, raw levels) на test, p_adj_holm10 < 0.05,
+      sign 3/3, n≥5000.
+  - id: H10b_codemf_prefix_vs_permuted
+    text: >
+      CodeOnlyMF prefix_real > CodeOnlyMF prefix_permuted (uid-stable),
+      Δ NDCG@10 ≥ +0.005, p_adj_holm10 < 0.05, sign 3/3, n≥5000.
+  - id: H10c_bprmf_prefix_vs_raw
+    text: >
+      BPRMF + code_kind=prefix_tokens даёт Δ NDCG@10 ≥ +0.003 vs
+      BPRMF + code_kind=learnable (Sprint 1 weak baseline) на test,
+      p_adj_holm10 < 0.05, sign 3/3, n≥5000.
+  - id: H11a_catboost_adaptive_vs_fixed
+    text: >
+      CatBoost preset compat_adaptive (rule-based depth selector D2 +
+      reliability features над raw compat lookup, frozen-on-val
+      thresholds) даёт Δ NDCG@10 ≥ +0.005 vs Sprint 2 baseline
+      compat_strong / compat_real на test, p_adj_holm10 < 0.05, sign 3/3,
+      n=1500.
+  - id: H11b_catboost_adaptive_vs_permuted
+    text: >
+      CatBoost compat_adaptive_real > compat_adaptive_permuted_user,
+      Δ NDCG@10 ≥ +0.005, p_adj_holm10 < 0.05, sign 3/3, n=1500.
+  - id: H11c_hsk_retrieval_adaptive_vs_fixed
+    text: >
+      HSK prefix retrieval с adaptive-depth (best (T_users, T_distinct)
+      на val, frozen на test) даёт Δ NDCG@10 ≥ +0.003 vs Sprint 1 best
+      fixed hsk_prefix3_distinct_real на test, p_adj_holm10 < 0.05,
+      sign 3/3, n≥5000.
+  - id: H12a_sasrec_gated_prefix_vs_id_baseline
+    text: >
+      SASRec с gated prefix branch (h_final = h_id + gate(u) * h_prefix,
+      где h_prefix = Σ_l E_prefix_l[(c_1..c_l)], gate features =
+      reliability) даёт Δ NDCG@10 ≥ +0.003 vs Sprint 1 baseline
+      SASRec-ID (без кодов) на test, p_adj_holm10 < 0.05, sign 3/3,
+      n=8428.
+  - id: H12b_sasrec_gated_prefix_vs_permuted
+    text: >
+      SASRec gated prefix real > SASRec gated prefix permuted (uid-stable
+      перестановка кодов перед prefix-encoding), Δ NDCG@10 ≥ +0.005,
+      p_adj_holm10 < 0.05, sign 3/3, n=8428.
+
+reference:
+  full_catalog_sasrec_id_ndcg10:
+    seed_42: 0.18957722187042236
+    seed_43: 0.19146941602230072
+    seed_44: 0.1853291243314743
+    mean: 0.18879
+    std: 0.00251
+  sprint2_compat_reranker_ndcg10_mean_test:
+    compat_real: 0.10980
+    stats_only: 0.06342
+    delta: 0.04638
+    cohort_size: 1500
+    note: >
+      Sprint 6 H9a/H11a baseline. Per-user paired comparison against
+      saved/catboost_compat_compat_strong_compat_real_seed*/per_user_at10.npz.
+  sprint1_codemf_ndcg10_mean_test:
+    code_kind_learnable: TBD
+    cohort_size: 8428
+    note: Sprint 6 H10a baseline.
+  sprint1_bprmf_ndcg10_mean_test:
+    code_kind_learnable: TBD
+    cohort_size: 8428
+    note: Sprint 6 H10c baseline.
+  sprint1_hsk_retrieval_ndcg10_mean_test:
+    prefix3_distinct_real: TBD
+    cohort_size: 8428
+    note: Sprint 6 H11c baseline.
+  sprint1_sasrec_id_ndcg10_mean_test:
+    sasrec_id: 0.18879
+    cohort_size: 8428
+    note: >
+      Sprint 6 H12a baseline. Per-user paired comparison against
+      saved/sasrec_id_seed*/per_user_at10.npz (full-catalog scoring).
+
+seeds: [42, 43, 44]
+
+splits:
+  primary: test
+  secondary_descriptive: val
+
+metrics:
+  primary:
+    - NDCG@10
+  secondary:
+    - Recall@10
+    - HitRate@10
+  k: 10
+
+substrate:
+  user_codes_run: hskmeans_B16-8-8_m5_seed{seed}
+  item_codes_run: hsk_content_B16-8-8_m5_seed{seed}
+  raw_compat_run: hsk_user_x_hsk_item_seed{seed}
+  prefix_vocab_root: artifacts/prefix_vocab/seed{seed}
+  note: >
+    Sprint 5 closed substrate question; Sprint 6 fixes content-HSK.
+    Sprint 6 reuses Sprint 2 raw compat tables (hsk_user_x_hsk_item_seed*)
+    because HSK codes are already dense factor-encoded prefixes — building
+    a parallel prefix-compat table would yield isomorphic compat values.
+
+prefix_tokens:
+  branching: [16, 8, 8]
+  depth: 3
+  vocab_strategy: train_only
+  oov_token: "<UNK_lN>"
+  oov_max_rate: 0.05
+  encoding:
+    user_columns: [u_prefix_L1, u_prefix_L2, u_prefix_L3]
+    item_columns: [i_prefix_L1, i_prefix_L2, i_prefix_L3]
+  catboost:
+    treat_as_categorical: true
+  weak_models:
+    code_kind: prefix_tokens
+    embedding_class: _LearnablePrefixSum
+    init_range: 0.02
+
+adaptive_depth:
+  reliability_features:
+    - history_len
+    - prefix_group_size_du
+    - prefix_distinct_users_du
+    - prefix_entropy_items_du
+  rule:
+    description: |
+      Per (user, item) pair, depth pair (du, di) chosen via:
+      if prefix_group_size(u, du=3) >= T_users and
+         prefix_distinct_users(u, du=3) >= T_distinct and
+         prefix_entropy_items(u, du=3) <= entropy_max:
+          du = 3
+      elif prefix_group_size(u, du=2) >= T_users and ...:
+          du = 2
+      else:
+          du = 1
+      Same selector applied symmetrically on item side (T_users → T_items_pop).
+  sweep_grid:
+    T_users: [10, 20, 50, 100]
+    T_distinct: [5, 10, 20]
+    entropy_max: [q50, q75]
+  freeze_protocol:
+    on_split: val
+    metric_for_selection: NDCG@10
+    output_yaml_key: adaptive_depth_frozen
+    bump_version: "1.0.2"
+adaptive_depth_frozen:
+  T_users: TBD
+  T_distinct: TBD
+  entropy_max: TBD
+  note: >
+    Filled after Phase 3a val-sweep. Until v1.0.2 patch, test reporting
+    is forbidden (assertion in scripts/run_adaptive_compat_reranker.py).
+
+method_pairs:
+  R9a_catboost_prefix_vs_raw:
+    treatment: catboost_compat_compat_strong_prefix_real
+    baseline: catboost_compat_compat_strong_compat_real
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R9b_catboost_prefix_vs_permuted:
+    treatment: catboost_compat_compat_strong_prefix_real
+    baseline: catboost_compat_compat_strong_prefix_permuted_user
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R10a_codemf_prefix_vs_raw:
+    treatment: codemf_prefix_real_seed{42,43,44}
+    baseline: codemf_3_7_seed{42,43,44}
+    source: saved/codemf_*/per_user_at10.npz
+    cohort_size: 8428
+  R10b_codemf_prefix_vs_permuted:
+    treatment: codemf_prefix_real_seed{42,43,44}
+    baseline: codemf_prefix_permuted_seed{42,43,44}
+    source: saved/codemf_*/per_user_at10.npz
+    cohort_size: 8428
+  R10c_bprmf_prefix_vs_raw:
+    treatment: weak_bpr_prefix_real_seed{42,43,44}
+    baseline: weak_bpr_learnable_seed{42,43,44}
+    source: saved/weak_*/per_user_at10.npz
+    cohort_size: 8428
+  R11a_catboost_adaptive_vs_fixed:
+    treatment: catboost_compat_compat_adaptive_real
+    baseline: catboost_compat_compat_strong_compat_real
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R11b_catboost_adaptive_vs_permuted:
+    treatment: catboost_compat_compat_adaptive_real
+    baseline: catboost_compat_compat_adaptive_permuted_user
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R11c_hsk_retrieval_adaptive_vs_fixed:
+    treatment: adaptive_prefix_real_seed{42,43,44}
+    baseline: hskmeans_distinct_real_seed{42,43,44}_prefix3
+    source: research/hskmeans/saved/{adaptive_prefix,hskmeans}_*_seed*/per_user.parquet
+    cohort_size: 8428
+  R12a_sasrec_gated_prefix_vs_id_baseline:
+    treatment: sasrec_gated_prefix_real_seed{42,43,44}
+    baseline: sasrec_id_seed{42,43,44}
+    source: saved/sasrec_*_seed*/per_user_at10.npz
+    cohort_size: 8428
+  R12b_sasrec_gated_prefix_vs_permuted:
+    treatment: sasrec_gated_prefix_real_seed{42,43,44}
+    baseline: sasrec_gated_prefix_permuted_seed{42,43,44}
+    source: saved/sasrec_*_seed*/per_user_at10.npz
+    cohort_size: 8428
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+  note: >
+    Sprint 6 mirrors Sprint 2/3/4/5 protocol. For each primary test:
+    per-user metric averaged across seeds 42/43/44, paired Wilcoxon
+    signed-rank, Holm correction over the family of 10 (local) and
+    cumulatively over 32 (extends sprint5 family of 22).
+
+decision_rules:
+  H9a_catboost_prefix_vs_raw:
+    method_pair: R9a_catboost_prefix_vs_raw
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H9b_catboost_prefix_vs_permuted:
+    method_pair: R9b_catboost_prefix_vs_permuted
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H10a_codemf_prefix_vs_raw:
+    method_pair: R10a_codemf_prefix_vs_raw
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H10b_codemf_prefix_vs_permuted:
+    method_pair: R10b_codemf_prefix_vs_permuted
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H10c_bprmf_prefix_vs_raw:
+    method_pair: R10c_bprmf_prefix_vs_raw
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H11a_catboost_adaptive_vs_fixed:
+    method_pair: R11a_catboost_adaptive_vs_fixed
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H11b_catboost_adaptive_vs_permuted:
+    method_pair: R11b_catboost_adaptive_vs_permuted
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H11c_hsk_retrieval_adaptive_vs_fixed:
+    method_pair: R11c_hsk_retrieval_adaptive_vs_fixed
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H12a_sasrec_gated_prefix_vs_id_baseline:
+    method_pair: R12a_sasrec_gated_prefix_vs_id_baseline
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H12b_sasrec_gated_prefix_vs_permuted:
+    method_pair: R12b_sasrec_gated_prefix_vs_permuted
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+
+headline_decision:
+  sasrec_prefix_works:
+    condition: >
+      PASS H12a — SASRec gated prefix branch beats Sprint 1 SASRec-ID
+      baseline. Это центральный positive Sprint 6.
+    consequence: >
+      Старый Sprint 1 §3.1 negative переинтерпретируется как
+      raw-level fusion negative. Prefix-параметризация спасает
+      SASRec fusion. Триггерится exploratory SASRec gate ablations.
+  prefix_works_cheap_only:
+    condition: >
+      PASS H9a AND (PASS H10a OR PASS H10c) AND NEGATIVE H12a —
+      prefix работает в дешёвых моделях, но не масштабируется на
+      сильный SASRec.
+    consequence: >
+      Документировать как «prefix-параметризация — feature, не
+      replacement». Trade-off head-memorization vs prefix-generalization.
+  adaptive_depth_works:
+    condition: >
+      PASS H11a OR PASS H11c — adaptive-depth даёт прирост над fixed.
+    consequence: >
+      Adaptive-depth claim ВКЛЮЧАЕТСЯ в диплом. Триггерится exploratory
+      D3 learned selector.
+  prefix_closed:
+    condition: >
+      NEGATIVE H9a AND NEGATIVE H10a AND NEGATIVE H10c AND NEGATIVE H12a
+      — prefix не работает ни в одной модели.
+    consequence: >
+      Block C+E закрывается полностью (плана §11.3). Sprint 6 headline =
+      «prefix-параметризация не помогает».
+  adaptive_closed:
+    condition: >
+      NEGATIVE H11a AND NEGATIVE H11c — adaptive-depth не работает.
+    consequence: >
+      Block D остаётся как diagnostic, не как main result (плана §11.4).
+      D3 не триггерится.
+  sanity_broken:
+    condition: >
+      NEGATIVE H9b OR NEGATIVE H10b OR NEGATIVE H11b OR NEGATIVE H12b —
+      prefix-feature не отличает real от permuted.
+    consequence: >
+      Halt Sprint 6 primary family; диагностика prefix-vocabulary
+      builder. Не публиковать prefix results.
+
+multiple_comparisons:
+  primary_family:
+    sprint1_carryover:
+      - H1_compat_reranker__real_vs_permuted_user
+      - H1_compat_reranker__real_vs_permuted_item
+      - H1_compat_reranker__real_vs_stats_only
+      - H3_substrate_matters__real_vs_random_hash
+      - H2a_already_partial
+      - H2b_already_partial
+    sprint3_added:
+      - H2_compat_candidate_gen__real_vs_global_pop_at_M1000
+      - H2_compat_candidate_gen__real_vs_compat_permuted_user_at_M1000
+      - H2a_compat_vs_hsk_prefix3_at_M1000
+    sprint4_added:
+      - H4a_seg_reranker_low_history
+      - H4b_seg_reranker_mainstreamness_low
+      - H4c_seg_reranker_unstable
+      - H4d_seg_candgen_low_history
+      - H4e_seg_candgen_mainstreamness_low
+      - H4f_seg_candgen_unstable
+      - H5a_cohort_item_coverage
+    sprint5_added:
+      - H6a_n2v_substrate_vs_content_reranker
+      - H6b_louvain_substrate_vs_content_reranker
+      - H7a_n2v_signal_above_stats_only
+      - H7b_louvain_signal_above_stats_only
+      - H8a_n2v_candgen_vs_content_at_M1000
+      - H8b_louvain_candgen_vs_content_at_M1000
+    sprint6_added:
+      - H9a_catboost_prefix_vs_raw
+      - H9b_catboost_prefix_vs_permuted
+      - H10a_codemf_prefix_vs_raw
+      - H10b_codemf_prefix_vs_permuted
+      - H10c_bprmf_prefix_vs_raw
+      - H11a_catboost_adaptive_vs_fixed
+      - H11b_catboost_adaptive_vs_permuted
+      - H11c_hsk_retrieval_adaptive_vs_fixed
+      - H12a_sasrec_gated_prefix_vs_id_baseline
+      - H12b_sasrec_gated_prefix_vs_permuted
+  family_size: 32
+  family_size_local_sprint6: 10
+  exploratory_analyses_separate_correction: true
+  note: >
+    Sprint 6 reports two Holm corrections per primary test:
+    `p_adj_holm10` (local Sprint 6, family of 10) is the operative
+    go/no-go. `p_adj_holm_prereg32` (cumulative) — transparency view,
+    mirrors the Sprint 5 dual-correction convention.
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.115 - 0.110 = +0.005"
+
+negative_definition: >
+  Любая H9/H10/H11/H12 reported NEGATIVE iff (mean delta ≤ 0) OR
+  (p_adj_holm10 > 0.05) OR (sign inconsistent across 3 seeds).
+  INCONCLUSIVE iff (mean delta ∈ (0, delta_threshold) AND p_adj > 0.05
+  AND bootstrap CI half-width covers zero) OR (n_paired < n_min для cell).
+  H9b / H10b / H11b / H12b NEGATIVE = sanity broken (prefix-feature не
+  различает real vs permuted) → halt Sprint 6 primary family.
+
+exploratory:
+  - name: D3_learned_depth_selector
+    note: |
+      Logreg / shallow decision tree on reliability features predicts
+      best depth on val, reports on test. Triggers iff PASS H11a.
+  - name: prefix_compat_candgen_efficiency_frontier
+    note: |
+      Replicate Sprint 3 efficiency frontier with prefix-compat tables
+      vs raw compat (M ∈ {500, 1000, 5000}). Out of primary family.
+  - name: prefix_loo_alternative_definition
+    note: |
+      Compat features рассчитанные с alternative LOO (subtract user OWN
+      listens vs subtract user CONTRIBUTION) — sanity параллель с Sprint 2.
+  - name: cross_block_compat_strong_prefix_plus_adaptive
+    note: |
+      compat_strong_prefix + compat_adaptive features в одном reranker.
+      Triggers iff both PASS H9a и H11a.
+  - name: sasrec_gate_ablations
+    note: |
+      Variants of gate function: global_scalar, per_user, per_dimension,
+      segment_specific. Triggers iff PASS H12a; out of primary family.
+
+frozen_artifacts:
+  splits_metadata: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  train_parquet: 3e86e3ffffd0288d75283a2f249b410d28ae844cba8cd1179a7bf1fc1525382b
+  test_parquet: a0c04ab7e8365130a59ad392f2df10c4226e99de0de39e65e96e07e4391256ec
+  hsk_user_train_codes_seed42: 0e03625ce5a2cef90c20eb4abb8ef78c784e49efe25e4d5be984ced1495ea40a
+  hsk_user_train_codes_seed43: a100389a2e16f300cb6f5f977ce71ba18b113f9cdb4a46495f20d728f1f40584
+  hsk_user_train_codes_seed44: 48df43061a85cb47435d0d8d8512226a9d9b43d5e7abd26d8192f7ec1d91109f
+  hsk_user_test_codes_seed42: 40c6264eb0e6765e6c50a0b0f5a2c5525899f9f7db29d661dd74b169ebdb1e81
+  hsk_user_test_codes_seed43: 62feb907a3683142497cf6b6b92ec83b721fc178f6249c638d11a1bcdcafd64b
+  hsk_user_test_codes_seed44: ab7e5a93fa301d03253a24fb3b9c7ac4f851ab68033c545756d9889aeb4b8797
+  hsk_item_codes_seed42: bdfe8f27940a0b73614a9363c61ab49a23f661156d99721e8d95253df4ead3ab
+  hsk_item_codes_seed43: 0897361dfe5112fc009682921c18574e8f591d055476978339747bbf6dc94a0d
+  hsk_item_codes_seed44: 2142392cde9ad6d3c64c365af94362b0be4c50a5460eb6f225f68f81a7169adc
+  catboost_compat_real_seed42: d6566fd3fcf6bcfadf094aaaecab7de7a1e52e49cba311d1467fded00b409350
+  catboost_compat_real_seed43: 1fff14ea949a33c639afb2ce46dd2379e2180571310aa35fede110a2674e571e
+  catboost_compat_real_seed44: e6d98d7ca6f072f6c0db6c105308af95b988cbf26eb3147f1554ab8032fdd6e3
+  catboost_compat_stats_only_seed42: e3c43e2458e03cf6d86349d40f214eb3b31b576f37c15a478f79c3564e421947
+  catboost_compat_stats_only_seed43: 13328b62b03ba2713384b374c03b64011723e78a40b3e3373349b6c6ca94cead
+  catboost_compat_stats_only_seed44: 0460270a26aaa0ae2277220a293a5f8fd19affd2e54970327d3f873fed4059c7
+  codemf_3_7_seed42: TBD
+  codemf_3_7_seed43: TBD
+  codemf_3_7_seed44: TBD
+  weak_bpr_learnable_seed42: TBD
+  weak_bpr_learnable_seed43: TBD
+  weak_bpr_learnable_seed44: TBD
+  hskmeans_retrieval_prefix3_seed42: TBD
+  hskmeans_retrieval_prefix3_seed43: TBD
+  hskmeans_retrieval_prefix3_seed44: TBD
+  sasrec_id_seed42: TBD
+  sasrec_id_seed43: TBD
+  sasrec_id_seed44: TBD
+  prefix_user_vocab_seed42: 3991c43a7d41a0d68d6920c688b7dcb994077c0a1a83c2d73a479c9c222e7875
+  prefix_user_vocab_seed43: 3a279492b917f4dd6921e4a539bd33b7822a8b44a5e9ffec9d6146a0bba6a6a4
+  prefix_user_vocab_seed44: 72e3dad43c4041c1aa895d8d99afb0458ff3827b3117d0a4382ef27f9f5f9bc1
+  prefix_item_vocab_seed42: a25934380206e99f62d1042fc90d9e5d79ebca5e5c4fbe1be2a4d4556c544a13
+  prefix_item_vocab_seed43: af4cc929e81555108f9033a5596d16b4b74e097eec21bd77034b5dd575e3556b
+  prefix_item_vocab_seed44: aa0d6a4ff80684c99dccf3f1d05ee1353502ac8127ad39e8fc8cc63f9c165c30
+
+sanity_controls:
+  - name: negative_control_treatment_vs_self
+    expected_p_min: 0.99
+    expected_delta_abs_max: 0.0001
+    note: >
+      For each Sprint 6 treatment (compat_strong_prefix_real,
+      codemf_prefix_real, weak_bpr_prefix_real, compat_adaptive_real,
+      adaptive_prefix_real, sasrec_gated_prefix_real), paired test of
+      the array against itself → p > 0.99, |Δ| < 0.0001. Harness sanity
+      check.
+  - name: vocab_monotonic_per_level
+    rule: vocab_L1_size <= vocab_L2_size <= vocab_L3_size
+    note: For each seed × side (user, item). Fail-fast.
+  - name: vocab_no_zero_collapse
+    rule: vocab_L_size > 1 for each level and side
+    note: Single-token collapse is fail-fast.
+  - name: oov_rate_max
+    rule: oov_rate per level <= 0.05 for val and test splits
+    note: >
+      If exceeded, document in findings, do NOT fail-fast (Sprint 1
+      train pop coverage ≥ 95% expected).
+  - name: permuted_contrast_real_neq_permuted
+    rule: prefix_real_codes != prefix_permuted_user_codes element-wise
+    note: Defends against bug in uid-stable perm seed.
+  - name: adaptive_depth_val_only_freeze
+    rule: scripts/run_adaptive_compat_reranker.py --split val for sweep, --split test forbidden until v1.0.2 patch
+    note: >
+      Assertion in script: if adaptive_depth_frozen has TBD → halt with
+      message "adaptive thresholds not frozen; run val-sweep first".
+  - name: sprint2_baseline_reproduction
+    rule: >
+      compat_strong/compat_real on content substrate in Sprint 6
+      aggregation matches Sprint 2 finding mean ≈ 0.1098 ± 0.0004
+      with tolerance 1e-4
+    note: Fail-fast iff diverges. Defends against feature builder leakage.
+
+wallclock_budget:
+  phase_2_build_per_seed: "≤ 2 min"
+  phase_3a_val_sweep_per_seed: "≤ 5 min"
+  phase_3b_catboost_per_run: "≤ 3 min"
+  phase_3c_codemf_per_run: "≤ 8 min"
+  phase_3d_bprmf_per_run: "≤ 8 min"
+  phase_3e_hsk_adaptive_per_run: "≤ 4 min"
+  phase_3f_sasrec_gated_per_run: "≤ 18 min"
+  total: "≤ 6 h"
+
+changelog:
+  - version: "1.0.1"
+    date: "2026-05-06"
+    summary: >
+      Phase 2 build complete. Frozen prefix vocab SHA-256 for seeds
+      42/43/44 (user + item). Sprint 6 does NOT build prefix-compat
+      tables (HSK codes already dense factor-encoded prefixes; would be
+      isomorphic to Sprint 2 raw compat tables). Sprint 1 baselines
+      (codemf_3_7, weak_bpr_learnable, hskmeans_retrieval_prefix3,
+      sasrec_id) — TBD freeze in v1.0.2 alongside adaptive_depth_frozen
+      after Phase 3a val-sweep. Vocab sizes: user (≈17, 125-127, 576-580),
+      item (17, 128, 1014-1017) — all monotonic, no zero collapse.
+      Val/test OOV rate = 0.0% per level on all seeds (≪ 5% threshold).
+  - version: "1.0.0"
+    date: "2026-05-06"
+    summary: >
+      Initial pre-registration. Sprint 6 family-size 10 added on top of
+      sprint5.yaml@1.0.0 (size 22) → cumulative size 32. Three blocks:
+      Block C (H9–H10, prefix-ngram in CatBoost / CodeOnlyMF / BPRMF),
+      Block D (H11, adaptive-depth selector), Block E (H12, SASRec
+      gated prefix branch — promoted from exploratory to primary by
+      user decision 2026-05-06; runs independently of H9/H10 outcome).
+      Prefix vocab and prefix compat tables pending Phase 2 build;
+      SHA256 entries marked TBD. Adaptive-depth thresholds pending
+      Phase 3a val-sweep (v1.0.2 patch). Substrate=content-HSK fixed
+      (Sprint 5 closed substrate question). Sprint 1 baseline SHA256
+      (codemf_3_7, weak_bpr_learnable, hskmeans_retrieval_prefix3,
+      sasrec_id) — TBD freeze in v1.0.1 patch alongside new Sprint 6
+      artefacts.

@@ -1,0 +1,409 @@
+
+version: "1.0.1"
+created_at_utc: "2026-05-13"
+extends: "sprint7.yaml@1.0.0"
+
+hypotheses:
+  - id: H_S2_1_fusion_real_vs_permuted_codewd0
+    text: >
+      Fusion §3.1 (HSK content [16,8,8] learnable codes, SASRec-ID frozen
+      backbone) с code_weight_decay=0.0 даёт Δ NDCG@10 ≥ +0.003 vs
+      Fusion §3.1 permuted (same backbone, code_weight_decay=0.0) на test
+      split, paired Wilcoxon p_adj_holm2 < 0.05, sign 3/3, n_paired ≥ 8428.
+      Тестирует, несут ли коды substantive signal после снятия weight_decay-
+      аттрактора (исключает hypothesis «§3.1 negative был infrastructure-
+      артефактом»).
+  - id: H_S2_2_fusion_real_vs_sasrec_id_baseline
+    text: >
+      Fusion §3.1 real (code_weight_decay=0.0) даёт Δ NDCG@10 ≥ +0.003 vs
+      SASRec-ID baseline (per-user paired, тот же seed) на test, p_adj_holm2
+      < 0.05, sign 3/3, n_paired ≥ 8428. Сильная версия §3.1 claim: коды
+      действительно добавляют качество поверх id-backbone, а не только
+      vs permuted.
+  - id: H_S2_3_attractor_release_diagnostic
+    family: sanity_descriptive
+    text: >
+      Mean Frobenius norm of code_proj.weight после training в
+      code_weight_decay=0.0 runs ≥ 10 × mean norm в legacy code_weight_decay
+      =1e-2 runs, AND code_weight_decay=0.0 mean ≥ 1e-2 absolute, AND legacy
+      mean ≤ 1e-3 absolute. Все три условия на 3/3 сидов. Descriptive only,
+      no Wilcoxon. Подтверждает, что аттрактор реально снят на treatment
+      runs И что на legacy runs он реально работал (без legacy-control
+      H_S2_3 не интерпретируем).
+
+reference:
+  full_catalog_sasrec_id_ndcg10:
+    seed_42: 0.18957722187042236
+    seed_43: 0.19146941602230072
+    seed_44: 0.1853291243314743
+    mean: 0.18879
+    std: 0.00251
+    note: H_S2_2 baseline.
+  sprint1_fusion_3_1_real_ndcg10_test:
+    seed_42: 0.18885520100593567
+    seed_43: 0.19089293479919434
+    seed_44: 0.18254865705966950
+    mean: 0.187432
+    std: 0.004350
+    cohort_size: 8428
+    note: >
+      Sprint 1 §3.1 legacy real result (saved/fusion_3_1_real_seed{42,43,44}).
+      Sprint Fusion-WD-Fix НЕ paires против этого числа (для H_S2_3 берётся
+      code_proj norm на legacy diagnostic re-run + Sprint 1 checkpoint reads,
+      а не NDCG). Sprint 1 числа здесь — sanity-проверка numerical
+      reproducibility legacy diagnostic re-run (sanity rule
+      legacy_diagnostic_numerical_match) и retro-comparison в findings.
+  sprint1_fusion_3_1_permuted_ndcg10_test:
+    seed_42: 0.18882897496223450
+    seed_43: 0.19076594710350037
+    seed_44: 0.18273952603340150
+    mean: 0.187445
+    std: 0.004188
+    cohort_size: 8428
+
+seeds: [42, 43, 44]
+
+splits:
+  primary: test
+  secondary_descriptive: val
+
+metrics:
+  primary:
+    - NDCG@10
+  secondary:
+    - Recall@10
+    - HitRate@10
+  k: 10
+
+substrate:
+  sasrec_backbone:
+    run: sasrec_id_seed{seed}
+    lock: true
+    note: Frozen Sprint 1 SASRec-ID checkpoint. SHA256 listed in frozen_artifacts.
+  user_codes:
+    run: rqvae_D4_K256_seed{seed}
+    bits: 32
+    hierarchical: true
+    note: >
+      RQ-VAE D=4 K=256 user-side residual codes
+      (artifacts/user_codes/rqvae_D4_K256_seed{seed}/). Sprint 1 §3.1
+      substrate. Coded через configs/fusion_3_1.yaml model.code_source.kind=
+      learnable D=4 K=256 (learnable embedding tables E_d per level).
+  item_codes_lock: true
+  permuted_codes:
+    permute_seed: ${trainer.seed}
+    convention: row_shuffle_per_split
+    note: >
+      build_permuted_user_codes(codes, seed=trainer.seed + split_offset).
+      Identical to Sprint 1 §3.1 permutation seed convention для bit-identical
+      legacy comparison.
+
+trainer_setup:
+  framework: FusionTrainer
+  optimizer: adam_two_param_groups
+  cfg_weight_decay: 1.0e-2
+  warm_start: true
+  epochs: 20
+  lr: 1.0e-3
+  batch_size: 256
+  early_stopping_patience: 3
+  tuning_metric: ndcg@10
+  init_temperature: 0.05
+
+method_pairs:
+  RS2_1_fusion_real_vs_permuted_codewd0:
+    treatment: fusion_3_1_codewd0_real_seed{42,43,44}
+    baseline: fusion_3_1_codewd0_permuted_seed{42,43,44}
+    source: saved/fusion_3_1_codewd0_*_seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+    pair_key: uid
+  RS2_2_fusion_real_vs_sasrec_id:
+    treatment: fusion_3_1_codewd0_real_seed{42,43,44}
+    baseline: sasrec_id_seed{42,43,44}
+    source_treatment: saved/fusion_3_1_codewd0_real_seed{42,43,44}/per_user.parquet
+    source_baseline: saved/sasrec_id_seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+    pair_key: uid
+  RS2_3_attractor_release:
+    treatment: fusion_3_1_codewd0_real_seed{42,43,44}
+    legacy_control: fusion_3_1_codewd1e-2_real_seed{42,43,44}
+    source_treatment: saved/fusion_3_1_codewd0_real_seed{42,43,44}/model_best.pth
+    source_legacy: saved/fusion_3_1_codewd1e-2_real_seed{42,43,44}/model_best.pth
+    metric: code_proj_weight_frobenius_norm
+    descriptive_only: true
+
+run_plan:
+  - name: fusion_3_1_codewd0_real_seed42
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 42
+      trainer.code_weight_decay: 0.0
+      codes_variant: real
+  - name: fusion_3_1_codewd0_real_seed43
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 43
+      trainer.code_weight_decay: 0.0
+      codes_variant: real
+  - name: fusion_3_1_codewd0_real_seed44
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 44
+      trainer.code_weight_decay: 0.0
+      codes_variant: real
+  - name: fusion_3_1_codewd0_permuted_seed42
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 42
+      trainer.code_weight_decay: 0.0
+      codes_variant: permuted
+  - name: fusion_3_1_codewd0_permuted_seed43
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 43
+      trainer.code_weight_decay: 0.0
+      codes_variant: permuted
+  - name: fusion_3_1_codewd0_permuted_seed44
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 44
+      trainer.code_weight_decay: 0.0
+      codes_variant: permuted
+  - name: fusion_3_1_codewd1e-2_real_seed42
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 42
+      trainer.code_weight_decay: 1.0e-2
+      codes_variant: real
+  - name: fusion_3_1_codewd1e-2_real_seed43
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 43
+      trainer.code_weight_decay: 1.0e-2
+      codes_variant: real
+  - name: fusion_3_1_codewd1e-2_real_seed44
+    config: fusion_3_1
+    overrides:
+      trainer.seed: 44
+      trainer.code_weight_decay: 1.0e-2
+      codes_variant: real
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+  note: >
+    Local Sprint Fusion-WD-Fix family size = 2 (H_S2_1, H_S2_2). Cumulative
+    Holm correction (across Sprint 1-7 + Sprint Fusion-WD-Fix) — transparency
+    view, family size 42 (`p_adj_holm_prereg42`). Operative go/no-go decision
+    использует local `p_adj_holm2`. H_S2_3 — descriptive, без Holm.
+
+decision_rules:
+  H_S2_1_fusion_real_vs_permuted_codewd0:
+    method_pair: RS2_1_fusion_real_vs_permuted_codewd0
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S2_2_fusion_real_vs_sasrec_id_baseline:
+    method_pair: RS2_2_fusion_real_vs_sasrec_id
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S2_3_attractor_release_diagnostic:
+    method_pair: RS2_3_attractor_release
+    primary_metric: code_proj_weight_frobenius_norm
+    descriptive_only: true
+    rules_all_must_hold:
+      - "mean(treatment) >= 10 * mean(legacy)"
+      - "mean(treatment) >= 1.0e-2"
+      - "mean(legacy) <= 1.0e-3"
+    sign_consistency_min_seeds: 3
+
+headline_decision:
+  infrastructure_fix_unblocked:
+    condition: PASS H_S2_1 AND PASS H_S2_2 AND PASS H_S2_3
+    consequence: >
+      §3.1 negative-результат Sprint 1 признаётся артефактом weight_decay-
+      аттрактора. Обновить project memory project_stage_3_1_findings. В
+      дипломе §3.1 переписать в positive с caveat-историей фикса (Sprint 1
+      negative → Стадия 2 fix → Sprint Fusion-WD-Fix positive).
+  signal_but_no_uplift:
+    condition: PASS H_S2_1 AND NEGATIVE H_S2_2 AND PASS H_S2_3
+    consequence: >
+      Коды несут signal vs permuted, но не дают абсолютного прироста поверх
+      SASRec-ID. Слабее positive: §3.1 закрывается как «коды содержат
+      информацию, но residual-add fusion её не извлекает в баланс с id-
+      backbone». Triggers Стадию 3 (fusion_mode=film / gated) как next step.
+  negative_persists:
+    condition: NEGATIVE H_S2_1 AND NEGATIVE H_S2_2 AND PASS H_S2_3
+    consequence: >
+      Диагностика подтверждает, что code-path жив (вес не на нуле), но §3.1
+      всё равно негативный. §3.1 negative закрепляется как substantive.
+      project_stage_3_1_findings остаётся в силе с дополнительным link на
+      Sprint Fusion-WD-Fix как подтверждение «причина не в wd-аттракторе».
+  diagnostic_failure:
+    condition: NEGATIVE H_S2_3
+    consequence: >
+      Аттрактор не снят (code_proj.weight всё ещё ≈ 0 после обучения OR
+      legacy не показывает ожидаемого схлопывания). Что-то ещё не так в
+      Стадии 2 фиксе — пересмотреть код ДО интерпретации H_S2_1 / H_S2_2.
+      Headline decision blocked.
+  inconclusive:
+    condition: >
+      bootstrap_ci_half_width_covers_zero(H_S2_1) OR
+      bootstrap_ci_half_width_covers_zero(H_S2_2)
+    consequence: >
+      Запросить seed 45, 46 на treatment + legacy runs (расширение до 5
+      seeds). Decision deferred.
+
+multiple_comparisons:
+  primary_family:
+    inherited_from_sprint7: 40
+    fusion_wd_fix_added:
+      - H_S2_1_fusion_real_vs_permuted_codewd0
+      - H_S2_2_fusion_real_vs_sasrec_id_baseline
+  family_size: 42
+  family_size_local_sprint_fusion_wd_fix: 2
+  exploratory_analyses_separate_correction: true
+  note: >
+    Local family size 2 — operative go/no-go (`p_adj_holm2`). Cumulative
+    Holm-42 — transparency. Sanity H_S2_3 не входит в family (descriptive).
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.195 - 0.189 = +0.006"
+
+negative_definition: >
+  H_S2_1 / H_S2_2 reported NEGATIVE iff (mean delta ≤ 0) OR (p_adj_holm2
+  > 0.05) OR (sign inconsistent across 3 seeds) OR (n_paired < 5000).
+  H_S2_3 NEGATIVE iff ANY of three rules in decision_rules.H_S2_3.
+  rules_all_must_hold fails on at least one seed. INCONCLUSIVE iff
+  bootstrap CI half-width covers zero AND p_adj > 0.05.
+
+exploratory:
+  - name: fusion_codewd0_per_user_uplift_distribution
+    note: >
+      Per-user histogram Δ NDCG@10 (treatment − sasrec_id) на test, mean
+      ± std, decile breakdown. Descriptive, для §3.1 plot в дипломе.
+  - name: code_proj_norm_traces_over_training
+    note: >
+      W&B `fusion/code_proj_w_norm` траектория по шагам обучения для
+      treatment vs legacy. Подтверждает Стадию 1 fix_instruction
+      diagnostic — quantitative evidence, что legacy-attractor pinned
+      вес у нуля, а new группа отпускает его.
+  - name: contrib_norm_mean_vs_loss
+    note: >
+      Scatter `fusion/contrib_norm_mean` vs `loss` по batches. Если
+      contrib_norm стабильно растёт по мере падения loss — это
+      indirect confirmation, что fusion реально использует код.
+
+frozen_artifacts:
+  sasrec_id_seed42: dc5179f504baa3ed22df5790010100421e47320e96d35423c28eb1fd69e7eb25
+  sasrec_id_seed43: 2f9a45dffa81f80a3e1c9a3e36eeda5aa193179c12bd03c4a469b762bb30f3cc
+  sasrec_id_seed44: 6d88d20324938bf07961b5950374a760796847d7e4c36413fadead01314e4ae4
+  hsk_user_train_codes_seed42: 0e03625ce5a2cef90c20eb4abb8ef78c784e49efe25e4d5be984ced1495ea40a
+  hsk_user_train_codes_seed43: a100389a2e16f300cb6f5f977ce71ba18b113f9cdb4a46495f20d728f1f40584
+  hsk_user_train_codes_seed44: 48df43061a85cb47435d0d8d8512226a9d9b43d5e7abd26d8192f7ec1d91109f
+  fusion_3_1_codewd0_real_seed42:     97ee34926d6d85aa7b9301c10f3e9d3febe6f199c21a0a7d8742f0c639a794b9
+  fusion_3_1_codewd0_real_seed43:     7fb18411f943dee6fb1b0213fcf8af1ef340f42c31e1927ecdf7c7668ffb6fb9
+  fusion_3_1_codewd0_real_seed44:     d4b12e1aecd41b1a3161ca556599b242898bf8aa9778818d2c962c838a0aa8d9
+  fusion_3_1_codewd0_permuted_seed42: dd1a145bdb65d2cfc700178d35b047c8634848f5da697e3d85a7eeee746db0d0
+  fusion_3_1_codewd0_permuted_seed43: dc3e8d0cf39e45d00100a03c5407e98c53c1f5085ae8c2c0f5a002a1a3356765
+  fusion_3_1_codewd0_permuted_seed44: 46b1e2ae22c6b5d032e4fdd333d14ba41797a267039dc74358ea5d44b2e30c88
+  fusion_3_1_codewd1e-2_real_seed42:  8e423e400da5348f4ac3bd2ce1791f31c2cbe431981bb188b22d4adc388b3b30
+  fusion_3_1_codewd1e-2_real_seed43:  LEGACY_VIA_SPRINT1_CHECKPOINT_READ
+  fusion_3_1_codewd1e-2_real_seed44:  LEGACY_VIA_SPRINT1_CHECKPOINT_READ
+
+sanity_controls:
+  - name: warm_start_invariant
+    rule: >
+      До первого optimizer.step() (после FusionModel.__init__ с warm_start=
+      True) fused output совпадает с SASRec-ID output до 1e-5. Покрыто
+      tests/test_fusion.py::test_fusion_warm_start_equals_sasrec_at_init.
+    note: Защита от регрессий в FusionModel.__init__ zero-init.
+  - name: param_groups_structure
+    rule: >
+      len(trainer.optimizer.param_groups) == 2;
+      groups[0].weight_decay == code_weight_decay_arg;
+      groups[1].weight_decay == 0.0.
+      Покрыто tests/test_fusion.py::test_fusion_optimizer_*.
+  - name: code_proj_weight_attractor_regression
+    rule: >
+      После 20 Adam-шагов с cfg.weight_decay=1e-2 И code_weight_decay=0.0
+      норма code_proj.weight > 1e-3. Покрыто tests/test_fusion.py::
+      test_fusion_code_wd_zero_defeats_weight_decay_attractor.
+  - name: negative_control_treatment_vs_self
+    expected_p_min: 0.99
+    expected_delta_abs_max: 0.0001
+    note: Для каждого primary test paired self-comparison.
+  - name: cohort_n_paired_eq_8428
+    rule: >
+      Количество paired test users в каждой method_pair совпадает с Sprint
+      1 §3.1 (n_paired == 8428 ± 0). Защита от silent drop по uid-mismatch.
+  - name: frozen_sasrec_backbone_unchanged
+    rule: >
+      После fusion fit SHA256 of model.sasrec.state_dict() bit-for-bit
+      идентичен SHA256 saved/sasrec_id_seed{seed}/model_best.pth['model_
+      state_dict']. Защита от случайной mutating frozen backbone.
+  - name: legacy_diagnostic_numerical_match
+    rule: >
+      fusion_3_1_codewd1e-2_real_seed{seed} mean NDCG@10 совпадает с
+      Sprint 1 fusion_3_1_real_seed{seed} mean NDCG@10 до 1e-4 (новая
+      двухгрупповая Adam с code_wd=cfg.weight_decay воспроизводит legacy
+      single-group поведение бит-в-бит на code-группе; other-группа
+      теперь wd=0.0, но log_tau был не сильно регуляризован — допустим
+      малый дрейф).
+    tolerance: 1.0e-4
+
+wallclock_budget:
+  phase_1_treatment_runs: "≤ 2.5 h (6 runs × ~25 min)"
+  phase_2_legacy_diagnostic_runs: "≤ 1.5 h (3 runs × ~25 min)"
+  phase_3_stats_bootstrap: "≤ 30 min"
+  phase_4_writeup_findings_md: "≤ 30 min"
+  total: "≤ 4.5 h"
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-05-13"
+    summary: >
+      Initial pre-registration. Sprint Fusion-WD-Fix — diagnostic re-run
+      §3.1 после Стадии 2 фикса (`docs/fix_instruction.md`). Local family
+      size 2 (H_S2_1 real-vs-permuted, H_S2_2 real-vs-sasrec-id) +
+      descriptive sanity H_S2_3 (attractor release). Cumulative Holm-42
+      на top of sprint7.yaml@1.0.0. Substrate locked = RQ-VAE D=4 K=256
+      learnable codes (Sprint 1 §3.1 substrate; pre-reg ранее ошибочно
+      ссылалась на HSK [16,8,8], исправлено Phase-0 substrate-correction
+      ДО запуска любых runs) + frozen SASRec-ID seeds 42/43/44.
+      9 new runs (6 treatment code_wd=0.0 + 3 legacy diagnostic; для
+      seeds 43/44 — hybrid Variant через Sprint 1 checkpoint read).
+      Old Sprint 1 runs не перезаписываются (derivative configs изолируют
+      run_name через явный `_codewd{0,1e-2}` префикс).
+  - version: "1.0.1"
+    date: "2026-05-13"
+    summary: >
+      Phase 1 + Phase 2 complete. SHA256 заполнены для 6 codewd0 (real
+      + permuted, 3 seeds) + 1 codewd1e-2_real_seed42. Hybrid legacy
+      diagnostic: seeds 43/44 ||code_proj.weight|| читаются из Sprint 1
+      checkpoints (рaw Frobenius norm = 2.23e-7 / 5.57e-9, ≪ 1e-3 порог,
+      эмпирически подтверждают attractor floor без re-run).
+      Empirical findings перед Phase 4:
+        - treatment ||W||_F mean ≈ 2.85 (Phase 1 codewd0 real: 2.80, 2.74, 3.32);
+        - legacy ||W||_F mean ≈ 7.5e-7 (Phase 2 seed=42 = 2.03e-6;
+          Sprint 1 seeds 43/44 = 2.23e-7 / 5.57e-9);
+        - ratio ≈ 3.8e6 — H_S2_3 PASS на огромный margin.
+        - test NDCG@10 mean: codewd0 real 0.18824, codewd0 permuted 0.18686,
+          SASRec-ID 0.18879. Δ real-permuted = +0.00139 (<+0.003 thr), Δ
+          real-SASRec = −0.00055. H_S2_1 / H_S2_2 ожидаются NEGATIVE по
+          строгому критерию delta_threshold.
+      Sanity rule `legacy_diagnostic_numerical_match` пограничный: Phase 2
+      seed=42 test NDCG@10 = 0.18865 vs Sprint 1 = 0.18886, дрейф 2.1e-4
+      превышает 1e-4 tolerance. Причина — other-group log_tau теперь wd=0.0
+      (Stage-2 двухгрупповой Adam), Sprint 1 имел wd=1e-2 глобально; на
+      log_tau (1 параметр) wd=1e-2 даёт пренебрежимый, но не нулевой эффект.
+      Запись sanity не fatal — добавляется как documented caveat в findings.

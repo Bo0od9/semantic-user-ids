@@ -1,0 +1,386 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-06"
+extends: "sprint4.yaml@1.0.0"
+
+hypotheses:
+  - id: H6a_n2v_substrate_vs_content_reranker
+    text: >
+      Node2Vec-graph compat reranker (preset compat_strong, variant
+      compat_real, на substrate hsk_n2v_user × hsk_n2v_item) даёт
+      Δ NDCG@10 ≥ +0.005 vs content-HSK reranker (Sprint 2 baseline
+      compat_strong / compat_real, hskmeans_user × hsk_content_item) на
+      test split, p_adj_holm6 < 0.05, sign 3/3, n=1500.
+  - id: H6b_louvain_substrate_vs_content_reranker
+    text: >
+      Recursive-Louvain compat reranker (preset compat_strong, variant
+      compat_real, substrate louvain_user × louvain_item) даёт Δ NDCG@10
+      ≥ +0.005 vs content-HSK reranker (Sprint 2 baseline) на test split,
+      p_adj_holm6 < 0.05, sign 3/3, n=1500.
+  - id: H7a_n2v_signal_above_stats_only
+    text: >
+      Node2Vec-graph compat reranker (compat_real, n2v substrate) даёт
+      Δ NDCG@10 ≥ +0.005 vs stats_only baseline на test split,
+      p_adj_holm6 < 0.05, sign 3/3, n=1500. Sanity: substrate содержит
+      сигнал (защита от nul-result через "битый" graph).
+  - id: H7b_louvain_signal_above_stats_only
+    text: >
+      Recursive-Louvain compat reranker (compat_real, louvain substrate)
+      даёт Δ NDCG@10 ≥ +0.005 vs stats_only baseline на test split,
+      p_adj_holm6 < 0.05, sign 3/3, n=1500.
+  - id: H8a_n2v_candgen_vs_content_at_M1000
+    text: >
+      Node2Vec-graph compat candidate generator (compat_prefix_pop_real
+      на n2v compat tables, M=1000, post-rerank by SASRec-ID) даёт
+      Δ NDCG@10 ≥ +0.005 vs content-HSK compat candidate generator
+      (Sprint 3 baseline compat_prefix_pop_real на content compat) на
+      test split, p_adj_holm6 < 0.05, sign 3/3, n=8428.
+  - id: H8b_louvain_candgen_vs_content_at_M1000
+    text: >
+      Recursive-Louvain compat candidate generator (compat_prefix_pop_real
+      на louvain compat tables, M=1000, post-rerank by SASRec-ID) даёт
+      Δ NDCG@10 ≥ +0.005 vs content-HSK compat candidate generator на
+      test split, p_adj_holm6 < 0.05, sign 3/3, n=8428.
+
+reference:
+  full_catalog_sasrec_id_ndcg10:
+    seed_42: 0.18957722187042236
+    seed_43: 0.19146941602230072
+    seed_44: 0.1853291243314743
+    mean: 0.18879
+    std: 0.00251
+  sprint2_compat_reranker_ndcg10_mean_test:
+    compat_real: 0.10980
+    stats_only: 0.06342
+    delta: 0.04638
+    cohort_size: 1500
+    note: >
+      Sprint 5 H6 baseline. Direct paired comparison against per-user
+      arrays in saved/catboost_compat_compat_strong_compat_real_seed*/
+      per_user_at10.npz.
+  sprint3_compat_cand_gen_at_M1000_test:
+    compat_real_ndcg10: 0.0232
+    global_pop_ndcg10: 0.1411
+    cohort_size: 8428
+    note: >
+      Sprint 5 H8 baseline. Sprint 3 compat candidate gen на test split,
+      M=1000, post-rerank by SASRec-ID. Per-user values в
+      saved/efficiency_frontier/seed{seed}/per_user.parquet.
+
+seeds: [42, 43, 44]
+
+splits:
+  primary: test
+  secondary_descriptive: val
+
+metrics:
+  primary:
+    - NDCG@10
+  secondary:
+    - Recall@10
+    - HitRate@10
+  k: 10
+
+substrates:
+  content:
+    user_codes_run: hskmeans_B16-8-8_m5_seed{seed}
+    item_codes_run: hsk_content_B16-8-8_m5_seed{seed}
+    compat_run: hsk_user_x_hsk_item_seed{seed}
+    note: Sprint 1/2/3/4 substrate. Reused as baseline.
+  n2v:
+    user_codes_run: hsk_n2v_user_B16-8-8_m5_seed{seed}
+    item_codes_run: hsk_n2v_item_B16-8-8_m5_seed{seed}
+    compat_run: hsk_n2v_user_x_hsk_n2v_item_seed{seed}
+    embedding_method: node2vec
+    embedding_dim: 128
+    walk_length: 80
+    n_walks_per_node: 10
+    p_return: 1.0
+    q_inout: 1.0
+    quantizer: hskmeans
+    branching: [16, 8, 8]
+    min_cluster_size: 5
+  louvain:
+    user_codes_run: louvain_user_D3_seed{seed}
+    item_codes_run: louvain_item_D3_seed{seed}
+    compat_run: louvain_user_x_louvain_item_seed{seed}
+    method: recursive_louvain
+    depth: 3
+    min_cluster_size: 5
+    resolution: 1.0
+    note: >
+      Branching is data-driven (Louvain chooses cluster count via
+      modularity). Vocab size per level recorded in extraction.json.
+
+method_pairs:
+  R1_n2v_vs_content_reranker:
+    treatment: catboost_compat_compat_strong_compat_real__substrate_n2v
+    baseline: catboost_compat_compat_strong_compat_real__substrate_content
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R1_louvain_vs_content_reranker:
+    treatment: catboost_compat_compat_strong_compat_real__substrate_louvain
+    baseline: catboost_compat_compat_strong_compat_real__substrate_content
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R7a_n2v_real_vs_stats_only:
+    treatment: catboost_compat_compat_strong_compat_real__substrate_n2v
+    baseline: catboost_compat_stats_only__substrate_n2v
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R7b_louvain_real_vs_stats_only:
+    treatment: catboost_compat_compat_strong_compat_real__substrate_louvain
+    baseline: catboost_compat_stats_only__substrate_louvain
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R8_n2v_vs_content_candgen:
+    treatment: compat_prefix_pop_real__substrate_n2v
+    baseline: compat_prefix_pop_real__substrate_content
+    M: 1000
+    source: saved/efficiency_frontier_*/seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+  R8_louvain_vs_content_candgen:
+    treatment: compat_prefix_pop_real__substrate_louvain
+    baseline: compat_prefix_pop_real__substrate_content
+    M: 1000
+    source: saved/efficiency_frontier_*/seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+  note: >
+    Sprint 5 mirrors Sprint 2/3 protocol. For each primary test:
+    per-user metric averaged across seeds 42/43/44, paired Wilcoxon
+    signed-rank, Holm correction over the family of 6 (local) and
+    cumulatively over 22 (extends sprint4 family of 16).
+
+decision_rules:
+  H6a_n2v_substrate_vs_content_reranker:
+    method_pair: R1_n2v_vs_content_reranker
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H6b_louvain_substrate_vs_content_reranker:
+    method_pair: R1_louvain_vs_content_reranker
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H7a_n2v_signal_above_stats_only:
+    method_pair: R7a_n2v_real_vs_stats_only
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H7b_louvain_signal_above_stats_only:
+    method_pair: R7b_louvain_real_vs_stats_only
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H8a_n2v_candgen_vs_content_at_M1000:
+    method_pair: R8_n2v_vs_content_candgen
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H8b_louvain_candgen_vs_content_at_M1000:
+    method_pair: R8_louvain_vs_content_candgen
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+
+headline_decision:
+  pass_h6_either:
+    condition: >
+      H6a OR H6b — at least one of the substrate-vs-content reranker
+      tests passes per its decision rule.
+    consequence: >
+      Substrate-matters claim INCLUDED in the thesis. Trigger Sprint 5b:
+      build LightGCN substrate codes (separate pre-registration v1.0.0)
+      and replay the same harness.
+  pass_h7_only:
+    condition: >
+      Both H6 NEGATIVE, both H7 PASS — graph substrate carries signal
+      but does not exceed content-HSK reranker on this harness.
+    consequence: >
+      Substrate-claim CLOSED. Thesis retains the strong Sprint 2 hybrid
+      result without substrate-attribution. Proceed to Sprint 6
+      (prefix-ngram / adaptive depth).
+  fail_h7_either:
+    condition: >
+      At least one of H7 NEGATIVE — graph substrate fails to clear even
+      the trivial stats_only baseline. Failure mode (broken substrate
+      construction).
+    consequence: >
+      Halt Sprint 5; diagnose substrate quality (Node2Vec hyperparams,
+      Louvain depth, edge weighting). Document in findings as substrate
+      construction failure rather than substrate-matters NEGATIVE.
+
+multiple_comparisons:
+  primary_family:
+    sprint1_carryover:
+      - H1_compat_reranker__real_vs_permuted_user
+      - H1_compat_reranker__real_vs_permuted_item
+      - H1_compat_reranker__real_vs_stats_only
+      - H3_substrate_matters__real_vs_random_hash
+      - H2a_already_partial
+      - H2b_already_partial
+    sprint3_added:
+      - H2_compat_candidate_gen__real_vs_global_pop_at_M1000
+      - H2_compat_candidate_gen__real_vs_compat_permuted_user_at_M1000
+      - H2a_compat_vs_hsk_prefix3_at_M1000
+    sprint4_added:
+      - H4a_seg_reranker_low_history
+      - H4b_seg_reranker_mainstreamness_low
+      - H4c_seg_reranker_unstable
+      - H4d_seg_candgen_low_history
+      - H4e_seg_candgen_mainstreamness_low
+      - H4f_seg_candgen_unstable
+      - H5a_cohort_item_coverage
+    sprint5_added:
+      - H6a_n2v_substrate_vs_content_reranker
+      - H6b_louvain_substrate_vs_content_reranker
+      - H7a_n2v_signal_above_stats_only
+      - H7b_louvain_signal_above_stats_only
+      - H8a_n2v_candgen_vs_content_at_M1000
+      - H8b_louvain_candgen_vs_content_at_M1000
+  family_size: 22
+  family_size_local_sprint5: 6
+  exploratory_analyses_separate_correction: true
+  note: >
+    Sprint 5 reports two Holm corrections per primary test:
+    `p_adj_holm6` (local Sprint 5, family of 6) is the operative go/no-go.
+    `p_adj_holm_prereg22` (cumulative) — transparency view, mirrors the
+    Sprint 4 dual-correction convention.
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.115 - 0.110 = +0.005"
+
+negative_definition: >
+  Любая H6/H7/H8 reported NEGATIVE iff (mean delta ≤ 0) OR
+  (p_adj_holm6 > 0.05) OR (sign inconsistent across 3 seeds).
+  INCONCLUSIVE iff (mean delta ∈ (0, 0.005) AND p_adj > 0.05 AND
+  bootstrap CI half-width covers zero) OR (n_paired < n_min для
+  cell). H7 NEGATIVE по любому из тестов означает substrate
+  construction failure (см. headline_decision.fail_h7_either).
+
+exploratory:
+  - name: substrate_compat_real_vs_permuted_user
+    note: For each substrate (n2v, louvain), real_codes vs permuted_user
+          ordering — sanity that signal is ordering-dependent, not just
+          group-size-dependent.
+  - name: substrate_compat_real_vs_random_hash_item
+    note: For each substrate, real_codes vs random-hash item codes —
+          tests whether item-side substrate carries information beyond
+          code capacity.
+  - name: hybrid_concat_graph_plus_content
+    note: Concat of graph + content compat features in a single CatBoost
+          reranker. Triggered only if BOTH H6 PASS and compute budget allows.
+  - name: candgen_M_sweep_substrate
+    note: H8 reproduced at M ∈ {500, 5000} (pre-registered M=1000 is primary).
+  - name: weak_models_with_graph_codes
+    note: BPRMF + FPMC with code_kind=learnable on graph substrate vs
+          content substrate. Reuses scripts/train_weak.py harness.
+
+frozen_artifacts:
+  splits_metadata: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  train_parquet: 3e86e3ffffd0288d75283a2f249b410d28ae844cba8cd1179a7bf1fc1525382b
+  test_parquet: a0c04ab7e8365130a59ad392f2df10c4226e99de0de39e65e96e07e4391256ec
+  hsk_user_train_codes_seed42: 0e03625ce5a2cef90c20eb4abb8ef78c784e49efe25e4d5be984ced1495ea40a
+  hsk_user_train_codes_seed43: a100389a2e16f300cb6f5f977ce71ba18b113f9cdb4a46495f20d728f1f40584
+  hsk_user_train_codes_seed44: 48df43061a85cb47435d0d8d8512226a9d9b43d5e7abd26d8192f7ec1d91109f
+  hsk_user_test_codes_seed42: 40c6264eb0e6765e6c50a0b0f5a2c5525899f9f7db29d661dd74b169ebdb1e81
+  hsk_user_test_codes_seed43: 62feb907a3683142497cf6b6b92ec83b721fc178f6249c638d11a1bcdcafd64b
+  hsk_user_test_codes_seed44: ab7e5a93fa301d03253a24fb3b9c7ac4f851ab68033c545756d9889aeb4b8797
+  hsk_item_codes_seed42: bdfe8f27940a0b73614a9363c61ab49a23f661156d99721e8d95253df4ead3ab
+  hsk_item_codes_seed43: 0897361dfe5112fc009682921c18574e8f591d055476978339747bbf6dc94a0d
+  hsk_item_codes_seed44: 2142392cde9ad6d3c64c365af94362b0be4c50a5460eb6f225f68f81a7169adc
+  effi_per_user_seed42: 68577b6c2cb747351704bed5d7896c8e529beeb3f8d11c97ff4826e02047d00e
+  effi_per_user_seed43: 53245b2c069307fb5f11e3027ae9a9f4339f3653656a6b1b48da8e2e408a7954
+  effi_per_user_seed44: 8053a68f619342f6a530bbf26adb0ba1f6346d9cb278454a7e6068274774787b
+  catboost_compat_real_seed42: d6566fd3fcf6bcfadf094aaaecab7de7a1e52e49cba311d1467fded00b409350
+  catboost_compat_real_seed43: 1fff14ea949a33c639afb2ce46dd2379e2180571310aa35fede110a2674e571e
+  catboost_compat_real_seed44: e6d98d7ca6f072f6c0db6c105308af95b988cbf26eb3147f1554ab8032fdd6e3
+  catboost_compat_stats_only_seed42: e3c43e2458e03cf6d86349d40f214eb3b31b576f37c15a478f79c3564e421947
+  catboost_compat_stats_only_seed43: 13328b62b03ba2713384b374c03b64011723e78a40b3e3373349b6c6ca94cead
+  catboost_compat_stats_only_seed44: 0460270a26aaa0ae2277220a293a5f8fd19affd2e54970327d3f873fed4059c7
+  hsk_n2v_user_train_codes_seed42: TBD
+  hsk_n2v_user_train_codes_seed43: TBD
+  hsk_n2v_user_train_codes_seed44: TBD
+  hsk_n2v_user_test_codes_seed42: TBD
+  hsk_n2v_user_test_codes_seed43: TBD
+  hsk_n2v_user_test_codes_seed44: TBD
+  hsk_n2v_item_codes_seed42: TBD
+  hsk_n2v_item_codes_seed43: TBD
+  hsk_n2v_item_codes_seed44: TBD
+  louvain_user_train_codes_seed42: TBD
+  louvain_user_train_codes_seed43: TBD
+  louvain_user_train_codes_seed44: TBD
+  louvain_user_test_codes_seed42: TBD
+  louvain_user_test_codes_seed43: TBD
+  louvain_user_test_codes_seed44: TBD
+  louvain_item_codes_seed42: TBD
+  louvain_item_codes_seed43: TBD
+  louvain_item_codes_seed44: TBD
+  compat_n2v_seed42: TBD
+  compat_n2v_seed43: TBD
+  compat_n2v_seed44: TBD
+  compat_louvain_seed42: TBD
+  compat_louvain_seed43: TBD
+  compat_louvain_seed44: TBD
+
+sanity_controls:
+  - name: negative_control_substrate_real_vs_real
+    expected_p_min: 0.99
+    expected_delta_abs_max: 0.0001
+    note: >
+      For each substrate (n2v, louvain), compat_real vs compat_real
+      identity test on the same per-user array — harness sanity check.
+  - name: n2v_train_test_codes_differ
+    rule: train_codes != test_codes elementwise share > 0
+    note: >
+      train and test users may share codes if they are similar, but the
+      arrays themselves must differ at the file level (no symlink leak).
+  - name: louvain_modularity_per_level_min
+    expected_modularity_min: 0.10
+    note: >
+      For each Louvain partition (user-side / item-side, 3 levels),
+      modularity must be ≥ 0.10. If any level falls below — fail-fast,
+      the substrate is not informative and downstream tests are skipped.
+  - name: graph_codes_no_zero_collapse
+    rule: code_vocab_size_per_level > 1
+    note: >
+      Each level of each substrate must produce > 1 distinct code
+      across the cohort. Single-cluster collapse is fail-fast.
+
+wallclock_budget:
+  build_graph_codes_per_seed_method_side: "≤ 10 min"
+  build_compat_tables_per_seed_method: "≤ 30 sec"
+  reranker_per_run: "≤ 3 min"
+  efficiency_frontier_per_run: "≤ 15 min"
+  total_phase_4: "≤ 6 h"
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-05-06"
+    summary: >
+      Initial pre-registration. Sprint 5 family-size 6 added on top of
+      sprint4.yaml@1.0.0 (size 16) → cumulative size 22. Substrate
+      construction (n2v, louvain) and per-substrate compat tables
+      pending Phase 1 / Phase 2 build; SHA256 entries marked TBD.
+      A v1.0.1 patch will fill in graph artefact SHA256 BEFORE any
+      Phase 4 run.

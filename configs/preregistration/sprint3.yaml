@@ -1,0 +1,128 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-05"
+extends: "sprint1.yaml@1.0.0"
+
+hypotheses:
+  - id: H2_compat_candidate_gen
+    text: >
+      Candidate generator на основе user-prefix × item-prefix
+      compatibility достигает 95% full-catalog SASRec-ID NDCG@10 при
+      M ≤ 1000 кандидатов и обгоняет global_pop при том же M.
+  - id: H2a_compat_vs_hsk_prefix3
+    text: >
+      Compat-prefix candidate generator достигает заданного качества при
+      том же или меньшем M, чем real hsk_prefix3 (P1).
+  - id: H2b_compat_real_vs_permuted
+    text: >
+      Compat-prefix candidate generator real значимо лучше permuted_user
+      и permuted_item controls на 3 сидах, по NDCG@10 после SASRec-ID
+      rerank при M=1000.
+
+reference:
+  full_catalog_sasrec_id_ndcg10:
+    seed_42: 0.18957722187042236
+    seed_43: 0.19146941602230072
+    seed_44: 0.1853291243314743
+    mean: 0.18879
+    std: 0.00251
+
+seeds: [42, 43, 44]
+
+metrics:
+  primary: NDCG@10
+  secondary:
+    - Recall@10
+    - HitRate@10
+    - candidate_recall@M
+    - long_tail_recall@10
+    - item_coverage@10
+    - novelty@10
+  k: 10
+
+M_list: [50, 100, 200, 500, 1000, 2000, 5000, 10000]
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+
+decision_rules:
+  H2_compat_candidate_gen:
+    quality_fraction_threshold: 0.95
+    quality_fraction_reference: full_catalog_sasrec_id_ndcg10
+    M_at_threshold_max: 1000
+    primary_metric: NDCG@10
+    must_outperform_at_M:
+      M: 1000
+      against:
+        - global_pop
+        - compat_permuted_user
+      delta_threshold_absolute: 0.005
+      p_adj_max: 0.05
+      sign_consistency_min_seeds: 3
+  H2a_compat_vs_hsk_prefix3:
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    M: 1000
+    family_baseline: hsk_prefix3_distinct_real
+    note: >
+      Secondary; H2 PASS does not require this. If H2a PASS, the framing
+      strengthens to "compat-prefix is the strongest candidate generator
+      across the M-sweep". If H2a FAIL but H2 PASS, the framing is
+      "compat-prefix matches hsk_prefix3 at the 95%-budget but does not
+      strictly dominate".
+  H2b_compat_real_vs_permuted:
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    M: 1000
+    controls:
+      - compat_permuted_user
+      - compat_permuted_item
+      - compat_random_hash_item
+
+multiple_comparisons:
+  primary_family:
+    sprint1_carryover:
+      - H1_compat_reranker__real_vs_permuted_user
+      - H1_compat_reranker__real_vs_permuted_item
+      - H1_compat_reranker__real_vs_stats_only
+      - H3_substrate_matters__real_vs_random_hash
+      - H2a_already_partial
+      - H2b_already_partial
+    sprint3_added:
+      - H2_compat_candidate_gen__real_vs_global_pop_at_M1000
+      - H2_compat_candidate_gen__real_vs_compat_permuted_user_at_M1000
+      - H2a_compat_vs_hsk_prefix3_at_M1000
+  family_size: 9
+  exploratory_analyses_separate_correction: true
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.180 - 0.170 = +0.010"
+
+negative_definition: >
+  H2 is reported NEGATIVE iff (M-at-95%-threshold > 1000) OR (Δ vs global_pop
+  at M=1000 ≤ 0) OR (p_adj > 0.05 across the H2 sub-family of size 3) OR
+  (sign inconsistent across 3 seeds). INCONCLUSIVE iff M-at-95%-threshold
+  is between 1000 and 2000 AND |Δ vs global_pop at M=1000| < 0.005 AND
+  bootstrap CI half-width covers zero — i.e. the experiment did not have
+  power to reject the null but also did not point to a clear conclusion.
+
+frozen_artifacts:
+  splits_metadata: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  hsk_user_codes_seed42: 3d127c3f250be03d3ad6801aecb9df9f380321acf389fcab0d21f6c5eeedf8c9
+  hsk_user_codes_seed43: c77f8d695bea13d05e4b2afe0aadbbe52f1f94b6747e5c460bf342459341d02b
+  hsk_user_codes_seed44: 044bdf81e12f80bddfeeec4d14c07ef1ae9be065080a741247a85d1c880ab47b
+  hsk_item_codes_seed42: ae4219eeabafdf37946aceba115aef3b4db0bb044955d0990452830bc0e598dd
+  hsk_item_codes_seed43: d203994335f7c4a00e1af86a774d64d60de4286334ff34da26dd1dbe83355d57
+  hsk_item_codes_seed44: 0cf0776c662ecc3a461a000114361235a8b7aec6d179937a335dcf4c2612557e
+  compat_tables_seed42: 19bfd1df90949fad0ad58300daa3d22ffbd7cf8859cd3e53681692d941986065
+  compat_tables_seed43: 3ef946cb429d9359f28404bc0f12ec2a3683b9559265579a91f3dc447a9baa57
+  compat_tables_seed44: a4baf1b26f5834f7d18f1dd53fde1813186e3bf37701e6c858f9f23660ce2259

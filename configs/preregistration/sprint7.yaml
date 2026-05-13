@@ -1,0 +1,545 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-07"
+extends: "sprint6.yaml@1.0.1"
+
+hypotheses:
+  - id: H_S7_1_compat_hsk_vs_flat
+    text: >
+      CatBoost compat reranker preset compat_strong на user-side HSK
+      content [16,8,8] (Sprint 2 baseline) даёт Δ NDCG@10 ≥ +0.005 vs
+      best flat-kmeans K (из K ∈ {256, 1024, 4096}, item-side
+      зафиксирован HSK content) на test, p_adj_holm8 < 0.05, sign 3/3,
+      n=1500. Тестирует, нужна ли иерархия user-side для compat lookup.
+  - id: H_S7_2_compat_pq_vs_random
+    text: >
+      CatBoost compat reranker preset compat_pq (user-side PQ M=3 × K=256,
+      24-bit nominal budget = 3 × 8) даёт Δ NDCG@10 ≥ +0.003 vs
+      compat_random_hash_user (uid-stable random shuffle на K=4096 buckets,
+      12-bit single-level) на test, p_adj_holm8 < 0.05, sign 3/3, n=1500.
+      Sanity control: PQ structure carries signal vs equal-cardinality
+      random shuffle (matched на observed leaf cardinality K=4096, NOT
+      на nominal bit budget — PQ имеет 24 nominal bits, random hash 12).
+      Test проверяет, что product-quantization несёт content signal, а
+      не cardinality-effect.
+  - id: H_S7_3_candgen_louvain_vs_flat
+    text: >
+      Louvain user × Louvain item candidate generator (Sprint 5 H8b PASS)
+      даёт Δ NDCG@10 ≥ +0.005 vs best flat-kmeans-K user × HSK content item
+      compat candgen на test @ M=1000, p_adj_holm8 < 0.05, sign 3/3,
+      n=8428. Тестирует, важна ли иерархия user-side для candgen.
+  - id: H_S7_4_codemf_hsk_vs_flat
+    text: >
+      CodeOnlyMF user-side HSK content [16,8,8] hierarchical learnable
+      (Sprint 1 baseline) даёт Δ NDCG@10 ≥ +0.003 vs CodeOnlyMF flat
+      k-means K=4096 single-level (D=1, K=4096, code_kind=learnable) на
+      test, p_adj_holm8 < 0.05, sign 3/3, n=8428. Тестирует, важна ли
+      иерархия в самой простой модели поверх кодов.
+  - id: H_S7_5_capacity_knee_24bit
+    text: >
+      Существует user-side configuration с bit-budget ≤ 24 бит, NDCG@10
+      которой в пределах 0.003 от лучшей configuration в sweep (D ∈ {2,4,6,8}
+      × K ∈ {32, 64, 256, 1024} + HSK [16,8,8] = 28b + HSK [1024,256,64,16]
+      = 40b) на 3/3 сидах в обеих downstream tasks (CodeOnlyMF + CatBoost
+      compat reranker). Knee criterion = «capacity saturates ≤ 24 бит».
+  - id: H_S7_6_compat_level2_carries
+    text: >
+      CatBoost compat reranker с level_mask=2 (только level-2 HSK code,
+      raw-encoded) даёт NDCG@10 в пределах 0.005 от all-levels baseline
+      (Sprint 2 compat_strong/compat_real) на 3/3 сидах, n=1500.
+      Mid-level criterion = «mid-level alone carries most of compat signal».
+  - id: H_S7_7a_prefix2_vs_prefix1
+    text: >
+      HSK prefix retrieval с prefix2 (du=2) даёт Δ NDCG@10 ≥ +0.003 vs
+      prefix1 (du=1) на test, p_adj_holm8 < 0.05, sign 3/3, n=8428.
+      Тестирует prefix-granularity gain prefix1 → prefix2.
+  - id: H_S7_7b_prefix3_vs_prefix2_saturates
+    text: >
+      HSK prefix retrieval prefix3 (du=3) минус prefix2 (du=2) даёт
+      Δ NDCG@10 < 0.003 (saturation criterion) на 3/3 сидах, n=8428.
+      В сочетании с H_S7_7a — claim «granularity peaks at depth 2».
+  - id: H_S7_8_substitution_neighbor_far
+    family: exploratory
+    text: >
+      CatBoost compat reranker с user-code substitution на nearest semantic
+      neighbor (1-NN в PCA64 пространстве) теряет меньше NDCG@10, чем
+      substitution на far neighbor (random group ≥ p95 distance) на 3/3
+      сидах, n=1500. Descriptive only, без Holm.
+
+reference:
+  full_catalog_sasrec_id_ndcg10:
+    seed_42: 0.18957722187042236
+    seed_43: 0.19146941602230072
+    seed_44: 0.1853291243314743
+    mean: 0.18879
+    std: 0.00251
+  sprint2_compat_reranker_ndcg10_mean_test:
+    compat_real: 0.10980
+    stats_only: 0.06342
+    delta: 0.04638
+    cohort_size: 1500
+    note: >
+      Sprint 7 H_S7_1, H_S7_2, H_S7_6 baseline. Per-user paired comparison
+      against saved/catboost_compat_compat_strong_compat_real_seed*/per_user_at10.npz.
+  sprint3_efficiency_frontier_ndcg10_mean_test_at_M1000:
+    compat_prefix_pop_real: 0.0232
+    global_pop: 0.1411
+    cohort_size: 8428
+    note: >
+      Sprint 7 H_S7_3 baseline (content-HSK candgen). Sprint 5 H8b Louvain
+      candgen baseline = 0.0288 (vs 0.0232 content) on 3/3 seeds.
+  sprint5_louvain_candgen_ndcg10_at_M1000:
+    compat_prefix_pop_real_louvain: 0.0288
+    delta_vs_content: 0.0056
+    cohort_size: 8428
+    note: Sprint 7 H_S7_3 treatment baseline.
+  sprint1_codemf_ndcg10_mean_test:
+    code_kind_learnable: TBD
+    cohort_size: 8428
+    note: Sprint 7 H_S7_4 baseline (HSK content [16,8,8] hierarchical).
+  sprint1_hsk_retrieval_ndcg10_mean_test:
+    prefix1_distinct_real: TBD
+    prefix2_distinct_real: TBD
+    prefix3_distinct_real: TBD
+    cohort_size: 8428
+    note: Sprint 7 H_S7_7a / H_S7_7b baseline.
+
+seeds: [42, 43, 44]
+
+splits:
+  primary: test
+  secondary_descriptive: val
+
+metrics:
+  primary:
+    - NDCG@10
+  secondary:
+    - Recall@10
+    - HitRate@10
+  k: 10
+
+substrate:
+  item_codes_run: hsk_content_B16-8-8_m5_seed{seed}
+  item_codes_lock: true
+  user_codes_variants:
+    hsk_content:
+      run: hskmeans_B16-8-8_m5_seed{seed}
+      bits: 28
+      hierarchical: true
+    flat_kmeans_K256:
+      run: flat_kmeans_K256_seed{seed}
+      bits: 8
+      hierarchical: false
+    flat_kmeans_K1024:
+      run: flat_kmeans_K1024_seed{seed}
+      bits: 10
+      hierarchical: false
+    flat_kmeans_K4096:
+      run: flat_kmeans_K4096_seed{seed}
+      bits: 12
+      hierarchical: false
+    pq_M3K256:
+      run: pq_M3K256_seed{seed}
+      bits: 24
+      hierarchical: false
+      note: PQ codes serialised as 3-digit base-256 → mapped to single bucket index for compat lookup.
+    pca16_kmeans_K4096:
+      run: pca16_kmeans_K4096_seed{seed}
+      bits: 12
+      hierarchical: false
+      note: >
+        PCA-to-16d (≈90% explained variance per artifacts/pca/pca_on_sasrec_content_seed*_mean/pca_info.json)
+        then flat k-means K=4096. PCA64 was originally planned but
+        sasrec_content vectors are already 64-d (SASRec hidden_dim=64),
+        making PCA64 a near-identity rotation; PCA16 is the meaningful
+        reduction. Updated 2026-05-07 before any artefact built.
+    louvain_user:
+      run: louvain_user_D3_seed{seed}
+      bits: 11
+      hierarchical: true
+      note: Sprint 5 graph substrate, used as treatment for H_S7_3 candgen.
+    rqvae_D{D}_K{K}:
+      run: rqvae_D{D}_K{K}_seed{seed}
+      bits: D * log2(K)
+      hierarchical: true
+      note: H_S7_5 capacity sweep — reuse existing artefacts.
+  random_hash_user_K4096:
+    run: virtual_random_hash_K4096
+    note: >
+      uid-stable random shuffle поверх HSK leaf groups, реализован
+      in-memory in src/catboost_ranker/interactions.py (Sprint 2). Used
+      as control for H_S7_2.
+
+reranker_setup:
+  compat_levels: raw
+  cohort_n: 1500
+  eval_subsample_seed: 42
+  catboost:
+    iterations: 120
+    depth: 6
+    lr: 0.08
+    l2_leaf_reg: 3.0
+    od_wait: 20
+
+method_pairs:
+  RS7_1_compat_hsk_vs_best_flat:
+    treatment: catboost_compat_compat_strong_compat_real
+    baseline: catboost_compat_compat_flat_kmeans_K{best}_compat_real
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  RS7_2_compat_pq_vs_random:
+    treatment: catboost_compat_compat_pq_compat_real
+    baseline: catboost_compat_compat_random_hash_user
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  RS7_3_candgen_louvain_vs_best_flat:
+    treatment: efficiency_frontier_louvain_M1000
+    baseline: efficiency_frontier_flat_kmeans_K{best}_M1000
+    source: saved/efficiency_frontier_*/seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+  RS7_4_codemf_hsk_vs_flat:
+    treatment: codemf_3_7_seed{42,43,44}
+    baseline: codemf_flat_kmeans_K4096_seed{42,43,44}
+    source: saved/codemf_*/per_user_at10.npz
+    cohort_size: 8428
+  RS7_5_capacity_knee:
+    treatment: capacity_sweep_min_budget_le_24bit
+    baseline: capacity_sweep_best_overall
+    source: saved/capacity_sweep_*/per_user_at10.npz
+    cohort_size_codemf: 8428
+    cohort_size_compat: 1500
+    note: >
+      Knee test = within-0.003 criterion on 3/3 seeds in BOTH downstream
+      tasks. Comparison is descriptive (not paired Wilcoxon).
+  RS7_6_compat_level2_only:
+    treatment: catboost_compat_compat_strong_level_mask2_compat_real
+    baseline: catboost_compat_compat_strong_compat_real
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  RS7_7a_prefix2_vs_prefix1:
+    treatment: hsk_retrieval_prefix2_real_seed{42,43,44}
+    baseline: hsk_retrieval_prefix1_real_seed{42,43,44}
+    source: research/hskmeans/saved/hskmeans_*_seed*/per_user.parquet
+    cohort_size: 8428
+  RS7_7b_prefix3_vs_prefix2:
+    treatment: hsk_retrieval_prefix3_real_seed{42,43,44}
+    baseline: hsk_retrieval_prefix2_real_seed{42,43,44}
+    source: research/hskmeans/saved/hskmeans_*_seed*/per_user.parquet
+    cohort_size: 8428
+  RS7_8_substitution_nn_vs_far:
+    treatment: catboost_compat_compat_strong_substitute_nn_seed{42,43,44}
+    baseline: catboost_compat_compat_strong_substitute_far_seed{42,43,44}
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+  note: >
+    Sprint 7 mirrors Sprint 6 protocol. For each primary test:
+    per-user metric averaged across seeds 42/43/44, paired Wilcoxon
+    signed-rank, Holm correction over the family of 8 (local) and
+    cumulatively over 40 (extends sprint6 family of 32). H_S7_5 is
+    a within-0.003 criterion (descriptive, not Wilcoxon). H_S7_6 is
+    a within-0.005 criterion. H_S7_8 is exploratory (no Holm).
+
+decision_rules:
+  H_S7_1_compat_hsk_vs_flat:
+    method_pair: RS7_1_compat_hsk_vs_best_flat
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H_S7_2_compat_pq_vs_random:
+    method_pair: RS7_2_compat_pq_vs_random
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H_S7_3_candgen_louvain_vs_flat:
+    method_pair: RS7_3_candgen_louvain_vs_best_flat
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S7_4_codemf_hsk_vs_flat:
+    method_pair: RS7_4_codemf_hsk_vs_flat
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S7_5_capacity_knee_24bit:
+    method_pair: RS7_5_capacity_knee
+    primary_metric: NDCG@10
+    within_threshold_absolute: 0.003
+    sign_consistency_min_seeds: 3
+    descriptive_only: true
+  H_S7_6_compat_level2_carries:
+    method_pair: RS7_6_compat_level2_only
+    primary_metric: NDCG@10
+    within_threshold_absolute: 0.005
+    sign_consistency_min_seeds: 3
+    n_paired_min: 1500
+  H_S7_7a_prefix2_vs_prefix1:
+    method_pair: RS7_7a_prefix2_vs_prefix1
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+  H_S7_7b_prefix3_vs_prefix2_saturates:
+    method_pair: RS7_7b_prefix3_vs_prefix2
+    primary_metric: NDCG@10
+    delta_threshold_absolute_max: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 5000
+
+headline_decision:
+  hierarchy_matters:
+    condition: >
+      PASS H_S7_1 AND PASS H_S7_4 — иерархия user-side beats flat в
+      обеих positive-zones (CatBoost compat + CodeOnlyMF).
+    consequence: >
+      Claim «hierarchy is necessary, not just bit budget». Усиливает
+      §3.4 (level contribution) и §4.2 (flat/PQ controls) диплома.
+  hierarchy_redundant:
+    condition: >
+      NEGATIVE H_S7_1 AND NEGATIVE H_S7_4 — иерархия не лучше flat в
+      обеих задачах.
+    consequence: >
+      Claim «code budget is sufficient; hierarchy is a parameterization
+      choice, not a substantive lever». Соответствует §H4 ожиданиям плана.
+  capacity_knee_low:
+    condition: >
+      PASS H_S7_5 — knee ≤ 24 бит на обеих задачах.
+    consequence: >
+      Practical claim для §3.3 «полезный budget ≤ 24 бит; reconstruction
+      capacity не критична для downstream».
+  granularity_saturates_at_depth2:
+    condition: >
+      PASS H_S7_6 AND PASS H_S7_7b — mid-level alone carries signal AND
+      prefix3 vs prefix2 saturates.
+    consequence: >
+      Claim для §3.4 «granularity saturates at depth 2; deeper levels
+      add noise, not signal in compat reranker».
+  pq_broken:
+    condition: >
+      NEGATIVE H_S7_2 — PQ ≤ random_hash_user.
+    consequence: >
+      Red flag — PQ implementation проверить (sub-vector partitioning
+      или K assignment broken). Не использовать PQ как central claim.
+  all_negative:
+    condition: >
+      NEGATIVE all of H_S7_1, H_S7_3, H_S7_4, H_S7_6, H_S7_7a, H_S7_7b
+      AND not PASS H_S7_5.
+    consequence: >
+      Sprint 7 закрывается как closure-only (нулевые новые positive
+      claims). H5 case studies + capacity_sweep numbers всё равно идут
+      в диплом для §3.3, §3.4, §4.2, §4.7.
+
+multiple_comparisons:
+  primary_family:
+    sprint1_carryover:
+      - H1_compat_reranker__real_vs_permuted_user
+      - H1_compat_reranker__real_vs_permuted_item
+      - H1_compat_reranker__real_vs_stats_only
+      - H3_substrate_matters__real_vs_random_hash
+      - H2a_already_partial
+      - H2b_already_partial
+    sprint3_added:
+      - H2_compat_candidate_gen__real_vs_global_pop_at_M1000
+      - H2_compat_candidate_gen__real_vs_compat_permuted_user_at_M1000
+      - H2a_compat_vs_hsk_prefix3_at_M1000
+    sprint4_added:
+      - H4a_seg_reranker_low_history
+      - H4b_seg_reranker_mainstreamness_low
+      - H4c_seg_reranker_unstable
+      - H4d_seg_candgen_low_history
+      - H4e_seg_candgen_mainstreamness_low
+      - H4f_seg_candgen_unstable
+      - H5a_cohort_item_coverage
+    sprint5_added:
+      - H6a_n2v_substrate_vs_content_reranker
+      - H6b_louvain_substrate_vs_content_reranker
+      - H7a_n2v_signal_above_stats_only
+      - H7b_louvain_signal_above_stats_only
+      - H8a_n2v_candgen_vs_content_at_M1000
+      - H8b_louvain_candgen_vs_content_at_M1000
+    sprint6_added:
+      - H9a_catboost_prefix_vs_raw
+      - H9b_catboost_prefix_vs_permuted
+      - H10a_codemf_prefix_vs_raw
+      - H10b_codemf_prefix_vs_permuted
+      - H10c_bprmf_prefix_vs_raw
+      - H11a_catboost_adaptive_vs_fixed
+      - H11b_catboost_adaptive_vs_permuted
+      - H11c_hsk_retrieval_adaptive_vs_fixed
+      - H12a_sasrec_gated_prefix_vs_id_baseline
+      - H12b_sasrec_gated_prefix_vs_permuted
+    sprint7_added:
+      - H_S7_1_compat_hsk_vs_flat
+      - H_S7_2_compat_pq_vs_random
+      - H_S7_3_candgen_louvain_vs_flat
+      - H_S7_4_codemf_hsk_vs_flat
+      - H_S7_5_capacity_knee_24bit
+      - H_S7_6_compat_level2_carries
+      - H_S7_7a_prefix2_vs_prefix1
+      - H_S7_7b_prefix3_vs_prefix2_saturates
+  family_size: 40
+  family_size_local_sprint7: 8
+  exploratory_analyses_separate_correction: true
+  note: >
+    Sprint 7 reports two Holm corrections per primary test:
+    `p_adj_holm8` (local Sprint 7, family of 8) is the operative
+    go/no-go. `p_adj_holm_prereg40` (cumulative) — transparency view,
+    mirrors the Sprint 5/6 dual-correction convention.
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.115 - 0.110 = +0.005"
+
+negative_definition: >
+  H_S7_1 / H_S7_2 / H_S7_3 / H_S7_4 / H_S7_7a reported NEGATIVE iff
+  (mean delta ≤ 0) OR (p_adj_holm8 > 0.05) OR (sign inconsistent across
+  3 seeds) OR (n_paired < n_min). H_S7_5 NEGATIVE iff no configuration
+  ≤ 24 bits within the within-threshold on BOTH downstream tasks across
+  3/3 seeds. H_S7_6 NEGATIVE iff |Δ| > within_threshold OR sign
+  inconsistent. H_S7_7b NEGATIVE iff Δ ≥ delta_threshold_absolute_max
+  (i.e. prefix3 still substantively beats prefix2). INCONCLUSIVE iff
+  bootstrap CI half-width covers zero AND p_adj > 0.05.
+
+exploratory:
+  - name: H_S7_8_substitution_neighbor_far
+    note: |
+      CatBoost compat reranker с user-code substitution на nearest
+      semantic neighbor (1-NN в PCA64) теряет меньше NDCG@10 чем
+      substitution на far neighbor (random group ≥ p95). Triggers
+      iff остался compute budget после H_S7_1..7. Descriptive only.
+  - name: flat_kmeans_K_sweep_per_task
+    note: >
+      Per-task K* selection on val (not test) for H_S7_1 / H_S7_3 /
+      H_S7_4. Best K reported as exploratory to avoid double-test on
+      test split.
+  - name: pca_dim_sweep
+    note: >
+      PCA dim ∈ {32, 64, 128} → kmeans K=4096 (only PCA64 in primary).
+      Out of primary family.
+  - name: pq_sub_dim_sweep
+    note: >
+      PQ M ∈ {2, 3, 4, 6} × K=256 (only M=3 in primary). Out of family.
+  - name: level_mask_full_combinations
+    note: >
+      All 7 level masks {1, 2, 3, 12, 13, 23, 123} for compat reranker
+      (only level_mask=2 in primary H_S7_6). Out of family.
+
+frozen_artifacts:
+  splits_metadata: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  hsk_user_train_codes_seed42: 0e03625ce5a2cef90c20eb4abb8ef78c784e49efe25e4d5be984ced1495ea40a
+  hsk_user_train_codes_seed43: a100389a2e16f300cb6f5f977ce71ba18b113f9cdb4a46495f20d728f1f40584
+  hsk_user_train_codes_seed44: 48df43061a85cb47435d0d8d8512226a9d9b43d5e7abd26d8192f7ec1d91109f
+  hsk_item_codes_seed42: bdfe8f27940a0b73614a9363c61ab49a23f661156d99721e8d95253df4ead3ab
+  hsk_item_codes_seed43: 0897361dfe5112fc009682921c18574e8f591d055476978339747bbf6dc94a0d
+  hsk_item_codes_seed44: 2142392cde9ad6d3c64c365af94362b0be4c50a5460eb6f225f68f81a7169adc
+  catboost_compat_real_seed42: d6566fd3fcf6bcfadf094aaaecab7de7a1e52e49cba311d1467fded00b409350
+  catboost_compat_real_seed43: 1fff14ea949a33c639afb2ce46dd2379e2180571310aa35fede110a2674e571e
+  catboost_compat_real_seed44: e6d98d7ca6f072f6c0db6c105308af95b988cbf26eb3147f1554ab8032fdd6e3
+  flat_kmeans_K256_user_codes_seed42: TBD
+  flat_kmeans_K256_user_codes_seed43: TBD
+  flat_kmeans_K256_user_codes_seed44: TBD
+  flat_kmeans_K1024_user_codes_seed42: TBD
+  flat_kmeans_K1024_user_codes_seed43: TBD
+  flat_kmeans_K1024_user_codes_seed44: TBD
+  flat_kmeans_K4096_user_codes_seed42: TBD
+  flat_kmeans_K4096_user_codes_seed43: TBD
+  flat_kmeans_K4096_user_codes_seed44: TBD
+  pq_M3K256_user_codes_seed42: TBD
+  pq_M3K256_user_codes_seed43: TBD
+  pq_M3K256_user_codes_seed44: TBD
+  pca16_kmeans_K4096_user_codes_seed42: TBD
+  pca16_kmeans_K4096_user_codes_seed43: TBD
+  pca16_kmeans_K4096_user_codes_seed44: TBD
+  flat_kmeans_K4096_compat_seed42: TBD
+  flat_kmeans_K4096_compat_seed43: TBD
+  flat_kmeans_K4096_compat_seed44: TBD
+  pq_M3K256_compat_seed42: TBD
+  pq_M3K256_compat_seed43: TBD
+  pq_M3K256_compat_seed44: TBD
+  pca16_kmeans_K4096_compat_seed42: TBD
+  pca16_kmeans_K4096_compat_seed43: TBD
+  pca16_kmeans_K4096_compat_seed44: TBD
+
+sanity_controls:
+  - name: negative_control_treatment_vs_self
+    expected_p_min: 0.99
+    expected_delta_abs_max: 0.0001
+    note: >
+      For each Sprint 7 treatment, paired test of array vs itself →
+      p > 0.99, |Δ| < 0.0001. Harness sanity check.
+  - name: flat_kmeans_determinism
+    rule: >
+      build_flat_user_codes.py с одним seed дважды → SHA256 .npz идентичен
+    note: KMeans(random_state=seed) + fixed init.
+  - name: pq_sub_vector_partition_deterministic
+    rule: >
+      PQ codebooks для M=3 sub-vectors с одним seed → SHA256 идентичен
+      (sub-vector boundaries фиксированы as floor(D/M)).
+    note: Defends against PQ partition drift.
+  - name: flat_compat_table_n_user_groups_matches_K
+    rule: >
+      build_compatibility_tables.py --mode flat → n_user_groups == K
+      на seed 42/43/44.
+    note: Defends against single-level enumeration bug.
+  - name: sprint2_baseline_reproduction_with_level_mask_default
+    rule: >
+      compat_strong/compat_real with default level_mask (=Sprint 2)
+      на content substrate → mean ≈ 0.1098 ± 0.0004 (1e-4 tolerance).
+    note: Defends against level_mask refactor breaking Sprint 2 default.
+  - name: random_hash_user_K4096_matches_sprint2
+    rule: >
+      compat_random_hash_user K=575 (Sprint 2) → mean ≈ 0.0638 ± 0.002.
+      compat_random_hash_user K=4096 (Sprint 7) расширяет битовый бюджет;
+      ожидаемо ≈ same mean (random hash insensitive to K).
+    note: Sanity для H_S7_2 baseline.
+  - name: capacity_sweep_disjoint_runs
+    rule: >
+      Каждая configuration в capacity sweep пишется в отдельный saved/
+      run (capacity_sweep_codemf_D{D}_K{K}_seed{seed}/). No cross-config
+      sharing.
+    note: Defends against config bleed in sweep orchestrator.
+
+wallclock_budget:
+  phase_2a_build_flat_codes: "≤ 30 min total (3 schemes × 3 seeds)"
+  phase_2b_build_flat_compat: "≤ 5 min total"
+  phase_2c_build_capacity_artefacts: "≤ 0 min (reuse Sprint 1-6 RQ-VAE)"
+  phase_3_h4_runs: "≤ 4 h (CatBoost + CodeOnlyMF + Candgen)"
+  phase_4_h1_runs: "≤ 3 h (capacity sweep)"
+  phase_5_h2_runs: "≤ 2 h (level_mask + retrieval)"
+  phase_6_h5_aggregate: "≤ 2 h (case studies + figures)"
+  phase_7_optional_h3: "≤ 1.5 h (substitution probe)"
+  phase_8_stats_writeup: "≤ 1 h"
+  total: "≤ 13 h"
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-05-07"
+    summary: >
+      Initial pre-registration. Sprint 7 family-size 8 added on top of
+      sprint6.yaml@1.0.1 (size 32) → cumulative size 40. Five sub-blocks:
+      H4 flat/PQ controls (priority 1, H_S7_1..4), H1 capacity sweep
+      (priority 2, H_S7_5), H2 level contribution (priority 3, H_S7_6 +
+      H_S7_7a/b), H5 qualitative case studies (priority 4, doc-only no
+      hypothesis), H3 code substitution (priority 5, exploratory
+      H_S7_8 only). Substrate item-side locked at HSK content [16,8,8]
+      m5; user-side variants enumerated. Reranker uses raw HSK levels
+      (Sprint 6 sanity_inversion lock). SASRec retraining out of scope.
+      Flat/PQ user codes + flat compat tables — TBD freeze in v1.0.1
+      after Phase 2 build. Sprint 1 baselines for H_S7_4 / H_S7_7a/b
+      — TBD freeze in v1.0.1.

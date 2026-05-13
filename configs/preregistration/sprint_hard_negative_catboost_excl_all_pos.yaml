@@ -1,0 +1,171 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-13"
+extends: "sprint_hard_negative_catboost.yaml@1.0.0"
+
+sprint_id: "sprint_hard_negative_catboost_excl_all_pos"
+
+loss_functions: [YetiRank, PairLogit]
+
+feature_presets:
+  - id: sasrec_only
+    preset_name: "sasrec_only"
+    compat_control: none
+    description: "CatBoost(sasrec_score + auto user/item scalar stats)"
+  - id: sasrec_stats
+    preset_name: "stats_only"
+    compat_control: none
+    description: "CatBoost(user/item scalar stats only; no SASRec-score feature)"
+  - id: sasrec_stats_semantic_real
+    preset_name: "sasrec_strong"
+    compat_control: compat_real
+    description: "sasrec_score + Sprint 2 compat_strong (real)"
+  - id: sasrec_stats_semantic_permuted
+    preset_name: "sasrec_strong"
+    compat_control: compat_permuted_user
+    description: "sasrec_score + Sprint 2 compat_strong (uid-stable permuted)"
+
+
+candidate_pool:
+  source: SASRec_ID_full_catalog
+  top_M_per_user: 1000
+  state_per_split: split_aware
+
+group_structure:
+  group_size: 20
+  n_negatives_per_group: 19
+  positive_first_in_group: true
+  draw: uniform_without_replacement_from_pool_minus_all_known_user_positives_train_val_test
+
+negative_filter:
+  exclude_all_user_positives: true
+  source_parquets: [train, val, test]
+  rationale: >
+    SASRec top-M ranks the user's own clicked items high. Without this
+    exclusion they leak into the negative pool as label=0, teaching the
+    listwise CatBoost to de-rank items the user likes — a false-negative
+    contamination flagged by code review. See Стадия 4 of
+    `docs/fix_instruction.md`.
+
+seeds: [42, 43, 44]
+top_k: 10
+
+cohort:
+  type: diagnostic_1500
+  eval_user_selection: fixed_diagnostic_cohort
+  rationale: >
+    Same 1500-user diagnostic cohort as the legacy sprint — direct paired
+    comparison cell-by-cell with the legacy runs (and with the closed P3
+    pointwise reranker).
+
+hypotheses:
+  - id: HN1_excl
+    text: >
+      [Re-test under exclude_all_user_positives fix] The listwise CatBoost
+      with sasrec_score + stats + semantic_compat (real) beats the listwise
+      CatBoost with sasrec_score + stats by NDCG@10 ≥ +0.003 on test,
+      under local Holm-8.
+    direction: greater
+    threshold: 0.003
+  - id: HN2_excl
+    text: >
+      [Re-test under exclude_all_user_positives fix] The listwise CatBoost
+      with sasrec_score + stats + semantic_compat (real) beats the same
+      reranker with permuted semantic compatibility by NDCG@10 ≥ +0.003 on
+      test. Isolates semantic signal from any listwise / hard-negative
+      setup effect — the cleanest test of whether the C10 effect survives
+      the contamination fix.
+    direction: greater
+    threshold: 0.003
+  - id: HN3_excl
+    text: >
+      [Re-test under exclude_all_user_positives fix] The best listwise
+      CatBoost preset beats the SASRec original top-K ranking (no CatBoost)
+      by NDCG@10 > 0 on test.
+    direction: greater
+    threshold: 0.000
+  - id: HN4_excl
+    text: >
+      [Re-test under exclude_all_user_positives fix] The listwise CatBoost
+      with sasrec_score + stats beats stats-only by NDCG@10 ≥ +0.001.
+    direction: greater
+    threshold: 0.001
+
+metrics:
+  primary:
+    - NDCG@10
+  secondary:
+    - capped_Recall@10
+    - capped_Recall@100
+    - item_coverage@10
+    - candidate_recall@1000
+  k: 10
+
+statistics:
+  test: wilcoxon_signed_rank
+  per_user_aggregation: mean_across_seeds
+  alternative: greater
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+  bootstrap_seed: 0
+  family_size_local: 8
+
+decision_rule: |
+  PASS iff
+    mean_delta_test >= threshold
+    AND p_adj_holm_local8 < 0.05
+    AND sign_consistent_3_of_3
+    AND n_paired >= 1000
+
+multiple_comparisons:
+  local_family:
+    size: 8
+    correction: holm
+    column: p_adj_holm_local8
+  cumulative_family:
+    inherits_from: "sprint_hard_negative_catboost.yaml@1.0.0"
+    rationale: >
+      Separate family. The legacy sprint's Holm-8 decisions are preserved
+      bit-for-bit (artifacts not regenerated). This sprint introduces a
+      fresh local Holm-8 family for the excl_all_pos re-test.
+
+negative_definition: >
+  HN1_excl / HN2_excl / HN3_excl / HN4_excl NEGATIVE for a (loss_function)
+  cell iff (mean_delta_test < threshold) OR (p_adj_holm_local8 >= 0.05) OR
+  (sign inconsistent across 3 seeds).
+
+headline_decisions:
+  c10_robust: >
+    HN1_excl ∧ HN2_excl PASS on at least one of {YetiRank, PairLogit}
+    → C10 robust to the false-negative-contamination fix. Add corroborative
+    note to claim C10 in final_claims_for_thesis (no number changes; this
+    sprint's CSV is the corroboration source).
+  c10_attenuated: >
+    HN1_excl ∨ HN2_excl PASS on at least one cell BUT mean Δ shrinks by
+    >50% vs the legacy sprint → C10 partially attenuated. Add caveat to
+    C10 quoting both effect sizes and the contamination source. Do NOT
+    rewrite C10 number.
+  c10_artifactual: >
+    All HN1_excl ∧ HN2_excl NEGATIVE on both loss functions
+    → C10 was an artifact of false-negative contamination. Add a new
+    claim C10b (NEGATIVE / refuted under fix) to final_claims_for_thesis
+    AND add a "refuted-by-C10b" pointer to C10's row (do NOT remove C10 —
+    keep both for transparency and provenance).
+
+delta_units: absolute_units_of_NDCG_at_10
+
+frozen_artifacts:
+  splits_metadata: TBD
+  sasrec_id_seed42: TBD
+  sasrec_id_seed43: TBD
+  sasrec_id_seed44: TBD
+  compat_tables_seed42: TBD
+  compat_tables_seed43: TBD
+  compat_tables_seed44: TBD
+  hsk_user_codes_seed42: TBD
+  hsk_user_codes_seed43: TBD
+  hsk_user_codes_seed44: TBD
+  hardneg_baseline_sasrec_order_seed42: REUSE_LEGACY
+  hardneg_baseline_sasrec_order_seed43: REUSE_LEGACY
+  hardneg_baseline_sasrec_order_seed44: REUSE_LEGACY

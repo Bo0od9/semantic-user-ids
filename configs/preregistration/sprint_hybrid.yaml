@@ -1,0 +1,186 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-13"
+extends: "sprint7.yaml@1.0.0"
+
+hypotheses:
+  - id: F8_H_hybrid_acc
+    text: >
+      Allocation-then-pad hybrid (source_a + compat_real) на val-best (K1*, K2*)
+      non-inferior к strongest pure baseline по NDCG@10 на test, threshold
+      |Δ| < 0.005, для каждой из 3 пар × 2 seen-policy cells.
+  - id: F8_H_hybrid_cov
+    text: >
+      Тот же hybrid строго улучшает item_coverage@10 vs strongest pure baseline,
+      Δ > 0, p_adj_holm_localfamily6 < 0.05, sign 3/3.
+
+merge_strategy:
+  name: allocation_then_pad
+  formula: |
+    for each user u:
+      primary = top_K1(source_A[u]) ⊕ top_K2(source_B[u])    # priority preserving
+      deduped = union_with_priority(primary, fallback=[], M=K1+K2)
+      return    pad_to_M_excluding(deduped, global_pop_fallback, M,
+                                   forbidden=seen_set if exclude_seen else set())
+  preconditions:
+    - K1 >= 0 and K2 >= 0 and K1 + K2 > 0
+    - K1 <= M_src and K2 <= M_src
+    - source_a.shape == source_b.shape
+  notes:
+    - Source A имеет priority над source B при collision.
+    - Tie-breaking при дедупликации — порядок появления (sequential).
+    - Defensive double-mask: финальный pad ещё раз применяет forbidden.
+    - pad_to_M_excluding идемпотентен по отношению к forbidden set.
+
+source_pairs:
+  - [global_pop, compat_prefix_pop_real]
+  - [hsk_prefix3_distinct_real, compat_prefix_pop_real]
+  - [continuous_knn, compat_prefix_pop_real]
+
+allocation_grid:
+  M_1000: [[900, 100], [800, 200], [700, 300]]
+  M_100:  [[90, 10], [80, 20], [70, 30]]
+
+M_list: [100, 1000]
+seen_policies: [keep_seen, exclude_seen]
+seeds: [42, 43, 44]
+top_k: 10
+
+metrics:
+  primary:
+    - NDCG@10
+    - item_coverage@10
+  secondary:
+    - Recall@10
+    - candidate_recall@M
+    - long_tail_recall@10
+    - intra_list_diversity@10
+    - novelty@10
+    - gini@10
+  k: 10
+
+statistics:
+  acc_endpoint:
+    test: wilcoxon_signed_rank
+    per_user_aggregation: mean_across_seeds
+    alternative: two_sided
+    correction: holm
+    alpha: 0.05
+    n_bootstrap: 10000
+  cov_endpoint:
+    test: aggregate_consistency
+    decision_rule: mean_delta > 0 AND sign_3_of_3 (each per-seed Δ > 0)
+    bootstrap_seeds_only: true
+    correction: none
+    no_p_value: true
+
+val_best_selection:
+  rule: argmax val_mean_rerank_ndcg10_across_seeds at M=1000
+  tie_breaking: min K2
+  scope: per (source_pair, seen_policy)
+  rationale: >
+    Tie-break favoring min K2 не «переусиливает» compat (B) artificially когда
+    несколько allocation points показывают равный val NDCG@10. Это
+    консервативный выбор, ближе к pure-A baseline.
+
+strongest_pure_baseline:
+  pool:
+    - source_a_pure
+    - source_b_pure
+    - global_pop_pure
+  selection: argmax val_mean_rerank_ndcg10
+  applied_to: [acc_endpoint, cov_endpoint]
+  rationale: >
+    Trade-off claim: hybrid замещает strongest_pure_acc; на этом baseline'е
+    проверяем (a) non-inferiority NDCG@10, (b) superiority item_coverage@10.
+    Pure compat (B) обычно имеет highest coverage в pool, но низший NDCG —
+    использование его как cov-baseline сделало бы superiority claim trivially
+    NEGATIVE (hybrid не может beat pure compat на coverage). Правильная
+    формулировка: hybrid должен beat strongest_pure_acc по coverage **без
+    жертвы accuracy**.
+  notes:
+    - Для pair с source_a == global_pop pool effectively = [source_a, source_b] (дедуп).
+    - Один baseline для обоих endpoints — это правильный trade-off claim.
+
+decision_rules:
+  F8_H_hybrid_acc:
+    threshold_abs: 0.005
+    rule: >
+      PASS iff bootstrap_ci_lo_test > -0.005 (non-inferiority at 95% CI)
+      AND mean_delta_test > -0.005 (point estimate) AND sign_3_of_3.
+      p_adj_holm_local3 reported for transparency (it tests significance of
+      non-zero difference, not non-inferiority directly).
+    rationale: >
+      Bootstrap CI lower bound > -threshold = corrected one-sided TOST at the
+      95% confidence level. Threshold 0.005 = ~5% от absolute NDCG@10 (typical
+      SASRec baseline ~0.19), что соответствует методологическому стандарту
+      проекта (sprint7, block D D2 — также |Δ| < 0.005 / 0.001).
+  F8_H_hybrid_cov:
+    rule: >
+      PASS iff mean_delta_test_aggregate > 0 AND sign_3_of_3 (each per-seed
+      Δ > 0). No bootstrap CI / p-value — coverage is set-cardinality, не
+      per-user; используется aggregate consistency check (зеркало S4_H5a).
+    rationale: >
+      item_coverage@10 = |unique items recommended across all users| / n_items;
+      это не per-user metric и paired Wilcoxon к ней не применим. Используем
+      ту же методологию, что и для closed C5 (aggregate consistency).
+
+multiple_comparisons:
+  acc_family:
+    local_family_size_per_policy: 3
+    cumulative_family_size: 57
+    legacy_decisions_preserved: true
+  cov_family:
+    correction: none
+    rationale: aggregate consistency check, n_seeds=3 not amenable to Holm
+  notes:
+    - Local Holm-3 within one policy: колонка p_adj_holm_localfamily3.
+    - Cumulative Holm-57 включается в новый stats CSV как p_adj_holm_prereg57.
+    - Persisted predecessor CSVs (sprint3/sprint4/sprint7/block_d) НЕ перезаписываются.
+
+delta_units: absolute_units_of_the_metric
+
+negative_definition: >
+  F8_H_hybrid_acc NEGATIVE для cell (pair, policy) iff (mean_delta_test ≤ -0.005)
+  OR (bootstrap_ci_lo ≤ -0.005) OR (sign inconsistent across 3 seeds).
+  F8_H_hybrid_cov NEGATIVE для cell (pair, policy) iff
+  (mean_delta_test_aggregate ≤ 0) OR (sign inconsistent across 3 seeds, т.е.
+  не все 3 per-seed aggregate Δ > 0).
+  Overall claim C9 (POSITIVE_TRADE_OFF) — если хотя бы одна (pair, policy)
+  cell PASS на обоих endpoints simultaneously; иначе claim status DESCRIPTIVE
+  или NEGATIVE.
+
+compute_reuse:
+  pure_baseline_per_uid_metrics:
+    source: saved/efficiency_frontier_{policy}/seed{seed}/per_user.parquet
+    fallback: run inline if file missing or config mismatch
+    flag: --reuse-pure-from-frontier (default true)
+  rationale: >
+    Raw candidate arrays не персистированы в frontier; для honest strongest_pure
+    baseline переиспользуем per-uid NDCG@10 / Recall@10 и coverage@10 из
+    existing frontier per_user.parquet. Hybrid sources регенерируются inline
+    один раз per seed × policy × pair (cheap merge поверх grid).
+
+frozen_artifacts:
+  splits_metadata: TBD
+  hsk_user_codes_seed42: TBD
+  hsk_user_codes_seed43: TBD
+  hsk_user_codes_seed44: TBD
+  hsk_item_codes_seed42: TBD
+  hsk_item_codes_seed43: TBD
+  hsk_item_codes_seed44: TBD
+  compat_tables_seed42: TBD
+  compat_tables_seed43: TBD
+  compat_tables_seed44: TBD
+  sasrec_id_seed42: TBD
+  sasrec_id_seed43: TBD
+  sasrec_id_seed44: TBD
+  sasrec_content_seed42_mean: TBD
+  sasrec_content_seed43_mean: TBD
+  sasrec_content_seed44_mean: TBD
+  efficiency_frontier_keep_seen_seed42: TBD
+  efficiency_frontier_keep_seen_seed43: TBD
+  efficiency_frontier_keep_seen_seed44: TBD
+  efficiency_frontier_exclude_seen_seed42: TBD
+  efficiency_frontier_exclude_seen_seed43: TBD
+  efficiency_frontier_exclude_seen_seed44: TBD

@@ -1,0 +1,321 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-05"
+extends: "sprint3.yaml@1.0.0"
+
+hypotheses:
+  - id: H4a_seg_reranker_low_history
+    text: >
+      Sprint 2 compat reranker (compat_real preset compat_strong vs
+      stats_only) даёт Δ NDCG@10 ≥ +0.005 на сегменте low_history (history
+      length quartile 1) на test split.
+  - id: H4b_seg_reranker_mainstreamness_low
+    text: >
+      Sprint 2 compat reranker даёт Δ NDCG@10 ≥ +0.005 на сегменте
+      mainstreamness_low (quartile 1 of mean log10(distinct_pop+1) over
+      train history).
+  - id: H4c_seg_reranker_unstable
+    text: >
+      Sprint 2 compat reranker даёт Δ NDCG@10 ≥ +0.005 на сегменте
+      semantic_stability_unstable (HSK level-1 train code != test code).
+  - id: H4d_seg_candgen_low_history
+    text: >
+      Sprint 3 compat candidate generator (compat_prefix_pop_real vs
+      global_pop @ M=1000, post-rerank) даёт Δ NDCG@10 ≥ +0.005 на
+      сегменте low_history.
+  - id: H4e_seg_candgen_mainstreamness_low
+    text: >
+      Sprint 3 compat candidate generator даёт Δ NDCG@10 ≥ +0.005 на
+      сегменте mainstreamness_low.
+  - id: H4f_seg_candgen_unstable
+    text: >
+      Sprint 3 compat candidate generator даёт Δ NDCG@10 ≥ +0.005 на
+      сегменте semantic_stability_unstable.
+  - id: H5a_cohort_item_coverage
+    text: >
+      Sprint 3 compat candidate generator даёт cohort-level item_coverage@10
+      на ≥ +0.05 absolute units выше global_pop @ M=1000 на test split,
+      sign positive в каждом из 3 сидов.
+
+reference:
+  full_catalog_sasrec_id_ndcg10:
+    seed_42: 0.18957722187042236
+    seed_43: 0.19146941602230072
+    seed_44: 0.1853291243314743
+    mean: 0.18879
+    std: 0.00251
+  sprint2_compat_reranker_ndcg10_mean_test:
+    compat_real: 0.10980
+    stats_only: 0.06342
+    delta: 0.04638
+    cohort_size: 1500
+  sprint3_compat_cand_gen_at_M1000_test:
+    compat_real_ndcg10: 0.0232
+    global_pop_ndcg10: 0.1411
+    compat_real_item_coverage: 0.116
+    global_pop_item_coverage: 0.004
+    cohort_size: 8428
+
+seeds: [42, 43, 44]
+
+splits:
+  primary: test
+  secondary_descriptive: val
+
+metrics:
+  primary:
+    - NDCG@10
+    - item_coverage@10
+  secondary:
+    - Recall@10
+    - HitRate@10
+    - long_tail_recall@10
+    - novelty@10
+    - intra_list_diversity@10
+    - gini@10
+  k: 10
+
+method_pairs:
+  R1_compat_reranker:
+    treatment: catboost_compat_compat_strong_compat_real
+    baseline: catboost_compat_stats_only
+    source: saved/catboost_compat_*_seed{42,43,44}/per_user_at10.npz
+    cohort_size: 1500
+  R2_compat_candgen_at_M1000:
+    treatment: compat_prefix_pop_real
+    baseline: global_pop
+    M: 1000
+    source: saved/efficiency_frontier/seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+  R3_compat_vs_hsk_prefix3_at_M1000:
+    treatment: compat_prefix_pop_real
+    baseline: hsk_prefix3_distinct_real
+    M: 1000
+    source: saved/efficiency_frontier/seed{42,43,44}/per_user.parquet
+    cohort_size: 8428
+    note: exploratory (R3) — not in primary family.
+
+segments:
+  source_artifact: data/splits_metadata.json
+  source_sha256: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  computed_from: scripts/_compute_sprint4_boundaries.py
+  cohort_for_quartiles: train_users
+
+  by_history_length:
+    method: quartiles
+    boundaries: [506, 4243]
+    group_labels: [low_history, mid_history, high_history]
+    primary_segment_for_h4: low_history
+
+  by_mainstreamness:
+    method: quartiles
+    metric: mean_log10_distinct_pop_plus_1_over_train_history
+    boundaries: [1.97437, 2.53265]
+    group_labels: [mainstreamness_low, mainstreamness_mid, mainstreamness_high]
+    train_sizes: {low: 2204, mid: 4407, high: 2204}
+    primary_segment_for_h4: mainstreamness_low
+
+  by_semantic_stability:
+    method: binary
+    metric: hsk_level_1_train_code_equals_test_code
+    source_train_codes: research/hskmeans/artifacts/user_codes/hskmeans_B16-8-8_m5_seed{seed}/train_codes.npy
+    source_test_codes: research/hskmeans/artifacts/user_codes/hskmeans_B16-8-8_m5_seed{seed}/test_codes.npy
+    group_labels: [semantic_stability_stable, semantic_stability_unstable]
+    primary_segment_for_h4: semantic_stability_unstable
+
+  by_item_popularity:
+    method: quartiles
+    metric: distinct_user_count_per_item_train
+    boundaries: [3, 18]
+    group_labels: [tail_items, torso_items, head_items]
+    n_items: {tail: 84880, torso: 112986, head: 63061}
+  by_tailness:
+    method: quartiles
+    metric: fraction_of_train_history_in_bottom_quartile_popularity
+    boundaries: [0.000432, 0.029422]
+    group_labels: [tailness_low, tailness_mid, tailness_high]
+    train_sizes: {low: 2204, mid: 4407, high: 2204}
+  by_taste_entropy:
+    method: quartiles
+    metric: shannon_entropy_over_lvl1_item_codes_in_distinct_history
+    boundaries: [2.0000, 3.5609]
+    group_labels: [taste_entropy_low, taste_entropy_mid, taste_entropy_high]
+    train_sizes: {low: 2189, mid: 4422, high: 2204}
+  by_repeatness:
+    method: quartiles
+    metric: one_minus_n_distinct_over_n_listens
+    boundaries: [0.34720, 0.73488]
+    group_labels: [repeatness_low, repeatness_mid, repeatness_high]
+    train_sizes: {low: 2204, mid: 4407, high: 2204}
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+
+decision_rules:
+  H4a_seg_reranker_low_history:
+    method_pair: R1_compat_reranker
+    segment: low_history
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 100
+  H4b_seg_reranker_mainstreamness_low:
+    method_pair: R1_compat_reranker
+    segment: mainstreamness_low
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 100
+  H4c_seg_reranker_unstable:
+    method_pair: R1_compat_reranker
+    segment: semantic_stability_unstable
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 100
+  H4d_seg_candgen_low_history:
+    method_pair: R2_compat_candgen_at_M1000
+    segment: low_history
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 500
+  H4e_seg_candgen_mainstreamness_low:
+    method_pair: R2_compat_candgen_at_M1000
+    segment: mainstreamness_low
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 500
+  H4f_seg_candgen_unstable:
+    method_pair: R2_compat_candgen_at_M1000
+    segment: semantic_stability_unstable
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    n_paired_min: 500
+  H5a_cohort_item_coverage:
+    method_pair: R2_compat_candgen_at_M1000
+    segment: all
+    primary_metric: item_coverage@10
+    delta_threshold_absolute: 0.05
+    sign_consistency_min_seeds: 3
+    bootstrap_ci_lower_must_exceed: 0.0
+    statistical_method: paired_bootstrap_over_seeds
+    n_bootstrap: 10000
+    note: >
+      Слабый стат (n=3 paired observations); PASS требует одновременно
+      mean Δ ≥ +0.05, sign 3/3, bootstrap CI lower > 0.
+
+multiple_comparisons:
+  primary_family:
+    sprint1_carryover:
+      - H1_compat_reranker__real_vs_permuted_user
+      - H1_compat_reranker__real_vs_permuted_item
+      - H1_compat_reranker__real_vs_stats_only
+      - H3_substrate_matters__real_vs_random_hash
+      - H2a_already_partial
+      - H2b_already_partial
+    sprint3_added:
+      - H2_compat_candidate_gen__real_vs_global_pop_at_M1000
+      - H2_compat_candidate_gen__real_vs_compat_permuted_user_at_M1000
+      - H2a_compat_vs_hsk_prefix3_at_M1000
+    sprint4_added:
+      - H4a_seg_reranker_low_history
+      - H4b_seg_reranker_mainstreamness_low
+      - H4c_seg_reranker_unstable
+      - H4d_seg_candgen_low_history
+      - H4e_seg_candgen_mainstreamness_low
+      - H4f_seg_candgen_unstable
+      - H5a_cohort_item_coverage
+  family_size: 16
+  family_size_local_sprint4: 7
+  exploratory_analyses_separate_correction: true
+  note: >
+    Sprint 4 reports two Holm corrections per primary test:
+    `p_adj_holm7` (local Sprint 4, family of 7) is the operative go/no-go.
+    `p_adj_holm_prereg16` (cumulative) — transparency view, mirrors the
+    Sprint 3 dual-correction convention.
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.110 - 0.064 = +0.046"
+
+negative_definition: >
+  Любая H4* reported NEGATIVE iff (mean delta ≤ 0) OR (p_adj_holm7 > 0.05)
+  OR (sign inconsistent across 3 seeds). INCONCLUSIVE iff (n_paired < n_min
+  для cell) OR (mean delta ∈ (0, 0.005) AND p_adj > 0.05 AND bootstrap CI
+  half-width covers zero). H5a NEGATIVE iff (mean delta < 0.05) OR (sign
+  not 3/3) OR (bootstrap CI lower ≤ 0).
+
+frozen_artifacts:
+  splits_metadata: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  train_parquet: 3e86e3ffffd0288d75283a2f249b410d28ae844cba8cd1179a7bf1fc1525382b
+  test_parquet: a0c04ab7e8365130a59ad392f2df10c4226e99de0de39e65e96e07e4391256ec
+  hsk_user_train_codes_seed42: 0e03625ce5a2cef90c20eb4abb8ef78c784e49efe25e4d5be984ced1495ea40a
+  hsk_user_train_codes_seed43: a100389a2e16f300cb6f5f977ce71ba18b113f9cdb4a46495f20d728f1f40584
+  hsk_user_train_codes_seed44: 48df43061a85cb47435d0d8d8512226a9d9b43d5e7abd26d8192f7ec1d91109f
+  hsk_user_test_codes_seed42: 40c6264eb0e6765e6c50a0b0f5a2c5525899f9f7db29d661dd74b169ebdb1e81
+  hsk_user_test_codes_seed43: 62feb907a3683142497cf6b6b92ec83b721fc178f6249c638d11a1bcdcafd64b
+  hsk_user_test_codes_seed44: ab7e5a93fa301d03253a24fb3b9c7ac4f851ab68033c545756d9889aeb4b8797
+  hsk_user_train_user_ids: 9b6c8bdd876c56d80e1c1e7b2c11724d04b8e2d49a48e4dce1aa7f0485798de0
+  hsk_user_test_user_ids: aba6099e2d5efc03ffe121301c47800126614fc4d326f170abdc62ace4b395eb
+  hsk_item_codes_seed42: bdfe8f27940a0b73614a9363c61ab49a23f661156d99721e8d95253df4ead3ab
+  hsk_item_codes_seed43: 0897361dfe5112fc009682921c18574e8f591d055476978339747bbf6dc94a0d
+  hsk_item_codes_seed44: 2142392cde9ad6d3c64c365af94362b0be4c50a5460eb6f225f68f81a7169adc
+  hsk_item_ids: 18de99dddd78e52803a8a50c048dcc12d3c70dfc6706ee163058c3da46f35ec7
+  effi_per_user_seed42: 68577b6c2cb747351704bed5d7896c8e529beeb3f8d11c97ff4826e02047d00e
+  effi_per_user_seed43: 53245b2c069307fb5f11e3027ae9a9f4339f3653656a6b1b48da8e2e408a7954
+  effi_per_user_seed44: 8053a68f619342f6a530bbf26adb0ba1f6346d9cb278454a7e6068274774787b
+  effi_summary_seed42: bbc2d481b07130e267573b96fa09dc9805bec52b136e8eab05e35299d0dbdeb0
+  effi_summary_seed43: e12fb1edfeb16b471cdb3166dcb66ddbd34a351242437d8f0c062eaf642770a1
+  effi_summary_seed44: f21fff7a894bade18758e33d15d1f2b11b140809d445bfd0ce87396a986634d9
+  catboost_compat_real_seed42: d6566fd3fcf6bcfadf094aaaecab7de7a1e52e49cba311d1467fded00b409350
+  catboost_compat_real_seed43: 1fff14ea949a33c639afb2ce46dd2379e2180571310aa35fede110a2674e571e
+  catboost_compat_real_seed44: e6d98d7ca6f072f6c0db6c105308af95b988cbf26eb3147f1554ab8032fdd6e3
+  catboost_compat_stats_only_seed42: e3c43e2458e03cf6d86349d40f214eb3b31b576f37c15a478f79c3564e421947
+  catboost_compat_stats_only_seed43: 13328b62b03ba2713384b374c03b64011723e78a40b3e3373349b6c6ca94cead
+  catboost_compat_stats_only_seed44: 0460270a26aaa0ae2277220a293a5f8fd19affd2e54970327d3f873fed4059c7
+  catboost_compat_permuted_user_seed42: a5ecbdf11a8d7497d806350784b84c135d09e6558e20cc583d4f2468d4abbcfa
+  catboost_compat_permuted_user_seed43: 1725555b6ac6cfdef27d561bdd3a00b239cbe2eb4c2e5ae92a7bb493222c953d
+  catboost_compat_permuted_user_seed44: 496441e085a3eb40b2d20d137369e403de2d0e2e499c3e2f122d5c60954574d8
+  catboost_compat_permuted_item_seed42: 444bc34f24fc8c9b755f1b9661decd0564e01737fa0605f8f6142c3737600ec0
+  catboost_compat_permuted_item_seed43: b90f2cac9146f79cdfa8174a932b7afeb7af923374c7d90dc83b5c94de2e99ef
+  catboost_compat_permuted_item_seed44: 5c62cdb4f99dfa3594f40b7a236757162a8f39a00d8e05aaa88224259f0cfd33
+  catboost_compat_random_hash_user_seed42: ca366d1de6229c1b0f7e6af3efe89883671c354d1fb1a53777bb2515a791e11e
+  catboost_compat_random_hash_user_seed43: 3ca7992ea7ad1a27c6a52a7600a14699efb94403ed61f05b7ebd3933ebec77ab
+  catboost_compat_random_hash_user_seed44: f185997135cf9caa304ab61d102b20aa7a7d1d2fa6d8f670581a7b7d48b93de4
+  catboost_compat_random_hash_item_seed42: 2e02a60540cfa6e879c0bd20fe1135f694762707f5f198952fb54724be647933
+  catboost_compat_random_hash_item_seed43: e407107df9f49b8ffc1a84e9c244b8f3ed6f5de98747e6c71272f546c1ffcaf4
+  catboost_compat_random_hash_item_seed44: 858f431f75d647293cb5b2130c2fcae3b1a06f1b312d06671c79d1790c3503a4
+
+sanity_controls:
+  - name: negative_control_compat_real_vs_compat_real
+    expected_p_min: 0.99
+    expected_delta_abs_max: 0.0001
+    note: identity test; harness sanity check.
+  - name: shuffled_segment_labels_h4a
+    expected_p_adj_min: 0.05
+    note: H4a with random uid → segment assignment must NOT be significant.
+  - name: hsk_codes_train_test_differ
+    rule: train_codes != test_codes elementwise share > 0
+    note: ensures semantic_stability has both stable and unstable users.
+
+changelog:
+  - version: "1.0.0"
+    date: "2026-05-05"
+    summary: >
+      Initial pre-registration. Sprint 4 family-size 7 added on top of
+      sprint3.yaml@1.0.0 (size 9) → cumulative size 16. Frozen segment
+      boundaries computed from scripts/_compute_sprint4_boundaries.py
+      using train.parquet (SHA256=3e86e3ff...) and item codes seed42.

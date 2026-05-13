@@ -1,0 +1,103 @@
+
+version: "1.0.0"
+created_at_utc: "2026-05-05"
+
+hypotheses:
+  - id: H1_compat_reranker
+    text: >
+      На том же candidate set добавление user-prefix × item-prefix
+      compatibility features к CatBoost-ранкеру со SASRec-score +
+      popularity улучшает NDCG@10 (real > permuted и > stats_only)
+      на 3 сидах.
+  - id: H2_compat_candidate_gen
+    text: >
+      Candidate generator на основе user-prefix × item-prefix
+      compatibility достигает 95% full-catalog SASRec-ID NDCG@10 при
+      M ≤ 1000 кандидатов и обгоняет global_pop при том же M.
+  - id: H3_substrate_matters
+    text: >
+      Item-side semantic codes (HSK-Means по item content embeddings)
+      дают непустые непустые prefix-группы и превышают по compatibility
+      reranker'у результат item-кодов с равным числом бит, построенных
+      случайным хэшем.
+
+segments:
+  source_artifact: data/splits_metadata.json
+  source_sha256: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  by_history_length:
+    method: quartiles
+    boundaries: [506, 4243]
+    group_labels: [low, mid, high]
+  pre_registered_segments:
+    - low_history
+    - mid_history
+    - high_history
+    - tail_items_bottom_quartile_popularity
+    - head_items_top_quartile_popularity
+
+metrics:
+  primary: NDCG@10
+  secondary:
+    - Recall@10
+    - HitRate@10
+  k: 10
+
+seeds: [42, 43, 44]
+
+statistics:
+  test: wilcoxon_signed_rank
+  alternative: two-sided
+  per_user_aggregation: mean_across_seeds
+  correction: holm
+  alpha: 0.05
+  n_bootstrap: 10000
+
+decision_rules:
+  H1_compat_reranker:
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.005
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    family_baseline: stats_only_plus_sasrec_score
+  H2_compat_candidate_gen:
+    quality_fraction_threshold: 0.95
+    quality_fraction_reference: full_catalog_sasrec_id_ndcg10
+    M_at_threshold_max: 1000
+    must_outperform_at_M:
+      - global_pop
+      - permuted_user_codes
+  H3_substrate_matters:
+    primary_metric: NDCG@10
+    delta_threshold_absolute: 0.003
+    p_adj_max: 0.05
+    sign_consistency_min_seeds: 3
+    family_baseline: random_hash_item_codes_same_bit_budget
+
+multiple_comparisons:
+  primary_family:
+    - H1_compat_reranker__real_vs_permuted_user
+    - H1_compat_reranker__real_vs_permuted_item
+    - H1_compat_reranker__real_vs_stats_only
+    - H2_compat_candidate_gen__real_vs_global_pop_at_M1000
+    - H2_compat_candidate_gen__real_vs_permuted_at_M1000
+    - H3_substrate_matters__real_vs_random_hash
+  family_size: 6
+  exploratory_analyses_separate_correction: true
+
+delta_units: absolute_units_of_the_metric
+delta_units_example: "Δ NDCG@10 = 0.21 - 0.19 = +0.02"
+
+negative_definition: >
+  Hypothesis is reported NEGATIVE iff Δ ≤ 0 OR p_adj > 0.05 OR sign
+  inconsistent across 3 seeds. INCONCLUSIVE iff |Δ| < threshold AND
+  p_adj > 0.05 AND |Δ| < bootstrap CI half-width — i.e. the experiment
+  did not have power to reject the null but also did not point to a
+  consistent direction.
+
+frozen_artifacts:
+  splits_metadata: 871e9f8b9def4589aac4cca7142e300399dd5b95476dc215c2b880be16aa2acb
+  audio_embeddings: ""
+  item_id_map: ""
+  user_codes_seed42: ""
+  user_codes_seed43: ""
+  user_codes_seed44: ""
